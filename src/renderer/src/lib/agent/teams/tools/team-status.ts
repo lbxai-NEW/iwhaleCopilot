@@ -3,7 +3,7 @@ import { encodeStructuredToolResult, encodeToolError } from '../../../tools/tool
 import { useTeamStore } from '../../../../stores/team-store'
 
 /**
- * TeamStatus â€” non-blocking snapshot of the current team state.
+ * TeamStatus â€?non-blocking snapshot of the current team state.
  * Returns members, tasks, and recent messages without waiting.
  * Use this to check progress without waiting.
  */
@@ -11,7 +11,7 @@ export const teamStatusTool: ToolHandler = {
   definition: {
     name: 'TeamStatus',
     description:
-      'Get a snapshot of the current team state: all members with their status, all tasks, and recent messages. Non-blocking â€” returns immediately. Use this to check progress without waiting.',
+      'Get a snapshot of the current team state: all members with their status, all tasks, and recent messages. Non-blocking â€?returns immediately. Use this to check progress without waiting.',
     inputSchema: {
       type: 'object',
       properties: {},

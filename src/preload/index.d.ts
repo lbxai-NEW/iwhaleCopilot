@@ -1,6 +1,6 @@
 import { ElectronAPI } from '@electron-toolkit/preload'
 
-interface OpenCoworkAPI {
+interface iwhaleCopilotAPI {
   downloadImage: (args: {
     url: string
     defaultName?: string
@@ -14,6 +14,6 @@ interface OpenCoworkAPI {
 declare global {
   interface Window {
     electron: ElectronAPI
-    api: OpenCoworkAPI
+    api: iwhaleCopilotAPI
   }
 }

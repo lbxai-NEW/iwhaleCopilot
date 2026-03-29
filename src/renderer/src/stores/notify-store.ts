@@ -15,7 +15,7 @@ export interface NotifyItem {
   type: NotifyType
   duration: number
   createdAt: number
-  /** If true, notification won't auto-dismiss â€” user must close manually */
+  /** If true, notification won't auto-dismiss â€?user must close manually */
   persistent?: boolean
   /** Optional action buttons rendered at the bottom of the toast */
   actions?: NotifyAction[]

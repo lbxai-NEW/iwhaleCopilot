@@ -9,7 +9,7 @@ export interface RequestTraceInfo {
 
 /**
  * Lightweight in-memory store for per-message request metadata.
- * Not persisted, not in Zustand â€” avoids bloating chat store and DB.
+ * Not persisted, not in Zustand â€?avoids bloating chat store and DB.
  */
 const _store = new Map<string, RequestTraceInfo>()
 

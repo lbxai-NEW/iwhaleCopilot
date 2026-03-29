@@ -62,7 +62,7 @@ export function formatDayLabel(date: Date): string {
 }
 
 export function formatTimeLabel(timestamp: number | null | undefined): string {
-  if (!timestamp) return '—'
+  if (!timestamp) return '�?
   return new Date(timestamp).toLocaleTimeString('zh-CN', {
     hour: '2-digit',
     minute: '2-digit'
@@ -70,7 +70,7 @@ export function formatTimeLabel(timestamp: number | null | undefined): string {
 }
 
 export function formatDateTimeLabel(timestamp: number | null | undefined): string {
-  if (!timestamp) return '—'
+  if (!timestamp) return '�?
   return new Date(timestamp).toLocaleString('zh-CN', {
     month: '2-digit',
     day: '2-digit',
@@ -80,17 +80,17 @@ export function formatDateTimeLabel(timestamp: number | null | undefined): strin
 }
 
 export function formatIntervalLabel(ms: number | null | undefined): string {
-  if (!ms) return '—'
-  if (ms < 60_000) return `每 ${Math.round(ms / 1000)} 秒`
-  if (ms < 3_600_000) return `每 ${Math.round(ms / 60_000)} 分钟`
-  if (ms < 86_400_000) return `每 ${(ms / 3_600_000).toFixed(ms % 3_600_000 === 0 ? 0 : 1)} 小时`
-  return `每 ${(ms / 86_400_000).toFixed(ms % 86_400_000 === 0 ? 0 : 1)} 天`
+  if (!ms) return '�?
+  if (ms < 60_000) return `�?${Math.round(ms / 1000)} 秒`
+  if (ms < 3_600_000) return `�?${Math.round(ms / 60_000)} 分钟`
+  if (ms < 86_400_000) return `�?${(ms / 3_600_000).toFixed(ms % 3_600_000 === 0 ? 0 : 1)} 小时`
+  return `�?${(ms / 86_400_000).toFixed(ms % 86_400_000 === 0 ? 0 : 1)} 天`
 }
 
 export function scheduleKindLabel(kind: CronSchedule['kind']): string {
   switch (kind) {
     case 'at':
-      return '一次性'
+      return '一次�?
     case 'every':
       return '间隔'
     case 'cron':
@@ -101,7 +101,7 @@ export function scheduleKindLabel(kind: CronSchedule['kind']): string {
 export function scheduleSummary(job: CronJobEntry): string {
   if (job.schedule.kind === 'at') return formatDateTimeLabel(job.schedule.at)
   if (job.schedule.kind === 'every') return formatIntervalLabel(job.schedule.every)
-  return job.schedule.expr ?? '—'
+  return job.schedule.expr ?? '�?
 }
 
 function normalizeCronToken(token: string): string {

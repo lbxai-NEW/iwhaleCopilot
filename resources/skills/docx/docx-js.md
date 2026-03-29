@@ -108,7 +108,7 @@ Compliance with these specifications is mandatory.
 Most documents **MUST** include headers and footers. The specific style (alignment, format, content) should match the document's overall design.
 
 - **Header**: Typically document title, company name, or chapter name
-- **Footer**: Typically page numbers (format flexible: "X / Y", "Page X", "‚Äî X ‚Äî", etc.)
+- **Footer**: Typically page numbers (format flexible: "X / Y", "Page X", "‚Ä?X ‚Ä?, etc.)
 - **Cover/Back cover**: Use `TitlePage` setting to hide header/footer on first page
 
 ## Fonts
@@ -152,14 +152,14 @@ Chinese Body: First-line indent of 2 characters (420 twips).
 English Body: No first-line indent; use block format (space between paragraphs).
 Alignment: Justified (Both) for all body text; Centered for Titles and Table Headers.
 
-### Line & Paragraph SpacingÔºàkeep in mindÔºâ
+### Line & Paragraph SpacingÔºàkeep in mindÔº?
 
 Line Spacing: Set to 1.3 (250 twips) lines for both languages.
 Heading 1: 600 twips before, 300 twips after.
 
 ### Mixed-Language Kerning:
 
-Insert a standard half-width space between Chinese characters and English words/numbers (e.g., "ÂÖ± 20 ‰∏™ items").
+Insert a standard half-width space between Chinese characters and English words/numbers (e.g., "ÂÖ?20 ‰∏?items").
 
 ### Punctuation:
 
@@ -198,17 +198,17 @@ Note: This Table of Contents is generated via field codes. To ensure page number
 
 - **User provides outline**: Follow strictly, no additions, deletions, or reordering
 - **No outline provided**: Use standard structure
-  - Academic: Introduction ‚Üí Literature Review ‚Üí Methodology ‚Üí Results ‚Üí Discussion ‚Üí Conclusion.
-  - Business: Executive Summary ‚Üí Analysis ‚Üí Recommendations.
-  - Technical: Overview ‚Üí Principles ‚Üí Implementation ‚Üí Examples ‚Üí FAQ.
+  - Academic: Introduction ‚Ü?Literature Review ‚Ü?Methodology ‚Ü?Results ‚Ü?Discussion ‚Ü?Conclusion.
+  - Business: Executive Summary ‚Ü?Analysis ‚Ü?Recommendations.
+  - Technical: Overview ‚Ü?Principles ‚Ü?Implementation ‚Ü?Examples ‚Ü?FAQ.
 
 ### Scene Completeness
 
 Anticipate the functional requirements of the specific scenario. Examples include, but are not limited to:
 
-- **Exam paper** ‚Üí Include name/class/ID fields, point allocations for every question, and a dedicated grading table.
-- **Contract** ‚Üí Provide signature and seal blocks for all parties, date placeholders, contract ID numbers, and an attachment list.
-- **Meeting minutes** ‚Üí List attendees and absentees, define action items with assigned owners, and note the next meeting time.
+- **Exam paper** ‚Ü?Include name/class/ID fields, point allocations for every question, and a dedicated grading table.
+- **Contract** ‚Ü?Provide signature and seal blocks for all parties, date placeholders, contract ID numbers, and an attachment list.
+- **Meeting minutes** ‚Ü?List attendees and absentees, define action items with assigned owners, and note the next meeting time.
 
 ## Design Philosophy
 
@@ -250,7 +250,7 @@ Word uses flow layout, not fixed pages.
 CJK body: justify + 2-char indent. English: left. Table numbers: right. Headings: no indent.
 For both languages, Must use a line spacing of 1.3x (250 twips). Do not use single line spacing !!!
 
-### Table FormattingÔºàVery inportantÔºâ
+### Table FormattingÔºàVery inportantÔº?
 
 - A caption must be added immediately after the table, keep in mind!
 - The entire table must be centered horizontally on the page. keep in mind!
@@ -264,8 +264,8 @@ Text Alignment(must follow !!!):
 - Horizontal Alignment: Center-aligned. This creates a clean vertical axis through the table column.
 - Vertical Alignment: Center-aligned. Text must be positioned exactly in the middle of the cell's height to prevent it from "floating" too close to the top or bottom borders.
 - Cell Margins (Padding):
-  Left/Right: Set to 120‚Äì200 twips (approx. 0.2‚Äì0.35 cm). This ensures text does not touch the borders, maintaining legibility.
-  Top/Bottom: Set to at least 60‚Äì100 twips to provide a consistent vertical buffer around the text.
+  Left/Right: Set to 120‚Ä?00 twips (approx. 0.2‚Ä?.35 cm). This ensures text does not touch the borders, maintaining legibility.
+  Top/Bottom: Set to at least 60‚Ä?00 twips to provide a consistent vertical buffer around the text.
 
 ### Page break
 
@@ -285,8 +285,8 @@ The layout uses a 1440 twip (1 inch) margin for content, with specialized margin
 
 ```javascript
 // IMPORTANT: Never use \n for line breaks - always use separate Paragraph elements
-// ‚ùå WRONG: new TextRun("Line 1\nLine 2")
-// ‚úÖ CORRECT: new Paragraph({ children: [new TextRun("Line 1")] }), new Paragraph({ children: [new TextRun("Line 2")] })
+// ‚ù?WRONG: new TextRun("Line 1\nLine 2")
+// ‚ú?CORRECT: new Paragraph({ children: [new TextRun("Line 1")] }), new Paragraph({ children: [new TextRun("Line 2")] })
 
 // First-line indent for body paragraphs
 // IMPORTANT: Chinese documents typically use 2-character indent (about 480 DXA for 12pt SimSun)
@@ -315,7 +315,7 @@ new Paragraph({
     new TextRun({ text: 'x2', superScript: true }),
     new TextRun({ text: 'H2O', subScript: true }),
     new TextRun({ text: 'SMALL CAPS', smallCaps: true }),
-    new SymbolRun({ char: '2022', font: 'Symbol' }), // Bullet ‚Ä¢
+    new SymbolRun({ char: '2022', font: 'Symbol' }), // Bullet ‚Ä?
     new SymbolRun({ char: '00A9', font: 'Arial' }) // Copyright ¬© - Arial for symbols
   ]
 })
@@ -493,14 +493,14 @@ const doc = new Document({
 
 **Rules**:
 
-- Same `reference` = continues numbering (1,2,3 ‚Üí 4,5,6)
-- Different `reference` = restarts at 1 (1,2,3 ‚Üí 1,2,3)
+- Same `reference` = continues numbering (1,2,3 ‚Ü?4,5,6)
+- Different `reference` = restarts at 1 (1,2,3 ‚Ü?1,2,3)
 
 **When to use a new reference?**
 
-- ‚úì Numbered lists under new headings/sections
-- ‚úì Any list that needs independent numbering
-- ‚úó Subsequent items of the same list (keep using same reference)
+- ‚ú?Numbered lists under new headings/sections
+- ‚ú?Any list that needs independent numbering
+- ‚ú?Subsequent items of the same list (keep using same reference)
 
 **Reference naming suggestions**:
 
@@ -509,7 +509,7 @@ const doc = new Document({
 - `list-requirements`, `list-constraints` (name based on content)
 
 ```javascript
-// ‚ùå WRONG: All lists use the same reference
+// ‚ù?WRONG: All lists use the same reference
 numbering: {
   config: [
     { reference: "my-list", levels: [...] }  // Only one config
@@ -520,10 +520,10 @@ numbering: {
 //   1. Item A
 //   2. Item B
 // Chapter 2
-//   3. Item C    ‚Üê WRONG! Should start from 1
+//   3. Item C    ‚Ü?WRONG! Should start from 1
 //   4. Item D
 
-// ‚úÖ CORRECT: Each list uses different reference
+// ‚ú?CORRECT: Each list uses different reference
 numbering: {
   config: [
     { reference: "list-chapter-1", levels: [...] },
@@ -536,10 +536,10 @@ numbering: {
 //   1. Item A
 //   2. Item B
 // Chapter 2
-//   1. Item C    ‚úì CORRECT! Restarts from 1
+//   1. Item C    ‚ú?CORRECT! Restarts from 1
 //   2. Item D
 // Chapter 3
-//   1. Item E    ‚úì CORRECT! Restarts from 1
+//   1. Item E    ‚ú?CORRECT! Restarts from 1
 //   2. Item F
 ```
 
@@ -557,7 +557,7 @@ const doc = new Document({
           {
             level: 0,
             format: LevelFormat.BULLET,
-            text: '‚Ä¢',
+            text: '‚Ä?,
             alignment: AlignmentType.LEFT,
             style: { paragraph: { indent: { left: 720, hanging: 360 } } }
           }
@@ -622,9 +622,9 @@ const doc = new Document({
 })
 
 // ‚ö†Ô∏è CRITICAL: NEVER use unicode bullets - they create fake lists that don't work properly
-// new TextRun("‚Ä¢ Item")           // WRONG
+// new TextRun("‚Ä?Item")           // WRONG
 // new SymbolRun({ char: "2022" }) // WRONG
-// ‚úÖ ALWAYS use numbering config with LevelFormat.BULLET for real Word lists
+// ‚ú?ALWAYS use numbering config with LevelFormat.BULLET for real Word lists
 ```
 
 ## Tables
@@ -713,8 +713,8 @@ new Table({
 // new TableOfContents("Table of Contents", { hyperlink: true, headingStyleRange: "1-3" }),
 //
 // CRITICAL: If adding TOC, use HeadingLevel only, NOT custom styles
-// ‚ùå WRONG: new Paragraph({ heading: HeadingLevel.HEADING_1, style: "customHeader", children: [new TextRun("Title")] })
-// ‚úÖ CORRECT: new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun("Title")] })
+// ‚ù?WRONG: new Paragraph({ heading: HeadingLevel.HEADING_1, style: "customHeader", children: [new TextRun("Title")] })
+// ‚ú?CORRECT: new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun("Title")] })
 
 // REQUIRED: After generating the DOCX, add TOC placeholders for first-open experience
 // Always run: python skills/docx/scripts/add_toc_placeholders.py document.docx --entries '[...]'
@@ -775,8 +775,8 @@ new Paragraph({
   }))
 
 // ‚ö†Ô∏è CRITICAL: NEVER use PageBreak standalone - it will create invalid XML that Word cannot open
-// ‚ùå WRONG: new PageBreak()
-// ‚úÖ CORRECT: new Paragraph({ children: [new PageBreak()] })
+// ‚ù?WRONG: new PageBreak()
+// ‚ú?CORRECT: new Paragraph({ children: [new PageBreak()] })
 ```
 
 ## Cover Page
@@ -855,14 +855,14 @@ new Paragraph({
 - **Borders:** `SINGLE`, `DOUBLE`, `DASHED`, `DOTTED`
 - **Numbering:** `DECIMAL` (1,2,3), `UPPER_ROMAN` (I,II,III), `LOWER_LETTER` (a,b,c)
 - **Tabs:** `LEFT`, `CENTER`, `RIGHT`, `DECIMAL`
-- **Symbols:** `"2022"` (‚Ä¢), `"00A9"` (¬©), `"00AE"` (¬Æ), `"2122"` (‚Ñ¢), `"00B0"` (¬∞), `"F070"` (‚úì), `"F0FC"` (‚úó)
+- **Symbols:** `"2022"` (‚Ä?, `"00A9"` (¬©), `"00AE"` (¬Æ), `"2122"` (‚Ñ?, `"00B0"` (¬∞), `"F070"` (‚ú?, `"F0FC"` (‚ú?
 
 ## Critical Issues & Common Mistakes
 
 - **CRITICAL for cover pages**: If the document has a cover page, the cover content should be centered both horizontally (AlignmentType.CENTER) and vertically (use spacing.before to adjust)
 - **CRITICAL: PageBreak must ALWAYS be inside a Paragraph** - standalone PageBreak creates invalid XML that Word cannot open
 - **ALWAYS use ShadingType.CLEAR for table cell shading** - Never use ShadingType.SOLID (causes black background).
-- Measurements in DXA (1440 = 1 inch) | Each table cell needs ‚â•1 Paragraph | If TOC is added, it requires HeadingLevel styles only
+- Measurements in DXA (1440 = 1 inch) | Each table cell needs ‚â? Paragraph | If TOC is added, it requires HeadingLevel styles only
 - **CRITICAL: ALWAYS use system-installed fonts** - Times New Roman for English, SimSun for Chinese - NEVER download custom fonts unless absolutely necessary
 - **ALWAYS use custom styles** with appropriate system fonts for professional appearance and proper visual hierarchy
 - **ALWAYS set a default font** using `styles.default.document.run.font` - **Times New Roman** for English, **SimSun** for Chinese
@@ -873,7 +873,7 @@ new Paragraph({
 - **NEVER use \n for line breaks anywhere** - always use separate Paragraph elements for each line
 - **ALWAYS use TextRun objects within Paragraph children** - never use text property directly on Paragraph
 - **CRITICAL for images**: ImageRun REQUIRES `type` parameter - always specify "png", "jpg", "jpeg", "gif", "bmp", or "svg"
-- **CRITICAL for bullets**: Must use `LevelFormat.BULLET` constant, not string "bullet", and include `text: "‚Ä¢"` for the bullet character
+- **CRITICAL for bullets**: Must use `LevelFormat.BULLET` constant, not string "bullet", and include `text: "‚Ä?` for the bullet character
 - **CRITICAL for numbering**: Each numbering reference creates an INDEPENDENT list. Same reference = continues numbering (1,2,3 then 4,5,6). Different reference = restarts at 1 (1,2,3 then 1,2,3). Use unique reference names for each separate numbered section!
 - **CRITICAL for TOC**: When using TableOfContents, headings must use HeadingLevel ONLY - do NOT add custom styles to heading paragraphs or TOC will break.
 - **CRITICAL for Tables**: Set `columnWidths` array + individual cell widths, apply borders to cells not table

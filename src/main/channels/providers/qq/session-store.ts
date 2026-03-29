@@ -11,7 +11,7 @@ export interface SessionState {
   savedAt: number
 }
 
-const SESSION_DIR = path.join(os.homedir(), '.open-cowork', 'qq-bot', 'sessions')
+const SESSION_DIR = path.join(os.homedir(), '.iwhale-copilot', 'qq-bot', 'sessions')
 const SESSION_EXPIRE_TIME = 5 * 60 * 1000
 const SAVE_THROTTLE_MS = 1000
 

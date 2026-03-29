@@ -86,7 +86,7 @@ const staggerItem = {
 const platforms = [
   { name: 'Feishu', label: '飞书' },
   { name: 'DingTalk', label: '钉钉' },
-  { name: 'QQ', label: 'QQ 机器人' },
+  { name: 'QQ', label: 'QQ 机器�? },
   { name: 'Telegram', label: 'Telegram' },
   { name: 'Discord', label: 'Discord' },
   { name: 'WhatsApp', label: 'WhatsApp' },
@@ -120,12 +120,12 @@ const downloads = [
     files: [
       {
         name: 'Windows Installer (AMD64 / x64)',
-        url: '/downloads/OpenCowork-Windows-Setup.exe',
+        url: '/downloads/iwhaleCopilot-Windows-Setup.exe',
         isLocal: true
       },
       {
         name: 'Portable (.zip)',
-        url: 'https://github.com/AIDotNet/OpenCowork/releases/latest/download/OpenCowork-win.zip',
+        url: 'https://github.com/lbxai-NEW/iwhaleCopilot/releases/latest/download/iwhaleCopilot-win.zip',
         isLocal: false
       }
     ]
@@ -138,12 +138,12 @@ const downloads = [
     files: [
       {
         name: 'Apple Silicon (.dmg)',
-        url: 'https://github.com/AIDotNet/OpenCowork/releases/latest/download/OpenCowork-arm64.dmg',
+        url: 'https://github.com/lbxai-NEW/iwhaleCopilot/releases/latest/download/iwhaleCopilot-arm64.dmg',
         isLocal: false
       },
       {
         name: 'Intel (.dmg)',
-        url: 'https://github.com/AIDotNet/OpenCowork/releases/latest/download/OpenCowork-x64.dmg',
+        url: 'https://github.com/lbxai-NEW/iwhaleCopilot/releases/latest/download/iwhaleCopilot-x64.dmg',
         isLocal: false
       }
     ]
@@ -154,8 +154,8 @@ const downloads = [
     color: 'from-amber-500/20 to-orange-500/20',
     borderColor: 'group-hover:border-amber-500/50',
     files: [
-      { name: 'AppImage', url: '/downloads/OpenCowork.AppImage', isLocal: true },
-      { name: 'Debian (.deb)', url: '/downloads/OpenCowork.deb', isLocal: true }
+      { name: 'AppImage', url: '/downloads/iwhaleCopilot.AppImage', isLocal: true },
+      { name: 'Debian (.deb)', url: '/downloads/iwhaleCopilot.deb', isLocal: true }
     ]
   }
 ]
@@ -164,56 +164,56 @@ const features = [
   {
     icon: <Terminal className="size-6 text-violet-400" />,
     title: 'Agent 循环引擎',
-    desc: '基于 AsyncGenerator 的流式 Agent 循环。每轮迭代自动执行工具调用、处理结果并决策是否继续，直到任务完成。',
+    desc: '基于 AsyncGenerator 的流�?Agent 循环。每轮迭代自动执行工具调用、处理结果并决策是否继续，直到任务完成�?,
     colSpan: 'col-span-1 md:col-span-2 lg:col-span-2'
   },
   {
     icon: <Users className="size-6 text-blue-400" />,
     title: 'Agent 团队协作',
-    desc: 'Lead Agent 动态组建团队，并行派发子任务给多个 Teammate Agent，协同完成复杂的多步骤任务。',
+    desc: 'Lead Agent 动态组建团队，并行派发子任务给多个 Teammate Agent，协同完成复杂的多步骤任务�?,
     colSpan: 'col-span-1 md:col-span-1 lg:col-span-1'
   },
   {
     icon: <Plug className="size-6 text-cyan-400" />,
     title: '消息平台插件',
-    desc: '统一的插件工厂模式，接入飞书、钉钉、QQ 等 7 个平台。收到消息后自动触发 Agent 循环，生成回复并发送。',
+    desc: '统一的插件工厂模式，接入飞书、钉钉、QQ �?7 个平台。收到消息后自动触发 Agent 循环，生成回复并发送�?,
     colSpan: 'col-span-1 md:col-span-1 lg:col-span-1'
   },
   {
     icon: <Box className="size-6 text-emerald-400" />,
     title: 'MCP 协议支持',
-    desc: '内置 Model Context Protocol (MCP) 支持，轻松扩展 Agent 的工具集和上下文能力，连接本地或远程服务。',
+    desc: '内置 Model Context Protocol (MCP) 支持，轻松扩�?Agent 的工具集和上下文能力，连接本地或远程服务�?,
     colSpan: 'col-span-1 md:col-span-2 lg:col-span-2'
   },
   {
     icon: <Code2 className="size-6 text-amber-400" />,
-    title: '本地代码工作流',
-    desc: '直接在本地工作区读写文件、执行 Shell 命令、搜索代码，实现真正的代码级协作与自动化开发。',
+    title: '本地代码工作�?,
+    desc: '直接在本地工作区读写文件、执�?Shell 命令、搜索代码，实现真正的代码级协作与自动化开发�?,
     colSpan: 'col-span-1 md:col-span-2 lg:col-span-2'
   },
   {
     icon: <MessageSquare className="size-6 text-rose-400" />,
-    title: '多模型支持',
-    desc: '支持 OpenAI, Anthropic, DeepSeek, Google 等 18+ 主流大模型，自由切换，支持视觉和深度思考模式。',
+    title: '多模型支�?,
+    desc: '支持 OpenAI, Anthropic, DeepSeek, Google �?18+ 主流大模型，自由切换，支持视觉和深度思考模式�?,
     colSpan: 'col-span-1 md:col-span-1 lg:col-span-1'
   }
 ]
 
 const stack = [
-  { name: 'Electron', desc: '跨平台桌面框架', icon: <Cpu className="size-5" /> },
-  { name: 'React 19', desc: '现代渲染层', icon: <Box className="size-5" /> },
+  { name: 'Electron', desc: '跨平台桌面框�?, icon: <Cpu className="size-5" /> },
+  { name: 'React 19', desc: '现代渲染�?, icon: <Box className="size-5" /> },
   { name: 'TypeScript', desc: '类型安全', icon: <Code2 className="size-5" /> },
-  { name: 'Zustand', desc: '状态管理', icon: <Zap className="size-5" /> },
-  { name: 'SQLite', desc: '本地持久化', icon: <ShieldCheck className="size-5" /> },
-  { name: 'Tailwind 4', desc: '原子化 CSS', icon: <Box className="size-5" /> }
+  { name: 'Zustand', desc: '状态管�?, icon: <Zap className="size-5" /> },
+  { name: 'SQLite', desc: '本地持久�?, icon: <ShieldCheck className="size-5" /> },
+  { name: 'Tailwind 4', desc: '原子�?CSS', icon: <Box className="size-5" /> }
 ]
 
 const docs = [
-  { title: '快速开始', desc: '安装、配置、第一次对话', href: '/docs/getting-started/introduction' },
+  { title: '快速开�?, desc: '安装、配置、第一次对�?, href: '/docs/getting-started/introduction' },
   { title: 'Agent 循环', desc: '核心引擎工作原理', href: '/docs/core-concepts/agent-loop' },
   { title: '工具系统', desc: '内置工具与自定义扩展', href: '/docs/core-concepts/tool-system' },
   { title: '插件系统', desc: '消息平台接入指南', href: '/docs/plugins/overview' },
-  { title: 'AI 提供商', desc: '18+ 模型配置', href: '/docs/providers/overview' },
+  { title: 'AI 提供�?, desc: '18+ 模型配置', href: '/docs/providers/overview' },
   { title: '架构设计', desc: '进程模型与数据流', href: '/docs/architecture/overview' }
 ]
 
@@ -249,8 +249,8 @@ export default function HomePage() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full size-2 bg-emerald-500"></span>
             </span>
-            v0.7.3 已发布 <span className="text-zinc-600">|</span> Apache 2.0
-            <span className="text-zinc-600">|</span> 完全开源
+            v0.7.3 已发�?<span className="text-zinc-600">|</span> Apache 2.0
+            <span className="text-zinc-600">|</span> 完全开�?
           </motion.div>
 
           <h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.1]">
@@ -261,9 +261,9 @@ export default function HomePage() {
           </h1>
 
           <p className="text-lg sm:text-xl text-zinc-400 max-w-2xl leading-relaxed font-medium">
-            下一代桌面 AI Agent 工作站。
-            <br className="hidden sm:block" />让 LLM
-            真正能做事——调用工具、管理文件、自动回复消息、并行协作完成复杂任务。
+            下一代桌�?AI Agent 工作站�?
+            <br className="hidden sm:block" />�?LLM
+            真正能做事——调用工具、管理文件、自动回复消息、并行协作完成复杂任务�?
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto">
@@ -271,10 +271,10 @@ export default function HomePage() {
               href="/docs/getting-started/introduction"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-zinc-950 font-bold px-8 py-3.5 text-sm hover:bg-zinc-100 hover:scale-105 transition-transform duration-300 shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)]"
             >
-              开始使用 <ArrowRight className="size-4" />
+              开始使�?<ArrowRight className="size-4" />
             </Link>
             <Link
-              href="https://github.com/AIDotNet/OpenCowork"
+              href="https://github.com/lbxai-NEW/iwhaleCopilot"
               target="_blank"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-zinc-900/50 text-white px-8 py-3.5 text-sm hover:bg-white/10 hover:border-white/30 transition-all backdrop-blur-md"
             >
@@ -306,7 +306,7 @@ export default function HomePage() {
               <div>
                 <span className="text-blue-400">user</span>{' '}
                 <span className="text-zinc-100">
-                  帮我分析 src/ 目录下所有 TypeScript 文件的依赖关系
+                  帮我分析 src/ 目录下所�?TypeScript 文件的依赖关�?
                 </span>
               </div>
             </div>
@@ -319,23 +319,23 @@ export default function HomePage() {
             <div className="flex gap-3">
               <span className="text-zinc-600 select-none">3</span>
               <div>
-                <span className="text-violet-400 font-bold">▶ tool</span>{' '}
+                <span className="text-violet-400 font-bold">�?tool</span>{' '}
                 <span className="text-zinc-300">Glob("src/**/*.ts")</span>{' '}
-                <span className="text-emerald-400">→ 47 files</span>
+                <span className="text-emerald-400">�?47 files</span>
               </div>
             </div>
             <div className="flex gap-3">
               <span className="text-zinc-600 select-none">4</span>
               <div>
-                <span className="text-violet-400 font-bold">▶ tool</span>{' '}
+                <span className="text-violet-400 font-bold">�?tool</span>{' '}
                 <span className="text-zinc-300">Grep("import", files)</span>{' '}
-                <span className="text-emerald-400">→ 312 matches</span>
+                <span className="text-emerald-400">�?312 matches</span>
               </div>
             </div>
             <div className="flex gap-3">
               <span className="text-zinc-600 select-none">5</span>
               <div>
-                <span className="text-violet-400 font-bold">▶ tool</span>{' '}
+                <span className="text-violet-400 font-bold">�?tool</span>{' '}
                 <span className="text-zinc-300">Task("code-analysis", background=true)</span>
               </div>
             </div>
@@ -343,15 +343,15 @@ export default function HomePage() {
               <span className="text-zinc-600 select-none">6</span>
               <div className="text-zinc-500">
                 {' '}
-                <span className="animate-pulse">⠋</span> SubAgent 已启动，正在构建依赖图...
+                <span className="animate-pulse">�?/span> SubAgent 已启动，正在构建依赖�?..
               </div>
             </div>
             <div className="flex gap-3">
               <span className="text-zinc-600 select-none">7</span>
               <div>
-                <span className="text-cyan-400 font-bold">◆ agent</span>{' '}
+                <span className="text-cyan-400 font-bold">�?agent</span>{' '}
                 <span className="text-zinc-100">
-                  分析完成。发现 3 个循环依赖，主要集中在 stores/ 层...
+                  分析完成。发�?3 个循环依赖，主要集中�?stores/ �?..
                 </span>
               </div>
             </div>
@@ -381,7 +381,7 @@ export default function HomePage() {
           className="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12"
         >
           <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase whitespace-nowrap">
-            无缝接入 7 大消息平台
+            无缝接入 7 大消息平�?
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {platforms.map((p, i) => (
@@ -406,9 +406,9 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(120,119,198,0.1),transparent)] pointer-events-none" />
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <FadeIn className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight">下载 OpenCowork</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight">下载 iwhaleCopilot</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              选择适合您操作系统的版本。我们提供开箱即用的安装包，让您立即开始 AI 协作之旅。
+              选择适合您操作系统的版本。我们提供开箱即用的安装包，让您立即开�?AI 协作之旅�?
             </p>
           </FadeIn>
 
@@ -465,11 +465,11 @@ export default function HomePage() {
 
           <FadeIn delay={400} className="mt-10 text-center">
             <Link
-              href="https://github.com/AIDotNet/OpenCowork/releases"
+              href="https://github.com/lbxai-NEW/iwhaleCopilot/releases"
               target="_blank"
               className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
-              在 GitHub 查看所有历史版本 <ExternalLink className="size-4" />
+              �?GitHub 查看所有历史版�?<ExternalLink className="size-4" />
             </Link>
           </FadeIn>
         </div>
@@ -479,7 +479,7 @@ export default function HomePage() {
       <section className="w-full py-24 bg-zinc-50 dark:bg-zinc-900/20 border-y">
         <div className="max-w-6xl mx-auto px-4">
           <FadeIn className="mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight">核心特性</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight">核心特�?/h2>
             <p className="text-muted-foreground text-lg">专为开发者与团队协作打造的 AI 基础设施</p>
           </FadeIn>
 
@@ -518,7 +518,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-4 flex flex-col items-center gap-10">
           <FadeIn className="text-center">
             <h2 className="text-2xl font-bold mb-2">现代化的技术栈</h2>
-            <p className="text-muted-foreground text-sm">构建于可靠的开源技术之上</p>
+            <p className="text-muted-foreground text-sm">构建于可靠的开源技术之�?/p>
           </FadeIn>
           <motion.div
             variants={staggerContainer}
@@ -550,7 +550,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-4">
           <FadeIn className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
-              <h2 className="text-3xl font-bold mb-2 tracking-tight">开发文档</h2>
+              <h2 className="text-3xl font-bold mb-2 tracking-tight">开发文�?/h2>
               <p className="text-muted-foreground">从入门到深入，系统了解每个模块的工作原理</p>
             </div>
             <Link
@@ -597,7 +597,7 @@ export default function HomePage() {
             准备好改变工作方式了吗？
           </h2>
           <p className="text-xl text-zinc-400 max-w-2xl">
-            下载 OpenCowork，体验真正的桌面级 AI Agent，让大模型成为你最得力的工作伙伴。
+            下载 iwhaleCopilot，体验真正的桌面�?AI Agent，让大模型成为你最得力的工作伙伴�?
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mt-4">
             <Link
@@ -614,7 +614,7 @@ export default function HomePage() {
               <Download className="size-4" /> 立即下载
             </Link>
             <Link
-              href="https://github.com/AIDotNet/OpenCowork"
+              href="https://github.com/lbxai-NEW/iwhaleCopilot"
               target="_blank"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 text-white px-8 py-4 text-sm hover:bg-zinc-800 hover:border-zinc-500 transition-all duration-300"
             >
@@ -628,12 +628,12 @@ export default function HomePage() {
       <footer className="w-full border-t border-zinc-800 bg-zinc-950 text-zinc-500 relative z-10">
         <div className="max-w-6xl mx-auto px-4 py-12 flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-zinc-300 text-lg">OpenCowork</span>
+            <span className="font-bold text-zinc-300 text-lg">iwhaleCopilot</span>
             <span className="text-zinc-600">© {new Date().getFullYear()}</span>
           </div>
           <div className="flex flex-wrap justify-center items-center gap-8 font-medium">
             <Link
-              href="https://github.com/AIDotNet/OpenCowork"
+              href="https://github.com/lbxai-NEW/iwhaleCopilot"
               target="_blank"
               className="hover:text-zinc-200 transition-colors flex items-center gap-2"
             >
@@ -646,14 +646,14 @@ export default function HomePage() {
               文档
             </Link>
             <Link
-              href="https://github.com/AIDotNet/OpenCowork/issues"
+              href="https://github.com/lbxai-NEW/iwhaleCopilot/issues"
               target="_blank"
               className="hover:text-zinc-200 transition-colors"
             >
               提交反馈
             </Link>
             <Link
-              href="https://github.com/AIDotNet/OpenCowork/blob/main/LICENSE"
+              href="https://github.com/lbxai-NEW/iwhaleCopilot/blob/main/LICENSE"
               target="_blank"
               className="hover:text-zinc-200 transition-colors"
             >

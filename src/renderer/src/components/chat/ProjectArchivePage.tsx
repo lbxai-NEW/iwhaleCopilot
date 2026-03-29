@@ -31,7 +31,7 @@ import {
 const DEFAULT_PROJECT_MEMORY_TEMPLATES = {
   agents: `# AGENTS.md
 
-在这里编写项目级工作协议、边界和协作说明。
+在这里编写项目级工作协议、边界和协作说明�?
 `,
   soul: `# SOUL.md
 
@@ -90,27 +90,27 @@ const PROJECT_MEMORY_FILE_META: Record<
   agents: {
     id: 'agents',
     title: 'AGENTS.md',
-    description: '项目级工作协议、边界和协作说明。'
+    description: '项目级工作协议、边界和协作说明�?
   },
   soul: {
     id: 'soul',
     title: 'SOUL.md',
-    description: '当前项目专用的人格/风格补充，优先级高于全局 SOUL.md。'
+    description: '当前项目专用的人�?风格补充，优先级高于全局 SOUL.md�?
   },
   user: {
     id: 'user',
     title: 'USER.md',
-    description: '当前项目下你的偏好、目标和协作方式。'
+    description: '当前项目下你的偏好、目标和协作方式�?
   },
   memory: {
     id: 'memory',
     title: 'MEMORY.md',
-    description: '沉淀当前项目的长期记忆、决定和背景。'
+    description: '沉淀当前项目的长期记忆、决定和背景�?
   },
   daily: {
     id: 'daily',
     title: '今日记忆',
-    description: '记录今天的项目临时上下文，后续可整理进 MEMORY.md。'
+    description: '记录今天的项目临时上下文，后续可整理�?MEMORY.md�?
   }
 }
 
@@ -228,7 +228,7 @@ export function ProjectArchivePage(): React.JSX.Element {
           runningChannelCount > 0
             ? `${runningChannelCount} 个运行中`
             : projectScopedChannels.length > 0
-              ? '暂无运行中'
+              ? '暂无运行�?
               : '尚未配置'
       }
     ],
@@ -422,7 +422,7 @@ export function ProjectArchivePage(): React.JSX.Element {
           lastSavedAt: Date.now()
         }
       }))
-      toast.success(t('projectArchive.saved', { defaultValue: '项目档案已保存' }))
+      toast.success(t('projectArchive.saved', { defaultValue: '项目档案已保�? }))
     } catch (saveError) {
       const message = saveError instanceof Error ? saveError.message : String(saveError)
       setError(message)
@@ -443,7 +443,7 @@ export function ProjectArchivePage(): React.JSX.Element {
           </div>
           <p className="mt-2 text-sm text-muted-foreground">
             {t('projectArchive.noProjectDesc', {
-              defaultValue: '先返回首页选择项目，再查看项目档案。'
+              defaultValue: '先返回首页选择项目，再查看项目档案�?
             })}
           </p>
           <Button className="mt-4" onClick={() => useUIStore.getState().navigateToHome()}>
@@ -498,7 +498,7 @@ export function ProjectArchivePage(): React.JSX.Element {
                         聊天频道
                       </h1>
                       <p className="mt-1 text-sm text-muted-foreground">
-                        这里只管理项目对外的聊天入口，不在这里混入 MCP 配置。
+                        这里只管理项目对外的聊天入口，不在这里混�?MCP 配置�?
                       </p>
                     </div>
                     <p className="max-w-3xl truncate text-xs text-muted-foreground/80">
@@ -550,7 +550,7 @@ export function ProjectArchivePage(): React.JSX.Element {
                   <div className="text-xs text-muted-foreground">
                     {hasUnsavedChanges
                       ? t('projectArchive.unsavedState', { defaultValue: '有未保存更改' })
-                      : t('projectArchive.savedState', { defaultValue: '内容已同步' })}
+                      : t('projectArchive.savedState', { defaultValue: '内容已同�? })}
                   </div>
                   <Button
                     variant="outline"
@@ -587,10 +587,10 @@ export function ProjectArchivePage(): React.JSX.Element {
                   <section className="space-y-3 rounded-lg border border-border/60 bg-muted/20 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="space-y-1">
-                        <p className="text-sm font-medium">项目记忆根目录</p>
+                        <p className="text-sm font-medium">项目记忆根目�?/p>
                         <p className="break-all text-xs text-muted-foreground">
                           {memoryRootPath ||
-                            t('projectArchive.pathUnavailable', { defaultValue: '路径不可用' })}
+                            t('projectArchive.pathUnavailable', { defaultValue: '路径不可�? })}
                         </p>
                       </div>
                       <Button
@@ -607,7 +607,7 @@ export function ProjectArchivePage(): React.JSX.Element {
                     <p className="text-xs text-muted-foreground">
                       {t('projectArchive.effectiveHint', {
                         defaultValue:
-                          '优先使用工作目录下的 .agents；若旧文件仍在工作目录根部，也会兼容读取并继续写回原处。'
+                          '优先使用工作目录下的 .agents；若旧文件仍在工作目录根部，也会兼容读取并继续写回原处�?
                       })}
                     </p>
                   </section>
@@ -639,7 +639,7 @@ export function ProjectArchivePage(): React.JSX.Element {
                           <p className="text-xs text-muted-foreground">{activeFile.description}</p>
                           <p className="break-all text-[11px] text-muted-foreground">
                             {activeFile.path ||
-                              t('projectArchive.pathUnavailable', { defaultValue: '路径不可用' })}
+                              t('projectArchive.pathUnavailable', { defaultValue: '路径不可�? })}
                           </p>
                         </div>
                         <span className="text-[11px] text-muted-foreground">
@@ -647,10 +647,10 @@ export function ProjectArchivePage(): React.JSX.Element {
                             ? t('projectArchive.unsavedState', { defaultValue: '有未保存更改' })
                             : activeFile.lastSavedAt
                               ? t('projectArchive.lastSavedAt', {
-                                  defaultValue: '保存于 {{time}}',
+                                  defaultValue: '保存�?{{time}}',
                                   time: new Date(activeFile.lastSavedAt).toLocaleString()
                                 })
-                              : t('projectArchive.upToDate', { defaultValue: '已是最新' })}
+                              : t('projectArchive.upToDate', { defaultValue: '已是最�? })}
                         </span>
                       </div>
 
@@ -658,7 +658,7 @@ export function ProjectArchivePage(): React.JSX.Element {
                         <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">
                           {t('projectArchive.missingFileHint', {
                             defaultValue:
-                              '{{file}} 尚不存在。已加载初始模板，点击保存即可创建文件。',
+                              '{{file}} 尚不存在。已加载初始模板，点击保存即可创建文件�?,
                             file: activeFile.filename || activeFile.title
                           })}
                         </p>
@@ -667,7 +667,7 @@ export function ProjectArchivePage(): React.JSX.Element {
                       {!activeFile.missingFile && activeFile.source === 'workspace-root' && (
                         <p className="rounded-md border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-xs text-blue-600 dark:text-blue-400">
                           {t('projectArchive.legacyLocationHint', {
-                            defaultValue: '当前文件来自工作目录根部旧位置，保存会继续写回原处。'
+                            defaultValue: '当前文件来自工作目录根部旧位置，保存会继续写回原处�?
                           })}
                         </p>
                       )}
@@ -676,7 +676,7 @@ export function ProjectArchivePage(): React.JSX.Element {
                         value={activeFile.draftContent}
                         onChange={(event) => updateDraft(event.target.value)}
                         placeholder={t('projectArchive.placeholder', {
-                          defaultValue: '在这里编辑 {{file}} ...',
+                          defaultValue: '在这里编�?{{file}} ...',
                           file: activeFile.filename || activeFile.title
                         })}
                         rows={20}
@@ -695,7 +695,7 @@ export function ProjectArchivePage(): React.JSX.Element {
                             <Save className="mr-1.5 size-3.5" />
                           )}
                           {saving
-                            ? t('projectArchive.savingAction', { defaultValue: '保存中...' })
+                            ? t('projectArchive.savingAction', { defaultValue: '保存�?..' })
                             : tCommon('action.save', { defaultValue: '保存' })}
                         </Button>
                         <Button
@@ -714,7 +714,7 @@ export function ProjectArchivePage(): React.JSX.Element {
               </div>
               {error && (
                 <div className="border-t px-5 py-3 text-sm text-destructive">
-                  {t('projectArchive.errorLabel', { defaultValue: '错误：' })}
+                  {t('projectArchive.errorLabel', { defaultValue: '错误�? })}
                   {error}
                 </div>
               )}

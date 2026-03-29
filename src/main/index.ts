@@ -77,9 +77,9 @@ import { setPluginManager } from './channels/auto-reply'
 const channelManager = new ChannelManager()
 setPluginManager(channelManager)
 channelManager.registerFactory('feishu-bot', createFeishuService)
-// Feishu uses official SDK WSClient â€” no generic parser needed
+// Feishu uses official SDK WSClient â€?no generic parser needed
 channelManager.registerFactory('dingtalk-bot', createDingTalkService)
-// DingTalk uses built-in Stream protocol handling â€” no generic parser needed
+// DingTalk uses built-in Stream protocol handling â€?no generic parser needed
 channelManager.registerFactory('telegram-bot', createTelegramService)
 channelManager.registerParser('telegram-bot', parseTelegramWsMessage)
 channelManager.registerFactory('discord-bot', createDiscordService)
@@ -213,7 +213,7 @@ function createTray(): void {
 
   tray = new Tray(getTrayIcon())
 
-  tray.setToolTip('OpenCowork')
+  tray.setToolTip('iwhaleCopilot')
 
   const contextMenu = Menu.buildFromTemplate([
     {
@@ -423,8 +423,8 @@ if (gotSingleInstanceLock) {
     console.log(`[CrashLogger] Logs will be written to ${getCrashLogDir()}`)
 
     // Set app identity for Windows integration
-    app.setName('OpenCoWork')
-    electronApp.setAppUserModelId('com.opencowork.app')
+    app.setName('iwhaleCopilot')
+    electronApp.setAppUserModelId('com.iwhaleCopilot.app')
 
     // Default open or close DevTools by F12 in development
 

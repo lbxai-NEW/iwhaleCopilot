@@ -33,7 +33,7 @@ export interface ToolCallState {
 /**
  * A simple queue that allows external code to push messages into a running
  * agent loop. The loop drains the queue at iteration boundaries (between
- * turns) and appends the messages to the conversation â€” matching Claude
+ * turns) and appends the messages to the conversation â€?matching Claude
  * Code's behavior of delivering teammate messages between turns.
  */
 export class MessageQueue {

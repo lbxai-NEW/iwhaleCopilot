@@ -57,7 +57,7 @@ interface PluginAutoReplyTask {
 }
 
 const PLUGIN_STREAM_DELTA_FLUSH_MS = 66
-const PLUGIN_PROCESSING_ACK_MESSAGE = '已收到消息，正在处理，请稍候。'
+const PLUGIN_PROCESSING_ACK_MESSAGE = '已收到消息，正在处理，请稍候�?
 
 function buildPluginMessageSessionKey(pluginId: string, chatId: string): string {
   return `plugin:${pluginId}:chat:${encodeURIComponent(chatId)}`
@@ -138,15 +138,15 @@ async function _runPluginAgent(task: PluginAutoReplyTask): Promise<void> {
     const ready = await ensureProviderAuthReady(targetProviderId)
     if (!ready) {
       console.error('[PluginAutoReply] Provider auth missing')
-      await sendChannelNotice('未配置或未完成认证的模型服务商，请在设置中完成配置后再试。')
+      await sendChannelNotice('未配置或未完成认证的模型服务商，请在设置中完成配置后再试�?)
       return
     }
   }
 
   const providerConfig = getProviderConfig(channelMeta?.providerId, channelMeta?.model)
   if (!providerConfig) {
-    console.error('[PluginAutoReply] No provider config — API key not configured')
-    await sendChannelNotice('未配置模型服务商或 API Key，请在设置中完成配置后再试。')
+    console.error('[PluginAutoReply] No provider config �?API key not configured')
+    await sendChannelNotice('未配置模型服务商�?API Key，请在设置中完成配置后再试�?)
     return
   }
 
@@ -162,21 +162,21 @@ async function _runPluginAgent(task: PluginAutoReplyTask): Promise<void> {
     const speechModelId = providerStore.activeSpeechModelId
     if (!speechProviderId || !speechModelId) {
       await sendChannelNotice(
-        '已收到语音消息，但未配置语音识别模型。请在 设置 → 模型 → 语音识别模型 中选择后再试。'
+        '已收到语音消息，但未配置语音识别模型。请�?设置 �?模型 �?语音识别模型 中选择后再试�?
       )
       return
     }
 
     const ready = await ensureProviderAuthReady(speechProviderId)
     if (!ready) {
-      await sendChannelNotice('语音识别服务商认证未完成，请在 设置 → 模型 中完成认证后再试。')
+      await sendChannelNotice('语音识别服务商认证未完成，请�?设置 �?模型 中完成认证后再试�?)
       return
     }
 
     const openAiConfig = resolveOpenAiProviderConfig(speechProviderId, speechModelId)
     if (!openAiConfig) {
       await sendChannelNotice(
-        '语音识别需要 OpenAI 兼容服务商。请在 设置 → 模型 → 语音识别模型 中选择 OpenAI 兼容模型后再试。'
+        '语音识别需�?OpenAI 兼容服务商。请�?设置 �?模型 �?语音识别模型 中选择 OpenAI 兼容模型后再试�?
       )
       return
     }
@@ -190,7 +190,7 @@ async function _runPluginAgent(task: PluginAutoReplyTask): Promise<void> {
       })) as { ok?: boolean; base64?: string; mediaType?: string; error?: string }
 
       if (!download?.base64 || download.error) {
-        await sendChannelNotice(`语音下载失败：${download?.error ?? 'unknown error'}`)
+        await sendChannelNotice(`语音下载失败�?{download?.error ?? 'unknown error'}`)
         return
       }
 
@@ -212,7 +212,7 @@ async function _runPluginAgent(task: PluginAutoReplyTask): Promise<void> {
       effectiveContent = transcript.trim() ? transcript : '[语音已转写，但内容为空]'
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
-      await sendChannelNotice(`语音转写失败：${msg}`)
+      await sendChannelNotice(`语音转写失败�?{msg}`)
       return
     }
   } else if (task.audio) {
@@ -574,7 +574,7 @@ async function _runPluginAgent(task: PluginAutoReplyTask): Promise<void> {
   const messages = useChatStore.getState().getSessionMessages(sessionId)
 
   // Filter out empty assistant messages (can occur if a previous run was interrupted
-  // or duplicate triggers left orphaned placeholders) — API rejects empty assistant turns
+  // or duplicate triggers left orphaned placeholders) �?API rejects empty assistant turns
   const historyMessages = messages
     .slice(0, -1) // Exclude current assistant placeholder
     .filter((m) => {
@@ -819,7 +819,7 @@ async function _runPluginAgent(task: PluginAutoReplyTask): Promise<void> {
   useChatStore.getState().setStreamingMessageId(sessionId, null)
 
   // Persist the final message state to DB.
-  // Do NOT overwrite content with fullText — the message content already contains
+  // Do NOT overwrite content with fullText �?the message content already contains
   // structured blocks (text + tool_use) built up during streaming via appendTextDelta
   // and appendToolUse. Overwriting with plain text would destroy tool_use blocks.
   // Trigger a DB flush by calling updateMessage with the current content.
@@ -830,8 +830,8 @@ async function _runPluginAgent(task: PluginAutoReplyTask): Promise<void> {
   }
 
   const fallbackMessage = lastError
-    ? `模型运行失败：${lastError}`
-    : '模型未返回文本回复，请检查当前模型配置'
+    ? `模型运行失败�?{lastError}`
+    : '模型未返回文本回复，请检查当前模型配�?
 
   // Finish CardKit card
   if (streamingActive) {
@@ -874,7 +874,7 @@ async function _runPluginAgent(task: PluginAutoReplyTask): Promise<void> {
 
 /**
  * Initialize the global plugin auto-reply listener.
- * Idempotent — safe to call multiple times.
+ * Idempotent �?safe to call multiple times.
  */
 export function initPluginAutoReplyListener(): void {
   if (window.__pluginAutoReplyListenerActive) return

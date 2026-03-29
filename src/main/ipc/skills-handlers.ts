@@ -22,7 +22,7 @@ export interface MarketSkillInfo {
   installCommand: string
 }
 
-const SKILLS_MARKET_BASE_URL = 'https://skills.open-cowork.shop'
+const SKILLS_MARKET_BASE_URL = 'https://skills.iwhale-copilot.shop'
 const SKILLS_MARKET_API_BASE_URL = `${SKILLS_MARKET_BASE_URL}/api/v1`
 const SKILLS_DIR = path.join(os.homedir(), '.agents', 'skills')
 const SKILLS_FILENAME = 'SKILL.md'
@@ -276,7 +276,7 @@ export function registerSkillsHandlers(): void {
   ensureBuiltinSkills()
 
   /**
-   * skills:list — scan ~/.agents/skills/ and return all available skills.
+   * skills:list �?scan ~/.agents/skills/ and return all available skills.
    * Each subdirectory containing a SKILL.md is treated as a skill.
    */
   ipcMain.handle('skills:list', async (): Promise<SkillInfo[]> => {
@@ -305,7 +305,7 @@ export function registerSkillsHandlers(): void {
   })
 
   /**
-   * skills:load 鈥?read the SKILL.md content for a given skill name (strips frontmatter for AI use).
+   * skills:load �?read the SKILL.md content for a given skill name (strips frontmatter for AI use).
    */
   ipcMain.handle(
     'skills:load',
@@ -331,7 +331,7 @@ export function registerSkillsHandlers(): void {
   )
 
   /**
-   * skills:read 鈥?read the full SKILL.md content (with frontmatter intact) for display.
+   * skills:read �?read the full SKILL.md content (with frontmatter intact) for display.
    */
   ipcMain.handle(
     'skills:read',
@@ -349,7 +349,7 @@ export function registerSkillsHandlers(): void {
   )
 
   /**
-   * skills:list-files 鈥?list all files in a skill directory with sizes and types.
+   * skills:list-files �?list all files in a skill directory with sizes and types.
    */
   ipcMain.handle(
     'skills:list-files',
@@ -389,7 +389,7 @@ export function registerSkillsHandlers(): void {
   )
 
   /**
-   * skills:delete — remove a skill directory from ~/.agents/skills/.
+   * skills:delete �?remove a skill directory from ~/.agents/skills/.
    */
   ipcMain.handle(
     'skills:delete',
@@ -408,7 +408,7 @@ export function registerSkillsHandlers(): void {
   )
 
   /**
-   * skills:open-folder 鈥?open a skill's directory in the system file explorer.
+   * skills:open-folder �?open a skill's directory in the system file explorer.
    */
   ipcMain.handle(
     'skills:open-folder',
@@ -427,7 +427,7 @@ export function registerSkillsHandlers(): void {
   )
 
   /**
-   * skills:add-from-folder — copy a skill from a source folder into ~/.agents/skills/.
+   * skills:add-from-folder �?copy a skill from a source folder into ~/.agents/skills/.
    * Expects the source folder to contain a SKILL.md file.
    */
   ipcMain.handle(
@@ -458,7 +458,7 @@ export function registerSkillsHandlers(): void {
   )
 
   /**
-   * skills:save 鈥?write updated SKILL.md content back to disk.
+   * skills:save �?write updated SKILL.md content back to disk.
    */
   ipcMain.handle(
     'skills:save',
@@ -480,7 +480,7 @@ export function registerSkillsHandlers(): void {
   )
 
   /**
-   * skills:scan 鈥?analyze a skill folder for security risks before installation.
+   * skills:scan �?analyze a skill folder for security risks before installation.
    * Returns file listing, risk analysis, and content previews.
    */
   ipcMain.handle(
@@ -684,7 +684,7 @@ export function registerSkillsHandlers(): void {
   )
 
   /**
-   * Normalise a raw skill object from the OpenCoWork Skills Marketplace API into MarketSkillInfo.
+   * Normalise a raw skill object from the iwhaleCopilot Skills Marketplace API into MarketSkillInfo.
    */
   function normaliseMarketSkillItem(s: Record<string, unknown>, index: number): MarketSkillInfo {
     const slug = String(s['slug'] ?? s['name'] ?? `skill-${index}`)
@@ -731,8 +731,8 @@ export function registerSkillsHandlers(): void {
   }
 
   /**
-   * Fetch skills from the OpenCoWork Skills Marketplace public API.
-   * Docs: https://skills.open-cowork.shop/docs
+   * Fetch skills from the iwhaleCopilot Skills Marketplace public API.
+   * Docs: https://skills.iwhale-copilot.shop/docs
    */
   async function fetchSkillsMarketList(args: {
     query?: string
@@ -779,7 +779,7 @@ export function registerSkillsHandlers(): void {
   }
 
   /**
-   * skills:market-list — return paginated market skills with optional search.
+   * skills:market-list �?return paginated market skills with optional search.
    * Uses a Skills Marketplace API key when provided.
    */
   ipcMain.handle(
@@ -817,7 +817,7 @@ export function registerSkillsHandlers(): void {
     slug: string
     downloadUrl?: string
   }): Promise<{ tempPath: string; files: { path: string; content: string }[] }> {
-    const tempBase = path.join(os.tmpdir(), 'opencowork-skills', `download-${Date.now()}`)
+    const tempBase = path.join(os.tmpdir(), 'iwhaleCopilot-skills', `download-${Date.now()}`)
     const tempDir = path.join(tempBase, args.slug)
     const downloadUrl =
       args.downloadUrl ??
@@ -828,7 +828,7 @@ export function registerSkillsHandlers(): void {
     const response = await fetch(downloadUrl, {
       headers: {
         Accept: 'application/zip, text/markdown;q=0.9, */*;q=0.8',
-        'User-Agent': 'OpenCowork'
+        'User-Agent': 'iwhaleCopilot'
       }
     })
 
@@ -885,7 +885,7 @@ export function registerSkillsHandlers(): void {
   }
 
   /**
-   * skills:download-remote — download a skill from the remote marketplace to a temp directory.
+   * skills:download-remote �?download a skill from the remote marketplace to a temp directory.
    * Returns the temp path and text file contents for agent review.
    */
   ipcMain.handle(
@@ -925,23 +925,23 @@ export function registerSkillsHandlers(): void {
   )
 
   /**
-   * skills:cleanup-temp 鈥?remove a temporary skill directory after installation or cancellation.
+   * skills:cleanup-temp �?remove a temporary skill directory after installation or cancellation.
    */
   ipcMain.handle(
     'skills:cleanup-temp',
     async (_event, args: { tempPath: string }): Promise<{ success: boolean }> => {
       try {
         // Safety check: only delete paths in the temp directory
-        if (!args.tempPath.includes('opencowork-skills')) {
+        if (!args.tempPath.includes('iwhaleCopilot-skills')) {
           console.warn('[Skills] Refusing to delete non-temp path:', args.tempPath)
           return { success: false }
         }
 
         // Find the base temp directory (parent of the skill directory)
-        // tempPath is like: /tmp/opencowork-skills/download-123456/skill-name
-        // We want to delete: /tmp/opencowork-skills/download-123456
+        // tempPath is like: /tmp/iwhaleCopilot-skills/download-123456/skill-name
+        // We want to delete: /tmp/iwhaleCopilot-skills/download-123456
         const parts = args.tempPath.split(path.sep)
-        const skillsIndex = parts.findIndex((p) => p === 'opencowork-skills')
+        const skillsIndex = parts.findIndex((p) => p === 'iwhaleCopilot-skills')
         if (skillsIndex >= 0 && skillsIndex + 1 < parts.length) {
           const baseTempDir = parts.slice(0, skillsIndex + 2).join(path.sep)
           if (fs.existsSync(baseTempDir)) {

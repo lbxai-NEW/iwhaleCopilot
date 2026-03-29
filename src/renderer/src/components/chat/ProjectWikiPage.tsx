@@ -225,7 +225,7 @@ export function ProjectWikiPage(): React.JSX.Element {
     })) as WikiProjectStateRow
     setProjectState(nextState)
     window.dispatchEvent(
-      new CustomEvent('opencowork:wiki-search-changed', {
+      new CustomEvent('iwhaleCopilot:wiki-search-changed', {
         detail: { projectId: activeProjectId, enabled }
       })
     )
@@ -266,10 +266,10 @@ export function ProjectWikiPage(): React.JSX.Element {
       )
       toast.success(
         mode === 'incremental'
-          ? 'Wiki 已增量更新'
+          ? 'Wiki 已增量更�?
           : mode === 'full'
             ? 'Wiki 已生成（旧结构已自动升级为树形）'
-            : 'Wiki 已重新生成'
+            : 'Wiki 已重新生�?
       )
       await loadData()
     } catch (error) {
@@ -296,9 +296,9 @@ export function ProjectWikiPage(): React.JSX.Element {
     cancelWikiGeneration()
     setRunningAction(null)
     setGenerationProgress((current) =>
-      current ? { ...current, stage: 'cancelled', message: 'Wiki 生成已取消' } : current
+      current ? { ...current, stage: 'cancelled', message: 'Wiki 生成已取�? } : current
     )
-    toast.info('Wiki 生成已取消')
+    toast.info('Wiki 生成已取�?)
   }
 
   const renderTreeNode = (node: WikiTreeNode): React.JSX.Element => {
@@ -333,7 +333,7 @@ export function ProjectWikiPage(): React.JSX.Element {
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-medium">{node.name}</div>
             <div className="mt-1 line-clamp-2 text-[11px] text-muted-foreground">
-              {node.description || '无描述'}
+              {node.description || '无描�?}
             </div>
             <div className="mt-1 text-[10px] text-muted-foreground/80">状态：{node.status}</div>
           </div>
@@ -378,7 +378,7 @@ export function ProjectWikiPage(): React.JSX.Element {
                 上次全量 Commit
               </div>
               <div className="mt-1 break-all text-[11px]">
-                {projectState?.last_full_generated_commit_id ?? '—'}
+                {projectState?.last_full_generated_commit_id ?? '�?}
               </div>
             </div>
             <div className="flex gap-2 pt-1">
@@ -390,7 +390,7 @@ export function ProjectWikiPage(): React.JSX.Element {
                 disabled={runningAction !== null}
               >
                 <RefreshCw className="size-3.5" />
-                {runningAction === 'incremental' ? '增量中' : '增量生成'}
+                {runningAction === 'incremental' ? '增量�? : '增量生成'}
               </Button>
               <Button
                 size="sm"
@@ -400,7 +400,7 @@ export function ProjectWikiPage(): React.JSX.Element {
                 disabled={runningAction !== null}
               >
                 <RotateCcw className="size-3.5" />
-                {runningAction === 'generate' ? '生成中' : '全量生成'}
+                {runningAction === 'generate' ? '生成�? : '全量生成'}
               </Button>
               <Button
                 size="sm"
@@ -410,7 +410,7 @@ export function ProjectWikiPage(): React.JSX.Element {
                 disabled={runningAction !== null}
               >
                 <RotateCcw className="size-3.5" />
-                {runningAction === 'regenerate' ? '重建中' : '重新生成'}
+                {runningAction === 'regenerate' ? '重建�? : '重新生成'}
               </Button>
             </div>
             {generationProgress && (
@@ -460,7 +460,7 @@ export function ProjectWikiPage(): React.JSX.Element {
               {activeDocument?.description ?? activeProject.workingFolder ?? '尚未生成文档'}
             </div>
             <div className="text-[11px] text-muted-foreground">
-              文档状态：{activeDocument?.status ?? '—'}
+              文档状态：{activeDocument?.status ?? '�?}
             </div>
           </div>
           <Button
@@ -500,7 +500,7 @@ export function ProjectWikiPage(): React.JSX.Element {
                     <div className="font-medium text-foreground">{section.title}</div>
                     <div className="mt-1 space-y-1">
                       {section.sources.length === 0 ? (
-                        <div>无来源文件</div>
+                        <div>无来源文�?/div>
                       ) : (
                         section.sources.map((source) => (
                           <div key={source.id} className="break-all">

@@ -1,6 +1,6 @@
 {
   "sidebar": {
-    "openCowork": "OpenCowork",
+    "iwhaleCopilot": "iwhaleCopilot",
     "conversations": "Conversations",
     "newConversation": "New conversation (Ctrl+N)",
     "exportAll": "Export all conversations",
@@ -65,16 +65,16 @@
   "topbar": {
     "togglePanel": "Toggle Panel",
     "clarifyAutoAcceptShort": "Auto Q",
-    "clarifyAutoAcceptOn": "Clarify auto-accept is enabled — AskUserQuestion recommended answers are selected and submitted automatically",
+    "clarifyAutoAcceptOn": "Clarify auto-accept is enabled �?AskUserQuestion recommended answers are selected and submitted automatically",
     "clarifyAutoAcceptOff": "Clarify auto-accept is disabled",
     "clarifyPlanModeAutoSwitchTooltip": "Auto-switch target mode after Clarify enters Plan Mode",
     "clarifyPlanModeAutoSwitchOff": "Stay",
     "clarifyPlanModeAutoSwitchCode": "To Code",
     "clarifyPlanModeAutoSwitchAcp": "To ACP",
-    "autoApproveOn": "Auto-approve is ON — all tools run without confirmation",
-    "autoApproveOff": "Auto-approve is OFF — tool calls require confirmation",
+    "autoApproveOn": "Auto-approve is ON �?all tools run without confirmation",
+    "autoApproveOff": "Auto-approve is OFF �?tool calls require confirmation",
     "pendingCount": "{{count}} pending",
-    "toolCallAwaiting": "Tool call awaiting approval — press Y to allow, N to deny",
+    "toolCallAwaiting": "Tool call awaiting approval �?press Y to allow, N to deny",
     "subAgentsRunning": "{{count}} sub-agents running",
     "errorsCount": "{{count}} error(s)",
     "toolCallsFailed": "{{count}} tool call(s) failed",
@@ -86,7 +86,7 @@
     "autoModelDesc": "Use the fast model to classify the latest input, then dynamically choose the main or fast model",
     "autoModelTooltip": "Auto · This turn used {{route}} · {{model}}",
     "autoModelTooltipIdle": "Auto · No turn sent yet, routing happens right before send",
-    "autoModelRouting": "Auto · Deciding the complexity of this turn…",
+    "autoModelRouting": "Auto · Deciding the complexity of this turn�?,
     "autoModelRoutingShort": "Routing",
     "autoModelMain": "main model",
     "autoModelFast": "fast model",
@@ -242,7 +242,7 @@
     "reportBody": "Result Body",
     "summary": "Result Summary",
     "recentProgress": "Recent Progress",
-    "summaryStreaming": "Generating a progress summary…",
+    "summaryStreaming": "Generating a progress summary�?,
     "summaryEmpty": "No summary available",
     "emptyFiltered": "No execution records match the current filter",
     "noToolCalls": "No tool calls recorded",
@@ -258,7 +258,7 @@
     "reportStatusRetrying": "Retrying",
     "reportStatusFallback": "Fallback",
     "reportStatusMissing": "Missing",
-    "reportRetrying": "Regenerating the final report…",
+    "reportRetrying": "Regenerating the final report�?,
     "reportEmpty": "No final report available"
   },
   "layout": {
@@ -302,16 +302,16 @@
       "cowork": {
         "summary": "The agent works as a collaborative partner: it explains its approach, follows a Plan-Act-Observe loop, and handles both coding and non-coding tasks like research, DevOps, or project setup. The right panel opens automatically for step tracking.",
         "solves": [
-          "Multi-step workflows mixing research, planning, file changes, and terminal commands — the agent explains each step",
+          "Multi-step workflows mixing research, planning, file changes, and terminal commands �?the agent explains each step",
           "Tasks beyond pure coding: project setup, documentation, DevOps, analysis, or anything requiring coordination",
           "Situations where you want visibility into the agent's thought process and intermediate results"
         ]
       },
       "code": {
-        "summary": "The agent acts as a focused pair programmer. It reads before editing, matches your codebase style, makes surgical changes, and keeps explanations minimal — letting the code speak for itself.",
+        "summary": "The agent acts as a focused pair programmer. It reads before editing, matches your codebase style, makes surgical changes, and keeps explanations minimal �?letting the code speak for itself.",
         "solves": [
           "Precise implementation: writing features, fixing bugs, refactoring, or completing modules with engineering discipline",
-          "When you want clean code output with minimal narration — terse confirmation instead of verbose walk-throughs",
+          "When you want clean code output with minimal narration �?terse confirmation instead of verbose walk-throughs",
           "Changes that demand strict attention to existing conventions, types, imports, and API contracts"
         ]
       },
@@ -455,7 +455,7 @@
   },
   "translatePage": {
     "title": "AI Translate",
-    "subtitle": "Powered by AI models — no third-party APIs",
+    "subtitle": "Powered by AI models �?no third-party APIs",
     "back": "Back",
     "source": "From",
     "target": "To",
@@ -480,10 +480,10 @@
     "modeSimple": "Simple",
     "modeSimpleDesc": "Fast single-pass streaming translation",
     "modeAgent": "Agent",
-    "modeAgentDesc": "Multi-step agentic translation with tool use — higher quality for complex texts",
+    "modeAgentDesc": "Multi-step agentic translation with tool use �?higher quality for complex texts",
     "selectFile": "Select file",
-    "selectFileDesc": "Load a file (md, txt, docx…) as the source text",
-    "agentTranslating": "Agent translating…",
+    "selectFileDesc": "Load a file (md, txt, docx�? as the source text",
+    "agentTranslating": "Agent translating�?,
     "agentSteps": "Agent steps",
     "agentDropZone": "Drop a file here, or click to select",
     "agentDropZoneFormats": "Supports md, txt, docx, html, json, csv and more",
@@ -589,8 +589,8 @@
     "agentReviewFailed": "Failed",
     "agentReviewing": "Reviewing...",
     "downloading": "Downloading...",
-    "noApiKeyTitle": "OpenCoWork Skills API key not configured",
-    "noApiKeyDesc": "Set your API key via the \u2699\ufe0f icon in the top bar to browse the skills.open-cowork.shop marketplace.",
+    "noApiKeyTitle": "iwhaleCopilot Skills API key not configured",
+    "noApiKeyDesc": "Set your API key via the \u2699\ufe0f icon in the top bar to browse the skills.iwhale-copilot.shop marketplace.",
     "getApiKey": "Get API Key"
   }
 }

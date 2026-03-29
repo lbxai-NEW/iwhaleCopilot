@@ -451,7 +451,7 @@ ${prompt}
 ## Delivery Instructions
 ${deliveryInstructions}
 
-Match the language of the task prompt in your delivery message (Chinese task â†’ Chinese reply, English task â†’ English reply). Be warm and friendly.
+Match the language of the task prompt in your delivery message (Chinese task â†?Chinese reply, English task â†?English reply). Be warm and friendly.
 
 Begin working on this task now.`
 

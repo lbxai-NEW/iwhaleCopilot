@@ -15,10 +15,10 @@ export const TEAM_TOOL_NAMES = new Set(TEAM_TOOLS.map((t) => t.definition.name))
 
 /**
  * Register all Agent Team tools into the global tool registry
- * and set up the persistent teamEvents â†’ team-store subscription.
+ * and set up the persistent teamEvents â†?team-store subscription.
  *
  * Call this once at application startup. The event subscription is
- * global and never unsubscribed â€” teammate agent loops outlive the
+ * global and never unsubscribed â€?teammate agent loops outlive the
  * lead's agent loop, so scoped subscriptions would lose events.
  *
  * Guard: safe to call multiple times (e.g. HMR / StrictMode);

@@ -2,7 +2,7 @@ import { McpClientWrapper } from './mcp-client'
 import type { McpServerConfig, McpServerInfo } from './mcp-types'
 
 /**
- * McpManager â€” manages multiple MCP server connections with lifecycle control.
+ * McpManager â€?manages multiple MCP server connections with lifecycle control.
  *
  * Similar pattern to PluginManager but for MCP protocol servers.
  */
@@ -55,7 +55,7 @@ export class McpManager {
     if (!client) return undefined
 
     return {
-      config: { id } as McpServerConfig, // minimal â€” full config comes from persistence
+      config: { id } as McpServerConfig, // minimal â€?full config comes from persistence
       status: client.status,
       tools: client.tools,
       resources: client.resources,

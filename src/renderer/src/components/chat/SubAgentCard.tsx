@@ -108,7 +108,7 @@ function SubAgentCardInner({
     if (!trimmed) return ''
     const limit = isRunning ? 220 : 260
     if (trimmed.length <= limit) return trimmed
-    return isRunning ? `…${trimmed.slice(-limit)}` : `${trimmed.slice(0, limit)}…`
+    return isRunning ? `�?{trimmed.slice(-limit)}` : `${trimmed.slice(0, limit)}…`
   }, [previewSource, isRunning])
 
   const handleOpenPanel = (): void => {

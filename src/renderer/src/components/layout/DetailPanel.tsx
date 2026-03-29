@@ -347,10 +347,10 @@ export function SubAgentExecutionDetailContent({
                 )}
               >
                 {status === 'running'
-                  ? t('subAgentsPanel.running', { defaultValue: '运行中' })
+                  ? t('subAgentsPanel.running', { defaultValue: '运行�? })
                   : status === 'failed'
                     ? t('status.failed', { ns: 'common', defaultValue: '失败' })
-                    : t('subAgentsPanel.completed', { defaultValue: '已完成' })}
+                    : t('subAgentsPanel.completed', { defaultValue: '已完�? })}
               </Badge>
               <span className="flex items-center gap-1 text-xs text-muted-foreground/70">
                 <Clock className="size-3.5" />
@@ -393,11 +393,11 @@ export function SubAgentExecutionDetailContent({
               ) : (
                 <div className="text-sm text-muted-foreground/70">
                   {agent.reportStatus === 'retrying'
-                    ? t('subAgentsPanel.reportStatusRetrying', { defaultValue: '补救中' })
+                    ? t('subAgentsPanel.reportStatusRetrying', { defaultValue: '补救�? })
                     : agent.reportStatus === 'missing'
-                      ? t('subAgentsPanel.reportMissing', { defaultValue: '未捕获到总结报告。' })
+                      ? t('subAgentsPanel.reportMissing', { defaultValue: '未捕获到总结报告�? })
                       : t('subAgentsPanel.reportPending', {
-                          defaultValue: '当前 SubAgent 尚未生成总结报告。'
+                          defaultValue: '当前 SubAgent 尚未生成总结报告�?
                         })}
                 </div>
               )}
@@ -484,31 +484,31 @@ export function SubAgentExecutionDetailContent({
               <div className="space-y-3 text-sm">
                 <div>
                   <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground/55">
-                    {t('subAgentsPanel.running', { defaultValue: '状态' })}
+                    {t('subAgentsPanel.running', { defaultValue: '状�? })}
                   </div>
                   <div className="mt-1 text-foreground/85">
                     {status === 'running'
-                      ? t('subAgentsPanel.running', { defaultValue: '运行中' })
+                      ? t('subAgentsPanel.running', { defaultValue: '运行�? })
                       : status === 'failed'
                         ? t('status.failed', { ns: 'common', defaultValue: '失败' })
-                        : t('subAgentsPanel.completed', { defaultValue: '已完成' })}
+                        : t('subAgentsPanel.completed', { defaultValue: '已完�? })}
                   </div>
                 </div>
                 <div>
                   <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground/55">
-                    {t('detailPanel.iterations', { count: 0 }).split('：')[0]}
+                    {t('detailPanel.iterations', { count: 0 }).split('�?)[0]}
                   </div>
                   <div className="mt-1 text-foreground/85">{agent.iteration}</div>
                 </div>
                 <div>
                   <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground/55">
-                    {t('detailPanel.toolCalls', { count: 0 }).split('：')[0]}
+                    {t('detailPanel.toolCalls', { count: 0 }).split('�?)[0]}
                   </div>
                   <div className="mt-1 text-foreground/85">{agent.toolCalls.length}</div>
                 </div>
                 <div>
                   <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground/55">
-                    {t('layout.createdAt', { defaultValue: '开始时间' })}
+                    {t('layout.createdAt', { defaultValue: '开始时�? })}
                   </div>
                   <div className="mt-1 text-foreground/85">{formatDate(agent.startedAt)}</div>
                 </div>

@@ -517,7 +517,7 @@ class OpenAIChatProvider implements APIProvider {
         }
       }
 
-      // Handle tool results â†’ role: "tool"
+      // Handle tool results â†?role: "tool"
       const toolResults = blocks.filter((b) => b.type === 'tool_result')
       if (toolResults.length > 0) {
         for (const tr of toolResults) {

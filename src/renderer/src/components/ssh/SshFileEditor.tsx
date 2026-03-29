@@ -156,7 +156,7 @@ export function SshFileEditor({
         <span className="truncate" title={filePath}>
           {fileName}
         </span>
-        {modified && <span className="text-amber-500">‚óè</span>}
+        {modified && <span className="text-amber-500">‚ó?/span>}
         <div className="flex-1" />
         <Button
           variant="ghost"

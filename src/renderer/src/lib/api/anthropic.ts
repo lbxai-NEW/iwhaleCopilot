@@ -132,8 +132,8 @@ class AnthropicProvider implements APIProvider {
     }
 
     // Anthropic splits usage across two events:
-    // - message_start â†’ input_tokens, cache_creation_input_tokens, cache_read_input_tokens
-    // - message_delta â†’ output_tokens
+    // - message_start â†?input_tokens, cache_creation_input_tokens, cache_read_input_tokens
+    // - message_delta â†?output_tokens
     // We accumulate the message_start usage and merge it into message_end.
     const pendingUsage: TokenUsage = { inputTokens: 0, outputTokens: 0 }
 

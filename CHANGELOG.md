@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **OpenCowork** will be documented in this file.
+All notable changes to **iwhaleCopilot** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com).
 
 ## [0.7.3] - 2026-03-27
@@ -78,7 +78,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com).
 
 ### Added
 
-- Added SSH configuration import support for both OpenCoWork exports and OpenSSH config files, including conflict preview, selective import actions, and automatic connection list refresh.
+- Added SSH configuration import support for both iwhaleCopilot exports and OpenSSH config files, including conflict preview, selective import actions, and automatic connection list refresh.
 - Added an application-level auto-update toggle in Settings so automatic update checks can be enabled or disabled persistently.
 
 ### Changed

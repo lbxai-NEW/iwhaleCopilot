@@ -5,7 +5,7 @@ import * as os from 'os'
 import { McpManager } from '../mcp/mcp-manager'
 import type { McpServerConfig } from '../mcp/mcp-types'
 
-const DATA_DIR = path.join(os.homedir(), '.open-cowork')
+const DATA_DIR = path.join(os.homedir(), '.iwhale-copilot')
 const MCP_FILE = path.join(DATA_DIR, 'mcp-servers.json')
 
 // ── Persistence helpers ──

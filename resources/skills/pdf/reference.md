@@ -490,19 +490,19 @@ doc.build(story)
    - Page number: Fixed `50pt` (enough for 3-4 digit numbers, ensures right alignment)
 3. **Dynamic dot count**: `int(dots_column_width / 4.5)` for 7pt font (adjust based on font size)
 4. **Dot styling**: Small font (7-8pt) and gray color (#888888) for professional look
-5. **Alignment sequence**: LEFT (title) ‚Üí LEFT (dots flow from title) ‚Üí RIGHT (page numbers)
+5. **Alignment sequence**: LEFT (title) ‚Ü?LEFT (dots flow from title) ‚Ü?RIGHT (page numbers)
 6. **Zero padding**: Essential for seamless visual connection between columns
 7. **Indentation**: Use leading spaces in title text for hierarchy (e.g., " 1.1 Subsection")
 
 **MANDATORY STYLE REQUIREMENTS:**
 
-- ‚úÖ USE FIXED WIDTHS: Percentage-based widths are STRICTLY FORBIDDEN. You MUST use fixed values to guarantee alignment, especially for page numbers.
-- ‚úÖ DYNAMIC LEADER DOTS: Hard-coded dot counts are STRICTLY FORBIDDEN. You MUST calculate the number of dots dynamically based on the column width to prevent overflow or wrapping.
-- ‚úÖ MINIMUM COLUMN WIDTH: The page number column MUST be at least 40pt wide. Anything less will prevent proper right alignment.
-- ‚úÖ DOT FONT SIZE: Leader dot font size MUST NOT EXCEED 8pt. Larger sizes will ruin the dot density and are unacceptable.
-- ‚úÖ DOT ALIGNMENT: Dots MUST remain left-aligned to maintain the visual flow from the title. Right-aligning dots is forbidden.
-- ‚úÖ ZERO PADDING: Padding between columns MUST be set to exactly 0. Any gap will create a break in the dot line and is not allowed.
-- ‚úÖ USE PARAGRAPH OBJECTS: Bold text MUST be wrapped in a Paragraph() object like `Paragraph('<b>Text</b>', style)`. Using plain strings like `'<b>Text</b>'` is strictly STRICTLY FORBIDDEN as styles will not render.
+- ‚ú?USE FIXED WIDTHS: Percentage-based widths are STRICTLY FORBIDDEN. You MUST use fixed values to guarantee alignment, especially for page numbers.
+- ‚ú?DYNAMIC LEADER DOTS: Hard-coded dot counts are STRICTLY FORBIDDEN. You MUST calculate the number of dots dynamically based on the column width to prevent overflow or wrapping.
+- ‚ú?MINIMUM COLUMN WIDTH: The page number column MUST be at least 40pt wide. Anything less will prevent proper right alignment.
+- ‚ú?DOT FONT SIZE: Leader dot font size MUST NOT EXCEED 8pt. Larger sizes will ruin the dot density and are unacceptable.
+- ‚ú?DOT ALIGNMENT: Dots MUST remain left-aligned to maintain the visual flow from the title. Right-aligning dots is forbidden.
+- ‚ú?ZERO PADDING: Padding between columns MUST be set to exactly 0. Any gap will create a break in the dot line and is not allowed.
+- ‚ú?USE PARAGRAPH OBJECTS: Bold text MUST be wrapped in a Paragraph() object like `Paragraph('<b>Text</b>', style)`. Using plain strings like `'<b>Text</b>'` is strictly STRICTLY FORBIDDEN as styles will not render.
 
 #### CRITICAL: Table Cell Content Must Use Paragraph
 
@@ -538,7 +538,7 @@ cell_style = ParagraphStyle(
     alignment=TA_CENTER
 )
 
-# ‚úÖ CORRECT: All text wrapped in Paragraph()
+# ‚ú?CORRECT: All text wrapped in Paragraph()
 data = [
     [
         Paragraph('<b>Name</b>', header_style),
@@ -557,7 +557,7 @@ data = [
     ]
 ]
 
-# ‚ùå WRONG: Plain strings - NO formatting will render
+# ‚ù?WRONG: Plain strings - NO formatting will render
 # data = [
 #     ['<b>Name</b>', '<b>Formula</b>', '<b>Value</b>'],     # Bold won't work!
 #     ['Water', 'H<sub>2</sub>O', '18.015 g/mol'],           # Subscript won't work!

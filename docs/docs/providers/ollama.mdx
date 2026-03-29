@@ -1,15 +1,15 @@
 ---
 title: Ollama
-description: 使用 Ollama 在本地运行开源模型，无需 API Key。
+description: 使用 Ollama 在本地运行开源模型，无需 API Key�?
 ---
 
 # Ollama
 
-Ollama 让你在本地运行开源大语言模型，完全离线，无需 API Key，数据不离开本机。
+Ollama 让你在本地运行开源大语言模型，完全离线，无需 API Key，数据不离开本机�?
 
 ## 安装 Ollama / Install Ollama
 
-从 [ollama.com](https://ollama.com/) 下载并安装 Ollama。
+�?[ollama.com](https://ollama.com/) 下载并安�?Ollama�?
 
 ```bash
 # macOS / Linux
@@ -27,22 +27,22 @@ ollama pull llama3.2
 # 下载 Qwen2.5
 ollama pull qwen2.5
 
-# 下载 DeepSeek-R1（7B）
+# 下载 DeepSeek-R1�?B�?
 ollama pull deepseek-r1:7b
 
 # 查看已下载的模型
 ollama list
 ```
 
-## 在 OpenCowork 中配置 / Configure
+## �?iwhaleCopilot 中配�?/ Configure
 
-进入 **设置 → AI 提供商**，添加新提供商：
+进入 **设置 �?AI 提供�?*，添加新提供商：
 
-| 配置项   | 值                          |
+| 配置�?  | �?                         |
 | -------- | --------------------------- |
 | 协议     | `openai-chat`               |
 | Base URL | `http://localhost:11434/v1` |
-| API Key  | `ollama`（任意字符串）      |
+| API Key  | `ollama`（任意字符串�?     |
 
 ## 推荐模型 / Recommended Models
 
@@ -55,5 +55,5 @@ ollama list
 | `codellama:13b`  | 7.4GB | 代码生成           |
 
 <Callout type="tip">
-  Ollama 默认监听 `http://localhost:11434`。如果修改了端口，记得同步更新 OpenCowork 中的 Base URL。
+  Ollama 默认监听 `http://localhost:11434`。如果修改了端口，记得同步更�?iwhaleCopilot 中的 Base URL�?
 </Callout>

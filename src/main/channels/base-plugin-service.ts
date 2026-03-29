@@ -145,7 +145,7 @@ export abstract class BasePluginService implements MessagingChannelService {
     })
   }
 
-  // ── Abstract API methods — subclasses must implement ──
+  // ── Abstract API methods �?subclasses must implement ──
 
   abstract sendMessage(chatId: string, content: string): Promise<{ messageId: string }>
   abstract replyMessage(messageId: string, content: string): Promise<{ messageId: string }>

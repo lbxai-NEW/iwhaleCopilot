@@ -30,7 +30,7 @@ function contentToMarkdown(content: string | ContentBlock[]): string {
             const inp = block.input as Record<string, unknown>
             const subType = String(inp.subagent_type ?? '?')
             const desc = String(inp.description ?? inp.prompt ?? '')
-            return `**🧠 Task: \`${subType}\`** — ${desc}`
+            return `**🧠 Task: \`${subType}\`** �?${desc}`
           }
           return `**Tool Call: \`${block.name}\`**\n\`\`\`json\n${JSON.stringify(block.input, null, 2)}\n\`\`\``
         }

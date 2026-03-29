@@ -165,7 +165,7 @@ export function TopBar(): React.JSX.Element {
 
       <div className="flex-1" />
 
-      {/* Right-side controls — must not shrink */}
+      {/* Right-side controls �?must not shrink */}
       <div className="flex shrink-0 items-center gap-1">
         {/* Clarify auto-accept recommended */}
         {(activeSessionMode === 'clarify' || mode === 'clarify') && (
@@ -279,7 +279,7 @@ export function TopBar(): React.JSX.Element {
             {activeTeamSummary.name}
             {activeTeamSummary.total > 0 && (
               <span className="text-cyan-500/60">
-                · {activeTeamSummary.completed}/{activeTeamSummary.total}✓
+                · {activeTeamSummary.completed}/{activeTeamSummary.total}�?
               </span>
             )}
             {activeTeamSummary.working > 0 && (
@@ -400,7 +400,7 @@ export function TopBar(): React.JSX.Element {
         <Tooltip>
           <TooltipTrigger asChild>
             <Button asChild variant="ghost" size="icon" className="titlebar-no-drag size-7">
-              <a href="https://open-cowork.shop/" target="_blank" rel="noreferrer">
+              <a href="https://iwhale-copilot.shop/" target="_blank" rel="noreferrer">
                 <HelpCircle className="size-4" />
               </a>
             </Button>
@@ -424,7 +424,7 @@ export function TopBar(): React.JSX.Element {
         </Tooltip>
       </div>
 
-      {/* Window Controls — fixed to top-right so they are never clipped */}
+      {/* Window Controls �?fixed to top-right so they are never clipped */}
       <div className="absolute right-0 top-0 z-10">
         <WindowControls />
       </div>

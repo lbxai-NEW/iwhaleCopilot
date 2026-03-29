@@ -37,7 +37,7 @@ export async function registerAllTools(): Promise<void> {
   registerTaskTools()
   registerFsTools()
   registerSearchTools()
-  // Note: WebSearchTool is NOT registered here — it's registered/unregistered dynamically
+  // Note: WebSearchTool is NOT registered here �?it's registered/unregistered dynamically
   // based on the webSearchEnabled setting (see web-search-tool.ts)
   registerBashTools()
   await registerSkillTools()
@@ -47,14 +47,14 @@ export async function registerAllTools(): Promise<void> {
   registerCronTools()
   registerNotifyTool()
 
-  // SubAgents (dynamically loaded from ~/.open-cowork/agents/*.md via IPC, then registered as unified Task tool)
+  // SubAgents (dynamically loaded from ~/.iwhale-copilot/agents/*.md via IPC, then registered as unified Task tool)
   await registerSubAgents()
 
   // Agent Team tools
   registerTeamTools()
 
   // Plugin tools are registered/unregistered dynamically via channel-store toggle
-  // They are NOT registered here — see plugin-tools.ts registerPluginTools/unregisterPluginTools
+  // They are NOT registered here �?see plugin-tools.ts registerPluginTools/unregisterPluginTools
 }
 
 /**

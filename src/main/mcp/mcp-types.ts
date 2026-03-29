@@ -1,4 +1,4 @@
-// ── MCP System — Shared Types ──
+// ── MCP System �?Shared Types ──
 
 /** Transport type for MCP server connections */
 export type McpTransportType = 'stdio' | 'sse' | 'streamable-http'

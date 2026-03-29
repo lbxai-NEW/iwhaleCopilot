@@ -440,7 +440,7 @@ export function ModelSwitcher(): React.JSX.Element {
 
   return (
     <div className="inline-flex items-center h-8 rounded-lg border border-transparent hover:border-border/50 hover:bg-muted/30 transition-colors">
-      {/* Model icon trigger â€” opens model list */}
+      {/* Model icon trigger â€?opens model list */}
       <Popover open={open} onOpenChange={setOpen}>
         <Tooltip>
           <TooltipTrigger asChild>
@@ -738,7 +738,7 @@ export function ModelSwitcher(): React.JSX.Element {
         </Tooltip>
       )}
 
-      {/* Settings icon â€” model config popover */}
+      {/* Settings icon â€?model config popover */}
       <ModelSettingsPopover model={settingsModel} t={t} tChat={tChat} />
     </div>
   )

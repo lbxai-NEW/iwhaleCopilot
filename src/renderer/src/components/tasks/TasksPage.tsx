@@ -96,7 +96,7 @@ interface JobEditorFormState {
   maxIterations: string
 }
 
-const WEEKDAY_LABELS = ['日', '一', '二', '三', '四', '五', '六']
+const WEEKDAY_LABELS = ['�?, '一', '�?, '�?, '�?, '�?, '�?]
 const INPUT_CLASS =
   'h-8 w-full rounded-md border border-border bg-background px-2 text-xs outline-none focus-visible:ring-1 focus-visible:ring-ring'
 
@@ -201,11 +201,11 @@ function getLatestRunStatus(item: TimelineItem): string | null {
 }
 
 function getStatusLabel(status: string | null, job?: CronJobEntry | null): string {
-  if (status === 'running') return '运行中'
+  if (status === 'running') return '运行�?
   if (status === 'success') return '成功'
   if (status === 'error') return '失败'
   if (status === 'aborted') return '中止'
-  if (job) return job.enabled ? '已启用' : '已停用'
+  if (job) return job.enabled ? '已启�? : '已停�?
   return '历史记录'
 }
 
@@ -524,7 +524,7 @@ export function TasksPage(): React.JSX.Element {
 
   const handleSubmit = React.useCallback(async () => {
     if (!editorForm.name.trim() || !editorForm.prompt.trim()) {
-      toast.error('任务名称和 Prompt 不能为空')
+      toast.error('任务名称�?Prompt 不能为空')
       return
     }
 
@@ -567,7 +567,7 @@ export function TasksPage(): React.JSX.Element {
 
       setEditorOpen(false)
       await refreshAll()
-      toast.success(editorMode === 'create' ? '任务已创建' : '任务已更新')
+      toast.success(editorMode === 'create' ? '任务已创�? : '任务已更�?)
     } catch (error) {
       console.error('[TasksPage] Failed to save cron job:', error)
       toast.error('保存任务失败')
@@ -583,7 +583,7 @@ export function TasksPage(): React.JSX.Element {
         toast.error(String((result as { error: string }).error))
         return
       }
-      toast.success('已触发立即执行')
+      toast.success('已触发立即执�?)
       await refreshAll()
     },
     [refreshAll]
@@ -611,7 +611,7 @@ export function TasksPage(): React.JSX.Element {
         toast.error(String((result as { error: string }).error))
         return
       }
-      toast.success('计划已删除，历史记录已保留')
+      toast.success('计划已删除，历史记录已保�?)
       await refreshAll()
     },
     [refreshAll]
@@ -620,7 +620,7 @@ export function TasksPage(): React.JSX.Element {
   const selectedJob = selectedItem?.job ?? null
   const selectedMeta = selectedItem ? getSourceSessionMeta(selectedItem, sessions) : null
   const selectedStatus = selectedItem ? getLatestRunStatus(selectedItem) : null
-  const monthTitle = `${calendarCursor.year}年 ${calendarCursor.month + 1}月`
+  const monthTitle = `${calendarCursor.year}�?${calendarCursor.month + 1}月`
   const todayKey = dateKeyFromDate(new Date())
 
   return (
@@ -630,7 +630,7 @@ export function TasksPage(): React.JSX.Element {
           <div className="flex items-center justify-between px-4 py-3">
             <div>
               <div className="text-sm font-semibold text-foreground">任务日历</div>
-              <div className="text-[11px] text-muted-foreground">按天查看计划与执行</div>
+              <div className="text-[11px] text-muted-foreground">按天查看计划与执�?/div>
             </div>
             <Button size="sm" className="h-7 px-2 text-xs" onClick={openCreateDialog}>
               <Plus className="mr-1 size-3.5" />
@@ -703,10 +703,10 @@ export function TasksPage(): React.JSX.Element {
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}
               >
-                <option value="all">全部状态</option>
-                <option value="enabled">已启用</option>
-                <option value="disabled">已停用</option>
-                <option value="running">运行中</option>
+                <option value="all">全部状�?/option>
+                <option value="enabled">已启�?/option>
+                <option value="disabled">已停�?/option>
+                <option value="running">运行�?/option>
                 <option value="success">成功</option>
                 <option value="error">失败</option>
                 <option value="aborted">中止</option>
@@ -727,7 +727,7 @@ export function TasksPage(): React.JSX.Element {
                 className="h-8 text-xs"
                 value={workingFolderFilter}
                 onChange={(event) => setWorkingFolderFilter(event.target.value)}
-                placeholder="筛选工作目录"
+                placeholder="筛选工作目�?
               />
             </div>
           </div>
@@ -782,17 +782,17 @@ export function TasksPage(): React.JSX.Element {
                             {meta.model && <span>模型：{meta.model}</span>}
                             {item.plannedTimes.length > 0 && (
                               <span>
-                                计划：
+                                计划�?
                                 {item.plannedTimes
                                   .slice(0, 3)
                                   .map((time) => formatTimeLabel(time))
-                                  .join('、')}
+                                  .join('�?)}
                                 {item.plannedTimes.length > 3
                                   ? ` +${item.plannedTimes.length - 3}`
                                   : ''}
                               </span>
                             )}
-                            {item.runs.length > 0 && <span>执行：{item.runs.length} 次</span>}
+                            {item.runs.length > 0 && <span>执行：{item.runs.length} �?/span>}
                           </div>
                           {meta.workingFolder && (
                             <div className="mt-1 truncate text-[11px] text-muted-foreground">
@@ -830,16 +830,16 @@ export function TasksPage(): React.JSX.Element {
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[12px] text-muted-foreground">
-                    <div>来源会话：{selectedMeta?.title ?? '—'}</div>
-                    <div>模型：{selectedMeta?.model ?? '—'}</div>
-                    <div className="truncate">工作目录：{selectedMeta?.workingFolder ?? '—'}</div>
+                    <div>来源会话：{selectedMeta?.title ?? '�?}</div>
+                    <div>模型：{selectedMeta?.model ?? '�?}</div>
+                    <div className="truncate">工作目录：{selectedMeta?.workingFolder ?? '�?}</div>
                     <div>
-                      计划时间：
+                      计划时间�?
                       {selectedItem.plannedTimes.length > 0
-                        ? selectedItem.plannedTimes.map((time) => formatTimeLabel(time)).join('、')
+                        ? selectedItem.plannedTimes.map((time) => formatTimeLabel(time)).join('�?)
                         : selectedJob
                           ? scheduleSummary(selectedJob)
-                          : '—'}
+                          : '�?}
                     </div>
                   </div>
                 </div>
@@ -905,7 +905,7 @@ export function TasksPage(): React.JSX.Element {
                   {selectedItem.runs.length === 0 ? (
                     <div className="flex h-full flex-col items-center justify-center gap-2 text-center text-muted-foreground">
                       <CheckCircle2 className="size-9 opacity-30" />
-                      <div className="text-sm">当天还没有执行记录</div>
+                      <div className="text-sm">当天还没有执行记�?/div>
                     </div>
                   ) : (
                     <div className="space-y-2">
@@ -960,11 +960,11 @@ export function TasksPage(): React.JSX.Element {
                       <div className="rounded-xl border border-border/60 bg-muted/20 p-3">
                         <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-[12px]">
                           <div>
-                            <span className="text-muted-foreground">来源会话：</span>
+                            <span className="text-muted-foreground">来源会话�?/span>
                             <span className="text-foreground">
                               {runDetail.run.sourceSessionTitleSnapshot ??
                                 selectedMeta?.title ??
-                                '—'}
+                                '�?}
                             </span>
                           </div>
                           <div>
@@ -974,19 +974,19 @@ export function TasksPage(): React.JSX.Element {
                             </span>
                           </div>
                           <div>
-                            <span className="text-muted-foreground">工作目录：</span>
+                            <span className="text-muted-foreground">工作目录�?/span>
                             <span className="text-foreground">
-                              {runDetail.run.workingFolderSnapshot ?? '—'}
+                              {runDetail.run.workingFolderSnapshot ?? '�?}
                             </span>
                           </div>
                           <div>
-                            <span className="text-muted-foreground">模型：</span>
+                            <span className="text-muted-foreground">模型�?/span>
                             <span className="text-foreground">
-                              {runDetail.run.modelSnapshot ?? '—'}
+                              {runDetail.run.modelSnapshot ?? '�?}
                             </span>
                           </div>
                           <div>
-                            <span className="text-muted-foreground">计划时间：</span>
+                            <span className="text-muted-foreground">计划时间�?/span>
                             <span className="text-foreground">
                               {formatDateTimeLabel(runDetail.run.scheduledFor)}
                             </span>
@@ -1005,7 +1005,7 @@ export function TasksPage(): React.JSX.Element {
                       ) : (
                         <div className="space-y-3">
                           <div className="rounded-xl border border-dashed border-border/60 bg-muted/10 p-4 text-sm text-muted-foreground">
-                            这是旧记录，暂无完整回放。已降级显示基础信息、摘要和轻量日志。
+                            这是旧记录，暂无完整回放。已降级显示基础信息、摘要和轻量日志�?
                           </div>
                           {runDetail.run.outputSummary && (
                             <div className="rounded-xl border border-border/60 p-3">
@@ -1104,7 +1104,7 @@ export function TasksPage(): React.JSX.Element {
                   value={editorForm.sessionId}
                   onChange={(event) => handleSessionPreset(event.target.value)}
                 >
-                  <option value="">不绑定会话</option>
+                  <option value="">不绑定会�?/option>
                   {sessions.map((session) => (
                     <option key={session.id} value={session.id}>
                       {session.title}
@@ -1138,7 +1138,7 @@ export function TasksPage(): React.JSX.Element {
                     }))
                   }
                 >
-                  <option value="at">一次性</option>
+                  <option value="at">一次�?/option>
                   <option value="every">间隔</option>
                   <option value="cron">Cron</option>
                 </select>
@@ -1155,7 +1155,7 @@ export function TasksPage(): React.JSX.Element {
                 />
               </div>
               <div className="space-y-1">
-                <div className="text-xs text-muted-foreground">最大迭代</div>
+                <div className="text-xs text-muted-foreground">最大迭�?/div>
                 <Input
                   className="h-8 text-xs"
                   value={editorForm.maxIterations}
@@ -1196,7 +1196,7 @@ export function TasksPage(): React.JSX.Element {
             {editorForm.scheduleKind === 'cron' && (
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <div className="text-xs text-muted-foreground">Cron 表达式</div>
+                  <div className="text-xs text-muted-foreground">Cron 表达�?/div>
                   <Input
                     className="h-8 text-xs"
                     value={editorForm.expr}
@@ -1230,7 +1230,7 @@ export function TasksPage(): React.JSX.Element {
                 />
               </div>
               <div className="space-y-1">
-                <div className="text-xs text-muted-foreground">投递方式</div>
+                <div className="text-xs text-muted-foreground">投递方�?/div>
                 <select
                   className={INPUT_CLASS}
                   value={editorForm.deliveryMode}
@@ -1243,7 +1243,7 @@ export function TasksPage(): React.JSX.Element {
                 >
                   <option value="desktop">桌面通知</option>
                   <option value="session">写入会话</option>
-                  <option value="none">不投递</option>
+                  <option value="none">不投�?/option>
                 </select>
               </div>
             </div>
@@ -1251,7 +1251,7 @@ export function TasksPage(): React.JSX.Element {
             {editorForm.deliveryMode === 'session' && (
               <div className="space-y-1">
                 <div className="text-xs text-muted-foreground">
-                  目标会话 ID（留空则沿用来源会话）
+                  目标会话 ID（留空则沿用来源会话�?
                 </div>
                 <Input
                   className="h-8 text-xs"

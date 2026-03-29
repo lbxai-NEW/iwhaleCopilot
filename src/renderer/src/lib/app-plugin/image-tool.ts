@@ -61,7 +61,7 @@ async function resolveImageOutputDir(ctx: ToolContext): Promise<string> {
     throw new Error('Failed to resolve current user home directory.')
   }
 
-  return joinFsPath(homeDir, '.open-cowork', 'images', formatDateSegment())
+  return joinFsPath(homeDir, '.iwhale-copilot', 'images', formatDateSegment())
 }
 
 async function resolveGeneratedImageBinary(
@@ -175,7 +175,7 @@ export const imageGenerateTool: ToolHandler = {
         prompt: {
           type: 'string',
           description:
-            'Complete visual prompt aligned with user intent. Include: subject, style (e.g. realistic, cartoon, minimalist), composition, lighting/mood. Be specific and concrete; infer style from user wording (e.g. "cute" → cute/kawaii style). Prefer concise, descriptive English; avoid vague or abstract phrasing.'
+            'Complete visual prompt aligned with user intent. Include: subject, style (e.g. realistic, cartoon, minimalist), composition, lighting/mood. Be specific and concrete; infer style from user wording (e.g. "cute" �?cute/kawaii style). Prefer concise, descriptive English; avoid vague or abstract phrasing.'
         },
         count: {
           type: 'number',

@@ -9,12 +9,12 @@ import {
   type SshConfigGroup
 } from './ssh-config'
 
-export type SshImportSource = 'open-cowork' | 'openssh'
+export type SshImportSource = 'iwhale-copilot' | 'openssh'
 export type SshImportAction = 'create' | 'skip' | 'replace' | 'duplicate'
 
 export interface SshExportPayload {
   schemaVersion: 1
-  source: 'open-cowork-ssh'
+  source: 'iwhale-copilot-ssh'
   exportedAt: number
   groups: SshConfigGroup[]
   connections: SshConfigConnection[]
@@ -181,7 +181,7 @@ function hasKnownHostRecord(knownHosts: Set<string>, host: string, port: number)
   return knownHosts.has(host) || knownHosts.has(`[${host}]:${port}`)
 }
 
-function parseOpenCoworkFile(filePath: string): {
+function parseiwhaleCopilotFile(filePath: string): {
   groups: SshConfigGroup[]
   connections: SshConfigConnection[]
   warnings: string[]
@@ -189,7 +189,7 @@ function parseOpenCoworkFile(filePath: string): {
   const raw = loadJson(filePath)
   const warnings: string[] = []
 
-  if (isRecord(raw) && raw.source === 'open-cowork-ssh') {
+  if (isRecord(raw) && raw.source === 'iwhale-copilot-ssh') {
     const groups = Array.isArray(raw.groups) ? raw.groups.map(normalizeGroup).filter(Boolean) : []
     const connections = Array.isArray(raw.connections)
       ? raw.connections.map(normalizeConnection).filter(Boolean)
@@ -202,7 +202,7 @@ function parseOpenCoworkFile(filePath: string): {
   }
 
   if (isRecord(raw) && isRecord(raw.ssh)) {
-    warnings.push('检测到原始 OpenCoWork 配置结构，已按 SSH 段导入。')
+    warnings.push('检测到原始 iwhaleCopilot 配置结构，已�?SSH 段导入�?)
     const groups = Array.isArray(raw.ssh.groups)
       ? raw.ssh.groups.map(normalizeGroup).filter(Boolean)
       : []
@@ -216,7 +216,7 @@ function parseOpenCoworkFile(filePath: string): {
     }
   }
 
-  throw new Error('Unsupported OpenCoWork SSH import file')
+  throw new Error('Unsupported iwhaleCopilot SSH import file')
 }
 
 function isExactHostPattern(pattern: string): boolean {
@@ -259,7 +259,7 @@ function parseOpenSshConfig(filePath: string): {
     const exactPatterns = currentPatterns.filter(isExactHostPattern)
     const ignoredPatterns = currentPatterns.filter((pattern) => !isExactHostPattern(pattern))
     if (ignoredPatterns.length > 0) {
-      warnings.push(`已忽略通配 Host 模式：${ignoredPatterns.join(', ')}`)
+      warnings.push(`已忽略通配 Host 模式�?{ignoredPatterns.join(', ')}`)
     }
 
     for (const alias of exactPatterns) {
@@ -282,7 +282,7 @@ function parseOpenSshConfig(filePath: string): {
 
     const includeMatch = trimmed.match(/^Include\s+(.+)$/i)
     if (includeMatch) {
-      warnings.push(`暂不支持 OpenSSH Include：${includeMatch[1]}`)
+      warnings.push(`暂不支持 OpenSSH Include�?{includeMatch[1]}`)
       continue
     }
 
@@ -328,7 +328,7 @@ function parseOpenSshConfig(filePath: string): {
     const rowWarnings: string[] = []
 
     if (!privateKeyPath) {
-      rowWarnings.push('未找到 IdentityFile，将默认导入为 SSH Agent 认证。')
+      rowWarnings.push('未找�?IdentityFile，将默认导入�?SSH Agent 认证�?)
     }
 
     connections.push({
@@ -392,7 +392,7 @@ export function exportSshConfig(filePath: string, connectionIds?: string[]): voi
   const groups = config.groups.filter((group) => groupIds.has(group.id))
   const payload: SshExportPayload = {
     schemaVersion: 1,
-    source: 'open-cowork-ssh',
+    source: 'iwhale-copilot-ssh',
     exportedAt: Date.now(),
     groups,
     connections
@@ -406,20 +406,20 @@ export function previewSshImport(
 ): SshImportPreviewResult {
   const currentConfig = getSshConfigSnapshot()
 
-  if (source === 'open-cowork') {
-    const parsed = parseOpenCoworkFile(filePath)
+  if (source === 'iwhale-copilot') {
+    const parsed = parseiwhaleCopilotFile(filePath)
     const groupMap = new Map(parsed.groups.map((group) => [group.id, group.name]))
     const connections = parsed.connections.map((connection, index) => {
       const warnings = [...parsed.warnings]
       if (connection.privateKeyPath) {
-        warnings.push('私钥路径来自旧机器，导入后请检查是否仍然有效。')
+        warnings.push('私钥路径来自旧机器，导入后请检查是否仍然有效�?)
       }
       if (connection.groupId && !groupMap.has(connection.groupId)) {
-        warnings.push('分组 ID 无法匹配，导入时将按名称重建或回退为未分组。')
+        warnings.push('分组 ID 无法匹配，导入时将按名称重建或回退为未分组�?)
       }
       return {
         importId: buildImportId(index, connection),
-        source: 'open-cowork' as const,
+        source: 'iwhale-copilot' as const,
         name: connection.name,
         host: connection.host,
         port: connection.port,
@@ -567,7 +567,7 @@ export function applySshImport(
       )
       if (targetIndex >= 0) {
         const existing = nextConfig.connections[targetIndex]
-        if (source === 'open-cowork') {
+        if (source === 'iwhale-copilot') {
           nextConfig.connections[targetIndex] = {
             ...existing,
             groupId,
@@ -597,7 +597,7 @@ export function applySshImport(
             proxyJump: connection.proxyJump,
             updatedAt: now
           }
-          result.warnings.push(`已保留 ${existing.name} 的启动命令、默认目录、心跳和密码字段。`)
+          result.warnings.push(`已保�?${existing.name} 的启动命令、默认目录、心跳和密码字段。`)
         }
         result.replaced += 1
         continue

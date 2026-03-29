@@ -187,7 +187,7 @@ export function TitleBar({ updateInfo, onOpenUpdateDialog }: TitleBarProps): Rea
           }}
           onClick={(e) => e.preventDefault()}
         >
-          OpenCowork
+          iwhaleCopilot
         </button>
         <HoverCard>
           <HoverCardTrigger asChild>
@@ -429,7 +429,7 @@ export function TitleBar({ updateInfo, onOpenUpdateDialog }: TitleBarProps): Rea
             {activeTeamSummary.name}
             {activeTeamSummary.total > 0 && (
               <span className="text-cyan-500/60">
-                · {activeTeamSummary.completed}/{activeTeamSummary.total}✓
+                · {activeTeamSummary.completed}/{activeTeamSummary.total}�?
               </span>
             )}
             {activeTeamSummary.working > 0 && (

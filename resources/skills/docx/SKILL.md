@@ -14,15 +14,15 @@ A user may ask you to create, edit, or analyze the contents of a .docx file. A .
 
 Deliver studio-quality Word documents with deep thought on content, functionality, and styling. Users often don't explicitly request advanced features (covers, TOC, backgrounds, back covers, footnotes, charts)—deeply understand needs and proactively extend. The document must have 1.3x line spacing and have charts centered horizontally.
 
-## Available color（choose one）
+## Available color（choose one�?
 
 - "Ink & Zen" Color Palette (Wabi-Sabi Style)
   The design uses a grayscale "Ink" palette to differentiate from standard business blue/morandi styles.
-  Primary (Titles)：#0B1220  
-  Body Text：#0F172A  
-  Secondary (Subtitles)：#2B2B2B  
-  Accent (UI / Decor)：#9AA6B2  
-  Table Header / Subtle Background：#F1F5F9
+  Primary (Titles)�?0B1220  
+  Body Text�?0F172A  
+  Secondary (Subtitles)�?2B2B2B  
+  Accent (UI / Decor)�?9AA6B2  
+  Table Header / Subtle Background�?F1F5F9
 
 - Wilderness Oasis": Sage & Deep Forest  
   Primary (Titles): #1A1F16 (Deep Forest Ink)  
@@ -220,7 +220,7 @@ Page breaks are ONLY allowed in these specific locations:
 
 **Text and Paragraph Rules**
 
-- Complete sentences before starting a new line — do not break sentences across lines
+- Complete sentences before starting a new line �?do not break sentences across lines
 - Use single, consistent style for each complete sentence
 - Only start a new paragraph when the current paragraph is logically complete
 
@@ -249,7 +249,7 @@ The Document library provides both high-level methods for common operations and 
 
 Comments (批注) allow you to add annotations to documents without modifying the actual content. This is useful for review feedback, explanations, or questions about specific parts of a document.
 
-### Recommended Method: Using python-docx (简单推荐)
+### Recommended Method: Using python-docx (简单推�?
 
 The simplest and most reliable way to add comments is using the `python-docx` library:
 
@@ -261,7 +261,7 @@ doc = Document('input.docx')
 
 # Find paragraphs and add comments
 for para in doc.paragraphs:
-    if "关键词" in para.text:  # Find paragraphs containing specific text
+    if "关键�? in para.text:  # Find paragraphs containing specific text
         doc.add_comment(
             runs=[para.runs[0]],  # Specify the text to comment on
             text="批注内容",

@@ -7,7 +7,7 @@ import htmlWorker from 'monaco-editor/esm/vs/language/html/html.worker?worker'
 import tsWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker?worker'
 
 const RENDERER_GLOBALS_D_TS = `
-declare interface OpenCoworkIpcRenderer {
+declare interface iwhaleCopilotIpcRenderer {
   send: (channel: string, ...args: unknown[]) => void
   invoke: <T = unknown>(channel: string, ...args: unknown[]) => Promise<T>
   on: (channel: string, listener: (...args: unknown[]) => void) => () => void
@@ -17,13 +17,13 @@ declare interface OpenCoworkIpcRenderer {
   removeAllListeners: (channel: string) => void
 }
 
-declare interface OpenCoworkElectronApi {
-  ipcRenderer: OpenCoworkIpcRenderer
+declare interface iwhaleCopilotElectronApi {
+  ipcRenderer: iwhaleCopilotIpcRenderer
 }
 
 declare global {
   interface Window {
-    electron: OpenCoworkElectronApi
+    electron: iwhaleCopilotElectronApi
     api: unknown
   }
 }
@@ -115,10 +115,10 @@ export function initializeMonaco(): void {
   monacoTypeScript.javascriptDefaults.setDiagnosticsOptions(diagnosticsOptions)
   monacoTypeScript.typescriptDefaults.addExtraLib(
     RENDERER_GLOBALS_D_TS,
-    'file:///opencowork/renderer-globals.d.ts'
+    'file:///iwhaleCopilot/renderer-globals.d.ts'
   )
   monacoTypeScript.javascriptDefaults.addExtraLib(
     RENDERER_GLOBALS_D_TS,
-    'file:///opencowork/renderer-globals.d.ts'
+    'file:///iwhaleCopilot/renderer-globals.d.ts'
   )
 }

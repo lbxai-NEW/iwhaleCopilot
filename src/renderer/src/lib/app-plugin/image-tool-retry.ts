@@ -20,7 +20,7 @@ const RETRYABLE_IMAGE_ERROR_PATTERNS = [
   /请求过于频繁/i,
   /触发限流/i,
   /限流/i,
-  /配额已用尽/i
+  /配额已用�?i
 ]
 
 export function isRetryableImageError(message: string, code?: ImageErrorCode): boolean {

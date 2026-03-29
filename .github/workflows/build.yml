@@ -4,15 +4,15 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 on:
-  # 在 GitHub 上发布 Release 时自动触发构建
+  # �?GitHub 上发�?Release 时自动触发构�?
   release:
     types: [published]
 
-  # 手动触发 (用于调试或重新构建)
+  # 手动触发 (用于调试或重新构�?
   workflow_dispatch:
     inputs:
       version:
-        description: '版本号 (如 1.2.3，不带 v 前缀)'
+        description: '版本�?(�?1.2.3，不�?v 前缀)'
         required: true
         type: string
 
@@ -26,7 +26,7 @@ permissions:
   actions: read
 
 jobs:
-  # ── 准备阶段：提取版本号与发布内容 ──
+  # ── 准备阶段：提取版本号与发布内�?──
   prepare:
     runs-on: ubuntu-latest
     outputs:
@@ -52,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ "$EVENT_NAME" = "release" ]; then
-            # 从 Release 事件中获取版本号 (去掉 v 前缀)
+            # �?Release 事件中获取版本号 (去掉 v 前缀)
             VERSION="${RELEASE_TAG#v}"
             echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
             echo "tag_name=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
@@ -64,7 +64,7 @@ jobs:
             BODY=$(printf '%s' "$RELEASE_BODY" | base64 -w 0)
             echo "release_body=${BODY}" >> "$GITHUB_OUTPUT"
           else
-            # workflow_dispatch 手动触发：通过 tag 查找已有 Release，找不到则创建
+            # workflow_dispatch 手动触发：通过 tag 查找已有 Release，找不到则创�?
             TAG="v${INPUT_VERSION}"
             echo "version=${INPUT_VERSION}" >> "$GITHUB_OUTPUT"
             echo "tag_name=${TAG}" >> "$GITHUB_OUTPUT"
@@ -74,21 +74,21 @@ jobs:
 
             # 尝试查找已有 Release
             if gh release view "$TAG" > /dev/null 2>&1; then
-              echo "✅ Found existing Release: ${TAG}"
+              echo "�?Found existing Release: ${TAG}"
             else
               # 创建 draft Release
               gh release create "$TAG" --title "Release ${TAG}" --notes "手动触发构建" --draft
-              echo "✅ Created draft Release: ${TAG}"
+              echo "�?Created draft Release: ${TAG}"
             fi
           fi
 
       - name: Print build info
         run: |
           echo "📦 Version: ${{ steps.meta.outputs.version }}"
-          echo "🏷️ Tag: ${{ steps.meta.outputs.tag_name }}"
+          echo "🏷�?Tag: ${{ steps.meta.outputs.tag_name }}"
           echo "🚀 Pre-release: ${{ steps.meta.outputs.is_prerelease }}"
 
-  # ── 多平台构建 ──
+  # ── 多平台构�?──
   compile:
     needs: prepare
     runs-on: ubuntu-latest
@@ -120,7 +120,7 @@ jobs:
       - name: Upload compiled app
         uses: actions/upload-artifact@v6
         with:
-          name: open-cowork-build-output
+          name: iwhale-copilot-build-output
           path: out
           if-no-files-found: error
           retention-days: 30
@@ -170,14 +170,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # 将 Release 版本号同步写入 package.json
+      # �?Release 版本号同步写�?package.json
       - name: Sync version to package.json
         run: npm version ${{ needs.prepare.outputs.version }} --no-git-tag-version --allow-same-version
 
       - name: Download compiled app
         uses: actions/download-artifact@v6
         with:
-          name: open-cowork-build-output
+          name: iwhale-copilot-build-output
           path: out
 
       - name: Package (${{ matrix.platform }}-${{ matrix.artifact_arch }})
@@ -185,7 +185,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ELECTRON_BUILDER_BINARIES_MIRROR: https://cdn.npmmirror.com/binaries/electron-builder-binaries/
-          # Windows 代码签名 (可选)
+          # Windows 代码签名 (可�?
           WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK || '' }}
           WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD || '' }}
 
@@ -201,14 +201,14 @@ jobs:
           blockmap_file=$(find dist -maxdepth 1 -type f -name '*.exe.blockmap' | head -n 1)
 
           if [ -z "$exe_file" ]; then
-            echo "❌ No Windows installer artifact found"
+            echo "�?No Windows installer artifact found"
             exit 1
           fi
 
-          cp "$exe_file" "release-assets/OpenCowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}-setup.exe"
+          cp "$exe_file" "release-assets/iwhaleCopilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}-setup.exe"
 
           if [ -n "$blockmap_file" ]; then
-            cp "$blockmap_file" "release-assets/OpenCowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}-setup.exe.blockmap"
+            cp "$blockmap_file" "release-assets/iwhaleCopilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}-setup.exe.blockmap"
           fi
 
       - name: Patch Windows update metadata
@@ -222,7 +222,7 @@ jobs:
               let c = fs.readFileSync(p, 'utf8');
               const m = c.match(/path: (\S+\.exe)/);
               if (m) {
-                const n = 'OpenCowork-win-amd64-setup.exe';
+                const n = 'iwhaleCopilot-win-amd64-setup.exe';
                 c = c.split(m[1]).join(n);
                 fs.writeFileSync(p, c);
                 console.log('Patched latest.yml:', m[1], '->', n);
@@ -234,7 +234,7 @@ jobs:
         if: matrix.platform == 'win'
         uses: actions/upload-artifact@v6
         with:
-          name: open-cowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}
+          name: iwhale-copilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}
           path: |
             release-assets/*.exe
             release-assets/*.exe.blockmap
@@ -275,15 +275,15 @@ jobs:
           deb_file=$(find dist -maxdepth 1 -type f -name '*.deb' | head -n 1)
 
           if [ -n "$appimage_file" ]; then
-            cp "$appimage_file" "release-assets/OpenCowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}.AppImage"
+            cp "$appimage_file" "release-assets/iwhaleCopilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}.AppImage"
           fi
 
           if [ -n "$zsync_file" ]; then
-            cp "$zsync_file" "release-assets/OpenCowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}.AppImage.zsync"
+            cp "$zsync_file" "release-assets/iwhaleCopilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}.AppImage.zsync"
           fi
 
           if [ -n "$deb_file" ]; then
-            cp "$deb_file" "release-assets/OpenCowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}.deb"
+            cp "$deb_file" "release-assets/iwhaleCopilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}.deb"
           fi
 
       - name: Patch Linux update metadata
@@ -298,7 +298,7 @@ jobs:
               let c = fs.readFileSync(p, 'utf8');
               const m = c.match(/path: (\S+\.AppImage)/);
               if (m) {
-                const n = 'OpenCowork-linux-amd64.AppImage';
+                const n = 'iwhaleCopilot-linux-amd64.AppImage';
                 c = c.split(m[1]).join(n);
                 fs.writeFileSync(p, c);
                 console.log('Patched ' + p + ':', m[1], '->', n);
@@ -310,7 +310,7 @@ jobs:
         if: matrix.platform == 'linux'
         uses: actions/upload-artifact@v6
         with:
-          name: open-cowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}
+          name: iwhale-copilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}
           path: |
             release-assets/*.AppImage
             release-assets/*.AppImage.zsync
@@ -340,7 +340,7 @@ jobs:
             done
           fi
 
-  # ── macOS 构建（分别产出 Apple Silicon / Intel 安装包） ──
+  # ── macOS 构建（分别产�?Apple Silicon / Intel 安装包） ──
   build-macos:
     needs: [prepare, compile]
     strategy:
@@ -373,14 +373,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # 将 Release 版本号同步写入 package.json
+      # �?Release 版本号同步写�?package.json
       - name: Sync version to package.json
         run: npm version ${{ needs.prepare.outputs.version }} --no-git-tag-version --allow-same-version
 
       - name: Download compiled app
         uses: actions/download-artifact@v6
         with:
-          name: open-cowork-build-output
+          name: iwhale-copilot-build-output
           path: out
 
       - name: Resolve macOS code signing
@@ -480,20 +480,20 @@ jobs:
           yml_file=$(find dist -maxdepth 1 -type f -name 'latest-mac.yml' | head -n 1)
 
           if [ -z "$dmg_file" ]; then
-            echo "❌ No macOS dmg artifact found"
+            echo "�?No macOS dmg artifact found"
             exit 1
           fi
 
-          cp "$dmg_file" "release-assets/OpenCowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}.dmg"
-          echo "✅ Prepared $(basename "$dmg_file") -> OpenCowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}.dmg"
+          cp "$dmg_file" "release-assets/iwhaleCopilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}.dmg"
+          echo "�?Prepared $(basename "$dmg_file") -> iwhaleCopilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}.dmg"
 
           if [ -z "$zip_file" ]; then
-            echo "❌ No macOS zip artifact found"
+            echo "�?No macOS zip artifact found"
             exit 1
           fi
 
-          cp "$zip_file" "release-assets/OpenCowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}.zip"
-          echo "✅ Prepared $(basename "$zip_file") -> OpenCowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}.zip"
+          cp "$zip_file" "release-assets/iwhaleCopilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}.zip"
+          echo "�?Prepared $(basename "$zip_file") -> iwhaleCopilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}.zip"
 
           if [ "${MAC_AUTO_UPDATE_ENABLED}" != "true" ]; then
             echo "ℹ️ Skip macOS updater metadata because code signing is not configured"
@@ -501,12 +501,12 @@ jobs:
           fi
 
           if [ -z "$yml_file" ]; then
-            echo "❌ No macOS update metadata found"
+            echo "�?No macOS update metadata found"
             exit 1
           fi
 
           cp "$yml_file" "release-assets/latest-mac-${{ matrix.artifact_arch }}.yml"
-          echo "✅ Prepared $(basename "$yml_file") -> latest-mac-${{ matrix.artifact_arch }}.yml"
+          echo "�?Prepared $(basename "$yml_file") -> latest-mac-${{ matrix.artifact_arch }}.yml"
 
       - name: Patch macOS update metadata
         if: steps.mac_signing.outputs.auto_update_enabled == 'true'
@@ -521,7 +521,7 @@ jobs:
               let c = fs.readFileSync(p, 'utf8');
               const m = c.match(/path: (\S+\.zip)/);
               if (m) {
-                const n = 'OpenCowork-mac-' + arch + '.zip';
+                const n = 'iwhaleCopilot-mac-' + arch + '.zip';
                 c = c.split(m[1]).join(n);
                 fs.writeFileSync(p, c);
                 console.log('Patched ' + p + ':', m[1], '->', n);
@@ -532,7 +532,7 @@ jobs:
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v6
         with:
-          name: open-cowork-${{ matrix.platform }}-${{ matrix.artifact_arch }}
+          name: iwhale-copilot-${{ matrix.platform }}-${{ matrix.artifact_arch }}
           path: |
             release-assets/*.dmg
             release-assets/*.zip
@@ -566,13 +566,13 @@ jobs:
       - name: Download macOS arm64 artifacts
         uses: actions/download-artifact@v6
         with:
-          name: open-cowork-mac-arm64
+          name: iwhale-copilot-mac-arm64
           path: mac-arm64
 
       - name: Download macOS amd64 artifacts
         uses: actions/download-artifact@v6
         with:
-          name: open-cowork-mac-amd64
+          name: iwhale-copilot-mac-amd64
           path: mac-amd64
 
       - name: Check macOS update metadata

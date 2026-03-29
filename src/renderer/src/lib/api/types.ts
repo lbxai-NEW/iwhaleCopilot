@@ -3,9 +3,9 @@
 // --- Token Usage ---
 
 export interface RequestTiming {
-  /** Total request duration in milliseconds (request start â†’ message_end). */
+  /** Total request duration in milliseconds (request start â†?message_end). */
   totalMs: number
-  /** Time to first token in milliseconds (request start â†’ first streamed content). */
+  /** Time to first token in milliseconds (request start â†?first streamed content). */
   ttftMs?: number
   /** Output tokens per second, calculated from streamed output. */
   tps?: number
@@ -22,7 +22,7 @@ export interface TokenUsage {
   cacheReadTokens?: number
   /** Reasoning model (o3/o4-mini etc.) internal thinking tokens */
   reasoningTokens?: number
-  /** Last API call's input tokens â€” represents current context window usage (not accumulated) */
+  /** Last API call's input tokens â€?represents current context window usage (not accumulated) */
   contextTokens?: number
   /** Total wall time for the full agent run (including tools), in ms. */
   totalDurationMs?: number
@@ -437,7 +437,7 @@ export interface ProviderConfig {
   thinkingConfig?: ThinkingConfig
   /** Selected reasoning effort level (when model supports reasoningEffortLevels) */
   reasoningEffort?: ReasoningEffortLevel
-  /** Current session ID â€” used for request correlation and Responses transport continuity */
+  /** Current session ID â€?used for request correlation and Responses transport continuity */
   sessionId?: string
   /** OpenAI Responses: summary of reasoning (auto/concise/detailed) */
   responseSummary?: ResponseSummary

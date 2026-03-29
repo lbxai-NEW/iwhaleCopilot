@@ -229,7 +229,7 @@ interface FileSearchItem {
 
 const EMPTY_QUEUED_MESSAGES: PendingSessionMessageItem[] = []
 const EMPTY_SESSION_MESSAGES: UnifiedMessage[] = []
-const INTERNAL_FILE_DRAG_MIME = 'application/x-opencowork-file-paths'
+const INTERNAL_FILE_DRAG_MIME = 'application/x-iwhaleCopilot-file-paths'
 const MIN_INPUT_HEIGHT = 120
 const HOME_INPUT_MIN_HEIGHT = 220
 const DEFAULT_SESSION_INPUT_HEIGHT = 160
@@ -749,7 +749,7 @@ export function InputArea({
     if (cleared === 0) return
     setQueueClearConfirmOpen(false)
     cancelEditQueuedMessage()
-    toast.success(t('input.queueCleared', { defaultValue: '已清空排队消息' }))
+    toast.success(t('input.queueCleared', { defaultValue: '已清空排队消�? }))
   }, [activeSessionId, cancelEditQueuedMessage, t])
 
   const handleClearQueuedMessages = React.useCallback(() => {
@@ -1640,7 +1640,7 @@ export function InputArea({
             <ClipboardList className="size-3.5 shrink-0" />
             <span>
               {t('input.planModeActive', {
-                defaultValue: 'Plan Mode — exploring codebase, no file changes'
+                defaultValue: 'Plan Mode �?exploring codebase, no file changes'
               })}
             </span>
           </div>
@@ -1706,10 +1706,10 @@ export function InputArea({
                     <span className="truncate text-[10px] text-muted-foreground/80">
                       {isQueueDispatchPaused
                         ? t('input.queuePausedHint', {
-                            defaultValue: '已暂停，点击继续发送'
+                            defaultValue: '已暂停，点击继续发�?
                           })
                         : t('input.queueRunningHint', {
-                            defaultValue: '当前任务结束后按顺序发送'
+                            defaultValue: '当前任务结束后按顺序发�?
                           })}
                     </span>
                   </button>
@@ -1723,7 +1723,7 @@ export function InputArea({
                         onClick={resumeQueuedMessages}
                       >
                         <Send className="size-3" />
-                        {t('input.queueResume', { defaultValue: '继续发送' })}
+                        {t('input.queueResume', { defaultValue: '继续发�? })}
                       </Button>
                     )}
                     <Button
@@ -1813,7 +1813,7 @@ export function InputArea({
                                   {editingQueueImages.length > 0 ? (
                                     <p className="text-[10px] text-muted-foreground">
                                       {t('input.queueImageCount', {
-                                        defaultValue: '{{count}} 张图片',
+                                        defaultValue: '{{count}} 张图�?,
                                         count: editingQueueImages.length
                                       })}
                                     </p>
@@ -1851,7 +1851,7 @@ export function InputArea({
                                     <div className="mt-1 flex items-center gap-1.5">
                                       <span className="rounded-full border border-border/60 bg-muted/40 px-1.5 py-0.5 text-[10px] text-muted-foreground">
                                         {t('input.queueImageCount', {
-                                          defaultValue: '{{count}} 张图片',
+                                          defaultValue: '{{count}} 张图�?,
                                           count: msg.images.length
                                         })}
                                       </span>
@@ -1894,11 +1894,11 @@ export function InputArea({
                 <AlertDialogContent size="sm">
                   <AlertDialogHeader>
                     <AlertDialogTitle>
-                      {t('input.queueClearConfirmTitle', { defaultValue: '清空排队消息？' })}
+                      {t('input.queueClearConfirmTitle', { defaultValue: '清空排队消息�? })}
                     </AlertDialogTitle>
                     <AlertDialogDescription>
                       {t('input.queueClearConfirmDesc', {
-                        defaultValue: '这将删除当前会话中 {{count}} 条待发送消息。',
+                        defaultValue: '这将删除当前会话�?{{count}} 条待发送消息�?,
                         count: queuedMessages.length
                       })}
                     </AlertDialogDescription>
@@ -2158,11 +2158,11 @@ export function InputArea({
                     ) : fileSearchLoading ? (
                       <div className="flex items-center gap-2 px-2 py-3 text-xs text-muted-foreground">
                         <Spinner className="size-3.5" />
-                        <span>{t('input.loadingFiles', { defaultValue: '搜索文件中...' })}</span>
+                        <span>{t('input.loadingFiles', { defaultValue: '搜索文件�?..' })}</span>
                       </div>
                     ) : fileSearchResults.length === 0 ? (
                       <div className="px-2 py-3 text-xs text-muted-foreground">
-                        {t('input.noFilesFound', { defaultValue: '没有匹配的文件' })}
+                        {t('input.noFilesFound', { defaultValue: '没有匹配的文�? })}
                       </div>
                     ) : (
                       fileSearchResults.map((file, index) => {
@@ -2208,11 +2208,11 @@ export function InputArea({
                     {slashCommandsLoading ? (
                       <div className="flex items-center gap-2 px-2 py-3 text-xs text-muted-foreground">
                         <Spinner className="size-3.5" />
-                        <span>{t('input.loadingCommands', { defaultValue: '加载命令中...' })}</span>
+                        <span>{t('input.loadingCommands', { defaultValue: '加载命令�?..' })}</span>
                       </div>
                     ) : filteredSlashCommands.length === 0 ? (
                       <div className="px-2 py-3 text-xs text-muted-foreground">
-                        {t('input.noCommandsFound', { defaultValue: '没有匹配的命令' })}
+                        {t('input.noCommandsFound', { defaultValue: '没有匹配的命�? })}
                       </div>
                     ) : (
                       filteredSlashCommands.map((command, index) => {
@@ -2413,7 +2413,7 @@ export function InputArea({
                         {queuedMessages.length > 0
                           ? t('input.clearConfirmDescWithQueue', {
                               defaultValue:
-                                '这将删除此对话中的所有消息，并清空当前会话的 {{count}} 条待发送消息。此操作不可撤销。',
+                                '这将删除此对话中的所有消息，并清空当前会话的 {{count}} 条待发送消息。此操作不可撤销�?,
                               count: queuedMessages.length
                             })
                           : t('input.clearConfirmDesc')}

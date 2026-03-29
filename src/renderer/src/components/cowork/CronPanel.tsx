@@ -47,7 +47,7 @@ const MONO_FONT = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monosp
 // ── Helpers ──────────────────────────────────────────────────────
 
 function formatRelative(ts: number | null): string {
-  if (!ts) return '—'
+  if (!ts) return '�?
   const diff = Date.now() - ts
   if (diff < 60_000) return '刚刚'
   if (diff < 3_600_000) return `${Math.floor(diff / 60_000)} 分钟前`
@@ -93,11 +93,11 @@ function ElapsedTimer({ startedAt }: { startedAt: number }): React.JSX.Element {
 function scheduleLabel(schedule: CronSchedule): string {
   switch (schedule.kind) {
     case 'at':
-      return schedule.at ? new Date(schedule.at).toLocaleString() : '—'
+      return schedule.at ? new Date(schedule.at).toLocaleString() : '�?
     case 'every':
-      return schedule.every ? `每 ${formatInterval(schedule.every)}` : '—'
+      return schedule.every ? `�?${formatInterval(schedule.every)}` : '�?
     case 'cron':
-      return schedule.expr ?? '—'
+      return schedule.expr ?? '�?
   }
 }
 
@@ -113,7 +113,7 @@ function ScheduleIcon({ kind }: { kind: CronSchedule['kind'] }): React.JSX.Eleme
 }
 
 function scheduleKindBadge(kind: CronSchedule['kind']): React.JSX.Element {
-  const labels = { at: '一次性', every: '间隔', cron: 'Cron' }
+  const labels = { at: '一次�?, every: '间隔', cron: 'Cron' }
   const colors = {
     at: 'bg-amber-500/10 text-amber-400',
     every: 'bg-cyan-500/10 text-cyan-400',
@@ -213,7 +213,7 @@ function CronJobCard({
 
   const handleAbortAgent = (): void => {
     abortCronAgent(job.id)
-    toast.info('已中止 Agent 执行')
+    toast.info('已中�?Agent 执行')
   }
 
   return (
@@ -303,9 +303,9 @@ function CronJobCard({
               </span>
             )}
             {job.deliveryMode !== 'desktop' && (
-              <span className="text-[9px] text-muted-foreground/40">投递: {job.deliveryMode}</span>
+              <span className="text-[9px] text-muted-foreground/40">投�? {job.deliveryMode}</span>
             )}
-            <span className="text-[9px] text-muted-foreground/40">触发 {job.fireCount} 次</span>
+            <span className="text-[9px] text-muted-foreground/40">触发 {job.fireCount} �?/span>
             {job.lastFiredAt && (
               <span className="text-[9px] text-muted-foreground/40">
                 上次: {formatRelative(job.lastFiredAt)}
@@ -317,7 +317,7 @@ function CronJobCard({
           {job.executing && (
             <div className="flex items-center gap-2 mt-1.5 text-[10px]">
               <Loader2 className="size-3 text-blue-400 animate-spin shrink-0" />
-              <span className="text-blue-400/80 font-medium">执行中</span>
+              <span className="text-blue-400/80 font-medium">执行�?/span>
               {job.executionStartedAt && <ElapsedTimer startedAt={job.executionStartedAt} />}
               {job.executionProgress && (
                 <>
@@ -410,7 +410,7 @@ function CronJobCard({
         </div>
       </div>
 
-      {/* Agent execution logs (real-time) — always visible when executing */}
+      {/* Agent execution logs (real-time) �?always visible when executing */}
       {job.executing && hasAgentLogs && <AgentLogPanel jobId={job.id} />}
 
       {/* Expanded: agent logs (post-execution) + run history */}
@@ -421,7 +421,7 @@ function CronJobCard({
             <div className="border-t px-3 py-2 space-y-1.5">
               <p className="text-[9px] text-muted-foreground/50 uppercase tracking-wider flex items-center gap-1">
                 <History className="size-2.5" />
-                最近执行
+                最近执�?
               </p>
               {jobRuns.map((run) => (
                 <RunHistoryItem key={run.id} run={run} />
@@ -480,7 +480,7 @@ function RunHistoryItem({ run }: { run: CronRunEntry }): React.JSX.Element {
           </span>
         ) : (
           <span className="text-muted-foreground/40 flex-1">
-            {run.status === 'running' ? '执行中...' : run.status}
+            {run.status === 'running' ? '执行�?..' : run.status}
           </span>
         )}
         {(run.outputSummary || run.error) && (
@@ -509,7 +509,7 @@ function EmptyState(): React.JSX.Element {
       <Clock className="mb-3 size-8 text-muted-foreground/30" />
       <p className="text-sm text-muted-foreground">暂无定时任务</p>
       <p className="mt-1 text-xs text-muted-foreground/50 max-w-[200px]">
-        让 AI 使用 <span className="font-mono text-blue-400/70">CronAdd</span> 工具创建定时任务
+        �?AI 使用 <span className="font-mono text-blue-400/70">CronAdd</span> 工具创建定时任务
       </p>
     </div>
   )
@@ -519,7 +519,7 @@ function EmptyState(): React.JSX.Element {
 
 // ── Calendar helpers ──────────────────────────────────────────────
 
-const WEEKDAY_LABELS = ['日', '一', '二', '三', '四', '五', '六']
+const WEEKDAY_LABELS = ['�?, '一', '�?, '�?, '�?, '�?, '�?]
 
 /** Check if a single cron field matches a value */
 function matchesCronField(field: string, value: number): boolean {
@@ -690,7 +690,7 @@ function CronCalendarView({
           className="text-[11px] font-medium text-foreground/80 hover:text-foreground transition-colors px-2 py-0.5 rounded hover:bg-muted/50"
           onClick={goToday}
         >
-          {year}年{month + 1}月
+          {year}年{month + 1}�?
         </button>
         <button
           className="size-6 flex items-center justify-center rounded hover:bg-muted transition-colors text-muted-foreground"
@@ -763,11 +763,11 @@ function CronCalendarView({
                 day: 'numeric',
                 weekday: 'short'
               })}
-              <span className="text-muted-foreground/40">· {selectedJobs.length} 个任务</span>
+              <span className="text-muted-foreground/40">· {selectedJobs.length} 个任�?/span>
             </p>
             {selectedJobs.length === 0 && (
               <p className="text-[10px] text-muted-foreground/40 py-4 text-center">
-                当天无定时任务
+                当天无定时任�?
               </p>
             )}
             {selectedJobs.map((job) => (
@@ -830,7 +830,7 @@ function HistoryRunCard({
     },
     running: {
       icon: <Loader2 className="size-3.5 text-blue-400 animate-spin" />,
-      label: '执行中',
+      label: '执行�?,
       color: 'text-blue-400'
     }
   }
@@ -864,7 +864,7 @@ function HistoryRunCard({
             </span>
             {duration != null && (
               <span className="tabular-nums" style={{ fontFamily: MONO_FONT }}>
-                ⏱ {formatDuration(duration)}
+                �?{formatDuration(duration)}
               </span>
             )}
             <span className="tabular-nums" style={{ fontFamily: MONO_FONT }}>
@@ -874,7 +874,7 @@ function HistoryRunCard({
           {/* Row 3: Preview of output/error */}
           {!expanded && hasContent && (
             <p className="text-[10px] text-muted-foreground/40 truncate leading-snug">
-              {run.error ? `❌ ${run.error.slice(0, 100)}` : run.outputSummary?.slice(0, 100)}
+              {run.error ? `�?${run.error.slice(0, 100)}` : run.outputSummary?.slice(0, 100)}
             </p>
           )}
         </div>
@@ -991,14 +991,14 @@ function CronHistoryView({
           onClick={() => setShowFilter((v) => !v)}
         >
           <ListFilter className="size-3" />
-          筛选
+          筛�?
         </button>
         {loading && <Loader2 className="size-3 text-muted-foreground animate-spin" />}
         <div className="flex-1" />
         <div className="flex items-center gap-2 text-[9px] text-muted-foreground/50">
           <span className="text-green-500/70">{stats.success} 成功</span>
           {stats.errors > 0 && <span className="text-destructive/70">{stats.errors} 失败</span>}
-          <span>共 {stats.total} 次</span>
+          <span>�?{stats.total} �?/span>
           {stats.avgDuration > 0 && <span>平均 {formatDuration(stats.avgDuration)}</span>}
         </div>
       </div>
@@ -1040,7 +1040,7 @@ function CronHistoryView({
           <FileText className="mb-3 size-8 text-muted-foreground/30" />
           <p className="text-sm text-muted-foreground">暂无执行记录</p>
           <p className="mt-1 text-xs text-muted-foreground/50">
-            {filterJobId ? '该任务还没有执行记录' : '定时任务执行后会在这里显示'}
+            {filterJobId ? '该任务还没有执行记录' : '定时任务执行后会在这里显�?}
           </p>
         </div>
       )}
@@ -1051,7 +1051,7 @@ function CronHistoryView({
           <div className="flex items-center gap-1.5 sticky top-0 bg-background/80 backdrop-blur-sm py-1 z-10">
             <Calendar className="size-3 text-muted-foreground/40" />
             <span className="text-[10px] font-medium text-muted-foreground/60">{group.date}</span>
-            <span className="text-[9px] text-muted-foreground/30">{group.runs.length} 次执行</span>
+            <span className="text-[9px] text-muted-foreground/30">{group.runs.length} 次执�?/span>
           </div>
           <div className="space-y-1.5">
             {group.runs.map((run) => (
@@ -1106,7 +1106,7 @@ export function CronPanel(): React.JSX.Element {
       return
     }
     updateJob(id, { enabled, scheduled: enabled })
-    toast.success(enabled ? '已启用定时任务' : '已暂停定时任务')
+    toast.success(enabled ? '已启用定时任�? : '已暂停定时任�?)
   }
 
   const handleRemove = async (id: string): Promise<void> => {
@@ -1116,7 +1116,7 @@ export function CronPanel(): React.JSX.Element {
       return
     }
     removeJob(id)
-    toast.success('定时任务已删除')
+    toast.success('定时任务已删�?)
   }
 
   const handleRunNow = async (id: string): Promise<void> => {
@@ -1180,7 +1180,7 @@ export function CronPanel(): React.JSX.Element {
           {view === 'tasks' && enabledJobs.length > 0 && (
             <span className="text-[9px] text-green-500/70 flex items-center gap-0.5">
               <span className="size-1.5 rounded-full bg-green-500/70 inline-flex" />
-              {enabledJobs.length} 运行中
+              {enabledJobs.length} 运行�?
             </span>
           )}
           <Button
@@ -1223,7 +1223,7 @@ export function CronPanel(): React.JSX.Element {
               {enabledJobs.length > 0 && <Separator />}
               <div className="space-y-1">
                 <p className="text-[9px] text-muted-foreground/40 uppercase tracking-wider px-1">
-                  已暂停
+                  已暂�?
                 </p>
                 <div className="space-y-2">
                   {disabledJobs.map((job) => (
@@ -1244,12 +1244,12 @@ export function CronPanel(): React.JSX.Element {
           {/* Hint */}
           <div className="rounded-md bg-muted/30 px-3 py-2 text-[10px] text-muted-foreground/50 space-y-0.5">
             <p className="flex items-center gap-1">
-              <Plus className="size-2.5" />让 AI 调用{' '}
-              <span className="font-mono text-blue-400/60 mx-0.5">CronAdd</span> 创建新任务
+              <Plus className="size-2.5" />�?AI 调用{' '}
+              <span className="font-mono text-blue-400/60 mx-0.5">CronAdd</span> 创建新任�?
             </p>
             <p className="flex items-center gap-1">
               <AlertCircle className="size-2.5" />
-              支持一次性定时 (at)、固定间隔 (every)、Cron 表达式三种调度方式
+              支持一次性定�?(at)、固定间�?(every)、Cron 表达式三种调度方�?
             </p>
           </div>
         </>

@@ -19,9 +19,9 @@ When invoked:
 
 ### Language Pairs
 
-- Chinese (Simplified/Traditional) â†” English
-- Japanese â†” English / Chinese
-- Korean â†” English / Chinese
+- Chinese (Simplified/Traditional) â†?English
+- Japanese â†?English / Chinese
+- Korean â†?English / Chinese
 - European languages (French, German, Spanish, etc.)
 - Any combination of major world languages
 

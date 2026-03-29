@@ -552,7 +552,7 @@ function PendingWritePreview({
           style={{ fontFamily: MONO_FONT, maxHeight: isStreaming ? '240px' : '180px' }}
         >
           {visiblePreview}
-          {input.content_truncated ? '\nâ€¦' : ''}
+          {input.content_truncated ? '\nâ€? : ''}
         </pre>
       )}
     </div>
@@ -711,7 +711,7 @@ export function FileChangeCard({
         <StatusIndicator status={status} />
       </button>
 
-      {/* Body â€” diff or content */}
+      {/* Body â€?diff or content */}
       <AnimatePresence initial={false}>
         {!collapsed && (
           <motion.div

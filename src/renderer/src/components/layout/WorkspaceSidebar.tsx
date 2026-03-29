@@ -392,7 +392,7 @@ export function WorkspaceSidebar(): React.JSX.Element {
     const projectId = await createProject({ name: 'New Project' })
     setActiveProject(projectId)
     useUIStore.getState().navigateToProject()
-    toast.success(t('sidebar_toast.projectCreated', { defaultValue: '项目已创建' }))
+    toast.success(t('sidebar_toast.projectCreated', { defaultValue: '项目已创�? }))
   }, [createProject, setActiveProject, t])
 
   const handleCreateSession = useCallback(() => {
@@ -444,7 +444,7 @@ export function WorkspaceSidebar(): React.JSX.Element {
       if (useChatStore.getState().activeProjectId === deleteTarget.id) {
         useUIStore.getState().navigateToHome()
       }
-      toast.success(t('sidebar_toast.projectDeleted', { defaultValue: '项目已删除' }))
+      toast.success(t('sidebar_toast.projectDeleted', { defaultValue: '项目已删�? }))
     } else {
       const hasRunning =
         runningSessions[deleteTarget.id] === 'running' ||
@@ -481,15 +481,15 @@ export function WorkspaceSidebar(): React.JSX.Element {
       { key: 'today', label: t('sidebar.today') },
       {
         key: 'recentThreeDays',
-        label: t('sidebar.recentThreeDays', { defaultValue: '最近3天' })
+        label: t('sidebar.recentThreeDays', { defaultValue: '最�?�? })
       },
       {
         key: 'recentWeek',
-        label: t('sidebar.recentWeek', { defaultValue: '最近1周' })
+        label: t('sidebar.recentWeek', { defaultValue: '最�?�? })
       },
       {
         key: 'oneMonth',
-        label: t('sidebar.oneMonth', { defaultValue: '最近1个月' })
+        label: t('sidebar.oneMonth', { defaultValue: '最�?个月' })
       },
       { key: 'older', label: t('sidebar.older') }
     ],
@@ -520,7 +520,7 @@ export function WorkspaceSidebar(): React.JSX.Element {
     },
     {
       key: 'skills',
-      label: t('sidebar.skillsLabel', { defaultValue: '技能' }),
+      label: t('sidebar.skillsLabel', { defaultValue: '技�? }),
       icon: <Wand2 className="size-4" />,
       active: useUIStore.getState().skillsPageOpen,
       onClick: () => useUIStore.getState().openSkillsPage()
@@ -636,7 +636,7 @@ export function WorkspaceSidebar(): React.JSX.Element {
                 <div className="rounded-2xl border border-dashed border-border/60 px-4 py-6 text-center text-sm text-muted-foreground">
                   {searchQuery
                     ? t('sidebar.noMatches')
-                    : t('sidebar.noProjectSessions', { defaultValue: '当前项目还没有会话' })}
+                    : t('sidebar.noProjectSessions', { defaultValue: '当前项目还没有会�? })}
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -826,7 +826,7 @@ export function WorkspaceSidebar(): React.JSX.Element {
                     />
                     <div className="min-w-0">
                       <div className="truncate text-[13px] font-semibold text-foreground">
-                        {userName || t('titleBar.defaultName', { defaultValue: 'OpenCowork' })}
+                        {userName || t('titleBar.defaultName', { defaultValue: 'iwhaleCopilot' })}
                       </div>
                       <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
                         {t('sidebar.profileMenu', { defaultValue: '个人菜单' })}
@@ -837,7 +837,7 @@ export function WorkspaceSidebar(): React.JSX.Element {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-52">
                   <DropdownMenuLabel>
-                    {userName || t('titleBar.defaultName', { defaultValue: 'OpenCowork' })}
+                    {userName || t('titleBar.defaultName', { defaultValue: 'iwhaleCopilot' })}
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
@@ -861,8 +861,8 @@ export function WorkspaceSidebar(): React.JSX.Element {
                   <DropdownMenuItem onClick={handleToggleLanguage}>
                     <Languages className="size-4" />
                     {language === 'zh'
-                      ? t('sidebar.switchToEnglish', { defaultValue: '切换到 English' })
-                      : t('sidebar.switchToChinese', { defaultValue: '切换到中文' })}
+                      ? t('sidebar.switchToEnglish', { defaultValue: '切换�?English' })
+                      : t('sidebar.switchToChinese', { defaultValue: '切换到中�? })}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => useUIStore.getState().openSettingsPage('about')}>
                     <Info className="size-4" />
@@ -930,7 +930,7 @@ export function WorkspaceSidebar(): React.JSX.Element {
                 <div className="rounded-2xl border border-dashed border-border/60 px-4 py-6 text-center text-sm text-muted-foreground">
                   {searchQuery
                     ? t('sidebar.noMatches')
-                    : t('sidebar.noProjects', { defaultValue: '还没有项目' })}
+                    : t('sidebar.noProjects', { defaultValue: '还没有项�? })}
                 </div>
               ) : (
                 <div className="space-y-0.5">
@@ -1019,10 +1019,10 @@ export function WorkspaceSidebar(): React.JSX.Element {
                                   toast.success(
                                     project.pinned
                                       ? t('sidebar_toast.projectUnpinned', {
-                                          defaultValue: '项目已取消置顶'
+                                          defaultValue: '项目已取消置�?
                                         })
                                       : t('sidebar_toast.projectPinned', {
-                                          defaultValue: '项目已置顶'
+                                          defaultValue: '项目已置�?
                                         })
                                   )
                                 }}
@@ -1149,7 +1149,7 @@ export function WorkspaceSidebar(): React.JSX.Element {
           })
           toast.success(
             t('sidebar_toast.projectWorkingFolderUpdated', {
-              defaultValue: '项目工作目录已更新'
+              defaultValue: '项目工作目录已更�?
             })
           )
         }}
@@ -1161,7 +1161,7 @@ export function WorkspaceSidebar(): React.JSX.Element {
           })
           toast.success(
             t('sidebar_toast.projectWorkingFolderUpdated', {
-              defaultValue: '项目工作目录已更新'
+              defaultValue: '项目工作目录已更�?
             })
           )
         }}
@@ -1176,8 +1176,8 @@ export function WorkspaceSidebar(): React.JSX.Element {
                 ? t('sidebar.deleteProjectConfirm', {
                     defaultValue:
                       deleteTarget.sessionCount > 0
-                        ? `确定删除项目「${deleteTarget.name}」及其 ${deleteTarget.sessionCount} 个会话吗？`
-                        : `确定删除项目「${deleteTarget.name}」吗？`,
+                        ? `确定删除项目�?{deleteTarget.name}」及�?${deleteTarget.sessionCount} 个会话吗？`
+                        : `确定删除项目�?{deleteTarget.name}」吗？`,
                     projectName: deleteTarget.name,
                     count: deleteTarget.sessionCount
                   })

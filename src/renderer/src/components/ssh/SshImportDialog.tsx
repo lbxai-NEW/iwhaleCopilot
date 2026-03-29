@@ -15,7 +15,7 @@ import {
 } from '@renderer/components/ui/select'
 import { toast } from 'sonner'
 
-type ImportSource = 'open-cowork' | 'openssh'
+type ImportSource = 'iwhale-copilot' | 'openssh'
 type ImportAction = 'create' | 'skip' | 'replace' | 'duplicate'
 
 interface ImportPreviewConnection {
@@ -61,7 +61,7 @@ export function SshImportDialog({
   onImported
 }: SshImportDialogProps): React.JSX.Element {
   const { t } = useTranslation('ssh')
-  const [source, setSource] = useState<ImportSource>('open-cowork')
+  const [source, setSource] = useState<ImportSource>('iwhale-copilot')
   const [filePath, setFilePath] = useState('')
   const [preview, setPreview] = useState<ImportPreviewResult | null>(null)
   const [actions, setActions] = useState<Record<string, ImportAction>>({})
@@ -75,7 +75,7 @@ export function SshImportDialog({
       setActions({})
       setLoading(false)
       setApplying(false)
-      setSource('open-cowork')
+      setSource('iwhale-copilot')
     }
   }, [open])
 
@@ -88,7 +88,7 @@ export function SshImportDialog({
 
   const handlePickFile = async (): Promise<void> => {
     const filters =
-      source === 'open-cowork'
+      source === 'iwhale-copilot'
         ? [{ name: 'JSON', extensions: ['json'] }]
         : [
             { name: 'SSH Config', extensions: ['config', 'txt'] },
@@ -198,7 +198,7 @@ export function SshImportDialog({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="open-cowork">{t('migration.sourceOpenCowork')}</SelectItem>
+              <SelectItem value="iwhale-copilot">{t('migration.sourceiwhaleCopilot')}</SelectItem>
               <SelectItem value="openssh">{t('migration.sourceOpenSsh')}</SelectItem>
             </SelectContent>
           </Select>
@@ -309,8 +309,8 @@ export function SshImportDialog({
                           <div className="truncate font-medium text-foreground">{item.name}</div>
                           <div className="mt-1 flex flex-wrap gap-1">
                             <Badge variant="outline">
-                              {item.source === 'open-cowork'
-                                ? t('migration.sourceOpenCoworkShort')
+                              {item.source === 'iwhale-copilot'
+                                ? t('migration.sourceiwhaleCopilotShort')
                                 : t('migration.sourceOpenSshShort')}
                             </Badge>
                             <Badge variant="outline">{t(`migration.auth.${item.authType}`)}</Badge>

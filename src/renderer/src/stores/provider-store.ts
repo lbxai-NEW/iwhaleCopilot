@@ -809,7 +809,7 @@ export const useProviderStore = create<ProviderStore>()(
       _markMigrated: () => set({ _migrated: true })
     }),
     {
-      name: 'opencowork-providers',
+      name: 'iwhaleCopilot-providers',
       storage: createJSONStorage(() => configStorage),
       partialize: (state) => ({
         providers: state.providers,
@@ -831,7 +831,7 @@ export const useProviderStore = create<ProviderStore>()(
 
 /**
  * Ensure built-in presets exist and pick a default active provider.
- * Safe to call multiple times â€” idempotent.
+ * Safe to call multiple times â€?idempotent.
  */
 function ensureBuiltinPresets(): void {
   for (const preset of builtinProviderPresets) {

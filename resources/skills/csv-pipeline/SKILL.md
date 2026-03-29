@@ -31,7 +31,7 @@ Process tabular data (CSV, TSV, JSON, JSON Lines) using standard command-line to
 python --version
 ```
 
-> **CRITICAL â€” Error Recovery**: If any script below fails with an error, check that Python 3 is available and re-run the exact same command.
+> **CRITICAL â€?Error Recovery**: If any script below fails with an error, check that Python 3 is available and re-run the exact same command.
 
 ### 2. Inspect a data file
 
@@ -103,15 +103,15 @@ Generates a Markdown summary table with count, sum, avg, min, max per group.
 python scripts/csv_tool.py clean "DATA_FILE" --output "CLEAN_FILE"
 ```
 
-Strips whitespace, normalizes empty values (N/A, null, None â†’ empty), normalizes booleans.
+Strips whitespace, normalizes empty values (N/A, null, None â†?empty), normalizes booleans.
 
 ## Decision guide
 
-1. **Quick look** â†’ `inspect` to understand the data
-2. **Filter/sort/dedup** â†’ use the corresponding subcommand
-3. **Summarize** â†’ `aggregate` for raw data, `report` for Markdown output
-4. **Combine files** â†’ `join` two datasets on a shared key
-5. **Change format** â†’ `convert` between CSV/JSON/TSV
+1. **Quick look** â†?`inspect` to understand the data
+2. **Filter/sort/dedup** â†?use the corresponding subcommand
+3. **Summarize** â†?`aggregate` for raw data, `report` for Markdown output
+4. **Combine files** â†?`join` two datasets on a shared key
+5. **Change format** â†?`convert` between CSV/JSON/TSV
 
 ## Edge cases
 
@@ -122,4 +122,4 @@ Strips whitespace, normalizes empty values (N/A, null, None â†’ empty), normaliz
 
 ## Scripts
 
-- [csv_tool.py](scripts/csv_tool.py) â€” All-in-one CSV/JSON data processing tool
+- [csv_tool.py](scripts/csv_tool.py) â€?All-in-one CSV/JSON data processing tool

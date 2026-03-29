@@ -13,7 +13,7 @@ Automate the Windows WeChat client to push messages from an AI Agent to a specif
 - Need to notify a person or group in personal WeChat (non-enterprise) from an AI workflow.
 - No access to official WeChat/WeCom APIs, so UI automation is acceptable.
 - Want basic auditing via optional screenshots after each send.
-- WeChat may be closed, minimized to tray, or not running â€” script can auto-launch.
+- WeChat may be closed, minimized to tray, or not running â€?script can auto-launch.
 
 Avoid this skill if an official API (WeCom bot/app) is availableâ€”API integrations are more stable and secure.
 
@@ -144,5 +144,5 @@ The script attempts to launch WeChat from these locations in order:
 
 ## File list
 
-- `SKILL.md` â€” this manifest & instructions
-- `scripts/send_wechat.py` â€” automation script
+- `SKILL.md` â€?this manifest & instructions
+- `scripts/send_wechat.py` â€?automation script

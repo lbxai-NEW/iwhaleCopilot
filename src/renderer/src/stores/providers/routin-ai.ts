@@ -139,7 +139,7 @@ export const routinAiPreset: BuiltinProviderPreset = {
         disabledBodyParams: { thinking: { type: 'disabled' } }
       }
     },
-    // ── OpenAI — GPT-4o family (cache: 50% off input) ──
+    // ── OpenAI �?GPT-4o family (cache: 50% off input) ──
     {
       id: 'gpt-4o',
       name: 'GPT-4o',
@@ -168,7 +168,7 @@ export const routinAiPreset: BuiltinProviderPreset = {
       cacheCreationPrice: 0.15,
       cacheHitPrice: 0.075
     },
-    // ── OpenAI — O-series reasoning (cache: 50% off input) ──
+    // ── OpenAI �?O-series reasoning (cache: 50% off input) ──
     {
       id: 'o1',
       name: 'o1',
@@ -297,7 +297,7 @@ export const routinAiPreset: BuiltinProviderPreset = {
         defaultReasoningEffort: 'medium'
       }
     },
-    // ── OpenAI — GPT-4.1 family (cache: 75% off input) ──
+    // ── OpenAI �?GPT-4.1 family (cache: 75% off input) ──
     {
       id: 'gpt-4.1',
       name: 'GPT-4.1',
@@ -340,7 +340,7 @@ export const routinAiPreset: BuiltinProviderPreset = {
       cacheCreationPrice: 0.1,
       cacheHitPrice: 0.025
     },
-    // ── OpenAI — GPT-5 family ──
+    // ── OpenAI �?GPT-5 family ──
     {
       id: 'gpt-5-chat',
       name: 'GPT-5 Chat',

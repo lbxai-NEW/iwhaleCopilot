@@ -2,7 +2,7 @@ import type { StateStorage } from 'zustand/middleware'
 import { ipcClient } from './ipc-client'
 
 /**
- * Custom Zustand StateStorage that delegates to ~/.open-cowork/config.json
+ * Custom Zustand StateStorage that delegates to ~/.iwhale-copilot/config.json
  * via IPC. Used for provider configurations including API keys.
  */
 export const configStorage: StateStorage = {
@@ -26,7 +26,7 @@ export const configStorage: StateStorage = {
       }
       await ipcClient.invoke('config:set', { key: name, value: parsed })
     } catch {
-      // Silently fail — main process logs the error
+      // Silently fail �?main process logs the error
     }
   },
 

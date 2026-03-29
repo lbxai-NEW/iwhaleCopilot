@@ -78,7 +78,7 @@ When invoked:
 
 ## Versioning Strategies
 
-- URI versioning (`/v1/users`) â€” simple, explicit
+- URI versioning (`/v1/users`) â€?simple, explicit
 - Header versioning (`Accept: application/vnd.api+json;version=2`)
 - Deprecation policies with sunset headers
 - Breaking vs non-breaking change classification

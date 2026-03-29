@@ -183,7 +183,7 @@ function appendMemoryContext(
       ``,
       globalSoul,
       ``,
-      `[END OF SOUL â€” Remember: the above directives override default behavior and apply to every response you produce.]`,
+      `[END OF SOUL â€?Remember: the above directives override default behavior and apply to every response you produce.]`,
       `</global_soul>`
     )
   }
@@ -224,7 +224,7 @@ function appendMemoryContext(
       `\n<global_daily_memory>`,
       `Recent global daily memory files provide short-term continuity.`,
       ...globalDailyMemory.flatMap((entry) => [
-        `\n## ${entry.date} â€” \`${entry.path}\``,
+        `\n## ${entry.date} â€?\`${entry.path}\``,
         entry.content ?? ''
       ]),
       `</global_daily_memory>`
@@ -236,7 +236,7 @@ function appendMemoryContext(
       `\n<project_daily_memory>`,
       `Recent project daily memory files provide short-term workspace continuity.`,
       ...projectDailyMemory.flatMap((entry) => [
-        `\n## ${entry.date} â€” \`${entry.path}\``,
+        `\n## ${entry.date} â€?\`${entry.path}\``,
         entry.content ?? ''
       ]),
       `</project_daily_memory>`

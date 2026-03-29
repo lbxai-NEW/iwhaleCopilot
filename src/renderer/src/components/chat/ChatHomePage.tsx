@@ -274,7 +274,7 @@ export function ChatHomePage(): React.JSX.Element {
           <div className="flex flex-1 items-center justify-center">
             <img
               src={appIconUrl}
-              alt="OpenCowork"
+              alt="iwhaleCopilot"
               className="size-24 rounded-[28px] object-cover shadow-xl ring-1 ring-border/50"
             />
           </div>

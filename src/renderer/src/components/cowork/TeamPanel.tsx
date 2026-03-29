@@ -246,7 +246,7 @@ const MemberDetailRow = React.memo(function MemberDetailRow({
               </div>
               <p className="text-[11px] text-muted-foreground/70 leading-relaxed whitespace-pre-wrap break-words">
                 {member.streamingText.length > 600
-                  ? `â€¦${member.streamingText.slice(-600)}`
+                  ? `â€?{member.streamingText.slice(-600)}`
                   : member.streamingText}
               </p>
             </div>
@@ -338,7 +338,7 @@ const MemberDetailRow = React.memo(function MemberDetailRow({
               </span>
               <p className="text-[11px] text-muted-foreground/70 mt-0.5 leading-snug whitespace-pre-wrap break-words">
                 {member.streamingText.length > 300
-                  ? member.streamingText.slice(-300) + 'â€¦'
+                  ? member.streamingText.slice(-300) + 'â€?
                   : member.streamingText}
               </p>
             </div>
@@ -379,7 +379,7 @@ const MessageRow = React.memo(function MessageRow({
       )}
       {(!msg.summary || expanded) && (
         <p className="text-[10px] text-muted-foreground/60 mt-0.5 whitespace-pre-wrap break-words leading-snug">
-          {isLong && !expanded ? msg.content.slice(0, 120) + 'â€¦' : msg.content}
+          {isLong && !expanded ? msg.content.slice(0, 120) + 'â€? : msg.content}
         </p>
       )}
       {isLong && (

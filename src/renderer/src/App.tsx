@@ -183,7 +183,7 @@ function App(): React.JSX.Element {
         }
       })
       .catch(() => {
-        // Ignore â€” main process may not have a stored key yet
+        // Ignore â€?main process may not have a stored key yet
       })
   }, [])
 
@@ -280,7 +280,7 @@ function App(): React.JSX.Element {
       useCronStore.getState().removeJob(d.jobId)
     })
 
-    // notify:session-message â€” inject a message into a session from the Notify tool
+    // notify:session-message â€?inject a message into a session from the Notify tool
     const offNotify = ipcClient.on('notify:session-message', (data: unknown) => {
       const d = data as { sessionId: string; title: string; body: string }
       const sessions = _useChatStore.getState().sessions
@@ -504,7 +504,7 @@ function App(): React.JSX.Element {
                     version: availableUpdate?.currentVersion ?? '-'
                   })}
                 </span>
-                <span>â†’</span>
+                <span>â†?/span>
                 <span>
                   {t('app.update.latestVersion', {
                     version: availableUpdate?.newVersion ?? '-'

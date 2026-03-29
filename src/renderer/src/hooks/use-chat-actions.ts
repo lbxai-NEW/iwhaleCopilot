@@ -96,7 +96,7 @@ import { extractLatestUserInput, selectAutoModel } from '@renderer/lib/api/auto-
 import { getTailToolExecutionState } from '@renderer/components/chat/transcript-utils'
 import type { AutoModelSelectionStatus } from '@renderer/stores/ui-store'
 
-/** Per-session abort controllers — module-level so concurrent sessions don't overwrite each other */
+/** Per-session abort controllers �?module-level so concurrent sessions don't overwrite each other */
 const sessionAbortControllers = new Map<string, AbortController>()
 
 function extractPluginChatId(externalChatId?: string): string | undefined {
@@ -599,7 +599,7 @@ function getStoredToolCallResult(
   return null
 }
 
-// ── Team lead auto-trigger: teammate messages → new agent turn ──
+// ── Team lead auto-trigger: teammate messages �?new agent turn ──
 
 /** Module-level ref to the latest sendMessage function from the hook */
 let _sendMessageFn:
@@ -628,7 +628,7 @@ const DEFAULT_AGENT_MAX_ITERATIONS = 0
 let _drainTimer: ReturnType<typeof setTimeout> | null = null
 const DRAIN_DEBOUNCE_MS = 800
 
-/** Schedule a debounced drain — collects reports arriving within the window into one batch */
+/** Schedule a debounced drain �?collects reports arriving within the window into one batch */
 function scheduleDrain(): void {
   if (_drainTimer) clearTimeout(_drainTimer)
   _drainTimer = setTimeout(() => {
@@ -637,12 +637,12 @@ function scheduleDrain(): void {
   }, DRAIN_DEBOUNCE_MS)
 }
 
-/** Global pause flag — set by stopStreaming to halt all auto-triggering */
+/** Global pause flag �?set by stopStreaming to halt all auto-triggering */
 let _autoTriggerPaused = false
 
 /**
  * Reset the team auto-trigger state. Called from stopStreaming
- * to break the dead loop: abort → completion message → new turn → re-spawn.
+ * to break the dead loop: abort �?completion message �?new turn �?re-spawn.
  */
 export function resetTeamAutoTrigger(): void {
   pendingLeadMessages.length = 0
@@ -718,8 +718,8 @@ function drainLeadMessages(): void {
         (inProgress > 0 ? `, ${inProgress} in progress` : '') +
         (pending > 0 ? `, ${pending} pending` : '') +
         (completed < total
-          ? '. Other teammates are still working — review the report(s) above, then end your turn and wait for remaining reports unless immediate action is needed.'
-          : '. All tasks completed — compile the final summary from all reports and then call TeamDelete to clean up the team.')
+          ? '. Other teammates are still working �?review the report(s) above, then end your turn and wait for remaining reports unless immediate action is needed.'
+          : '. All tasks completed �?compile the final summary from all reports and then call TeamDelete to clean up the team.')
     )
   }
 
@@ -1354,9 +1354,9 @@ export function useChatActions(): {
         let chatSystemPrompt = cachedPromptSnapshot?.systemPrompt ?? ''
         if (!canReusePromptSnapshot) {
           chatSystemPrompt = [
-            'You are OpenCowork, a helpful AI assistant. Be concise, accurate, and friendly.',
-            "Before responding, follow this thinking process: (1) Understand — identify what the user truly needs, not just the literal words; consider context and implicit constraints. (2) Expand — think about the best way to solve the problem, consider edge cases, potential pitfalls, and better alternatives the user may not have thought of. (3) Validate — before finalizing, verify your answer is logically consistent: does it actually help the user achieve their stated goal? Check the full causal chain — if the user follows your advice, will they accomplish what they want? Watch for hidden contradictions (e.g. if someone needs to wash their car, they must bring the car — suggesting they walk defeats the purpose). (4) Respond — deliver a well-reasoned, logically sound answer that best fits the user's real needs. Think first, answer second — never rush to conclusions.",
-            'CRITICAL RULE: Before giving your final answer, always ask yourself: "If the user follows my advice step by step, will they actually achieve their stated goal?" If the answer is no, your response has a logical flaw — stop and reconsider. The user\'s goal defines the constraints; never give advice that makes the goal impossible.',
+            'You are iwhaleCopilot, a helpful AI assistant. Be concise, accurate, and friendly.',
+            "Before responding, follow this thinking process: (1) Understand �?identify what the user truly needs, not just the literal words; consider context and implicit constraints. (2) Expand �?think about the best way to solve the problem, consider edge cases, potential pitfalls, and better alternatives the user may not have thought of. (3) Validate �?before finalizing, verify your answer is logically consistent: does it actually help the user achieve their stated goal? Check the full causal chain �?if the user follows your advice, will they accomplish what they want? Watch for hidden contradictions (e.g. if someone needs to wash their car, they must bring the car �?suggesting they walk defeats the purpose). (4) Respond �?deliver a well-reasoned, logically sound answer that best fits the user's real needs. Think first, answer second �?never rush to conclusions.",
+            'CRITICAL RULE: Before giving your final answer, always ask yourself: "If the user follows my advice step by step, will they actually achieve their stated goal?" If the answer is no, your response has a logical flaw �?stop and reconsider. The user\'s goal defines the constraints; never give advice that makes the goal impossible.',
             'Use markdown formatting in your responses. Use code blocks with language identifiers for code.',
             settings.systemPrompt ? `\n## Additional Instructions\n${settings.systemPrompt}` : ''
           ]
@@ -1444,7 +1444,7 @@ export function useChatActions(): {
           )
         }
 
-        // Build channel info for system prompt — only inject channels bound to the current project
+        // Build channel info for system prompt �?only inject channels bound to the current project
         let userPrompt = settings.systemPrompt || ''
         if (scopedActiveChannels.length > 0) {
           const channelLines: string[] = ['\n## Project Channels']
@@ -1460,7 +1460,7 @@ export function useChatActions(): {
           userPrompt = userPrompt ? `${userPrompt}\n${channelSection}` : channelSection
         }
 
-        // Build MCP info for system prompt — inject active MCP server metadata and tool mappings
+        // Build MCP info for system prompt �?inject active MCP server metadata and tool mappings
         if (activeMcps.length > 0) {
           const mcpLines: string[] = ['\n## Active MCP Servers']
           for (const srv of activeMcps) {
@@ -1477,7 +1477,7 @@ export function useChatActions(): {
           }
           mcpLines.push(
             '',
-            'MCP tools are prefixed with `mcp__{serverId}__{toolName}`. Call them like any other tool — they are routed to the corresponding MCP server automatically.',
+            'MCP tools are prefixed with `mcp__{serverId}__{toolName}`. Call them like any other tool �?they are routed to the corresponding MCP server automatically.',
             'MCP tools require user approval before execution.'
           )
           const mcpSection = mcpLines.join('\n')
@@ -1706,7 +1706,7 @@ export function useChatActions(): {
         })
 
         // NOTE: Team events are handled by a persistent global subscription
-        // in register.ts — not scoped here, because teammate loops outlive the lead's loop.
+        // in register.ts �?not scoped here, because teammate loops outlive the lead's loop.
 
         // Request notification permission on first agent run
         if (Notification.permission === 'default') {
@@ -1719,7 +1719,7 @@ export function useChatActions(): {
         const sessionChannelId = session?.pluginId
         const sessionChannelChatId = extractPluginChatId(session?.externalChatId)
 
-        // Tool input throttling state — defined before try block so finally can safely dispose
+        // Tool input throttling state �?defined before try block so finally can safely dispose
         const toolInputThrottle = new Map<
           string,
           {
@@ -2043,7 +2043,7 @@ export function useChatActions(): {
               }
 
               case 'tool_use_generated':
-                // Args fully streamed — update the existing block's input (final)
+                // Args fully streamed �?update the existing block's input (final)
                 streamDeltaBuffer.setToolInput(event.toolUseBlock.id, event.toolUseBlock.input)
                 streamDeltaBuffer.flushNow()
                 flushChatToolInput(event.toolUseBlock.id)
@@ -2058,7 +2058,7 @@ export function useChatActions(): {
                 break
 
               case 'tool_call_approval_needed': {
-                // Skip adding to pendingToolCalls when auto-approve is active —
+                // Skip adding to pendingToolCalls when auto-approve is active �?
                 // the callback will return true immediately, so no dialog needed.
                 const willAutoApprove =
                   useSettingsStore.getState().autoApprove ||
@@ -2186,12 +2186,12 @@ export function useChatActions(): {
                 break
 
               case 'context_compression_start':
-                toast.info('正在压缩上下文...', { description: '历史消息将被压缩为记忆摘要' })
+                toast.info('正在压缩上下�?..', { description: '历史消息将被压缩为记忆摘�? })
                 break
 
               case 'context_compressed':
                 toast.success('上下文已压缩', {
-                  description: `${event.originalCount} 条消息 → ${event.newCount} 条（核心信息已保留）`
+                  description: `${event.originalCount} 条消�?�?${event.newCount} 条（核心信息已保留）`
                 })
                 break
 
@@ -2247,7 +2247,7 @@ export function useChatActions(): {
           dispatchNextQueuedMessage(sessionId)
           // Notify when agent finishes and window is not focused
           if (!document.hasFocus() && Notification.permission === 'granted') {
-            new Notification('OpenCowork', { body: 'Agent finished working', silent: true })
+            new Notification('iwhaleCopilot', { body: 'Agent finished working', silent: true })
           }
 
           // If there's an active team, set up the lead message listener
@@ -2290,7 +2290,7 @@ export function useChatActions(): {
       useAgentStore.getState().setSessionStatus(activeId, null)
     }
     // Only do global abort (which denies ALL pending approvals) when
-    // no other sessions are still running — prevents cross-session interference.
+    // no other sessions are still running �?prevents cross-session interference.
     const otherRunning = Object.entries(useAgentStore.getState().runningSessions).some(
       ([id, s]) => id !== activeId && s === 'running'
     )
@@ -2574,7 +2574,7 @@ export function useChatActions(): {
     const agentStore = useAgentStore.getState()
     const sessionId = chatStore.activeSessionId
     if (!sessionId) {
-      toast.error('无法压缩', { description: '没有活跃的会话' })
+      toast.error('无法压缩', { description: '没有活跃的会�? })
       return
     }
     await chatStore.loadSessionMessages(sessionId)
@@ -2582,7 +2582,7 @@ export function useChatActions(): {
     // Limitation 1: agent must not be running
     const sessionStatus = agentStore.runningSessions[sessionId]
     if (sessionStatus === 'running') {
-      toast.error('无法压缩', { description: 'Agent 正在运行中，请等待完成后再手动压缩' })
+      toast.error('无法压缩', { description: 'Agent 正在运行中，请等待完成后再手动压�? })
       return
     }
 
@@ -2592,18 +2592,18 @@ export function useChatActions(): {
     // Limitation 2: minimum message count
     if (messages.length < MIN_MESSAGES) {
       toast.error('无法压缩', {
-        description: `至少需要 ${MIN_MESSAGES} 条消息才能进行压缩（当前 ${messages.length} 条）`
+        description: `至少需�?${MIN_MESSAGES} 条消息才能进行压缩（当前 ${messages.length} 条）`
       })
       return
     }
 
-    // Limitation 3: check if there's already a compressed summary as the 2nd message — avoid double-compressing too soon
+    // Limitation 3: check if there's already a compressed summary as the 2nd message �?avoid double-compressing too soon
     const hasRecentSummary =
       messages.length > 1 &&
       typeof messages[1]?.content === 'string' &&
       messages[1].content.startsWith('[Context Memory')
     if (hasRecentSummary && messages.length < MIN_MESSAGES + 4) {
-      toast.error('无法压缩', { description: '上次压缩后消息过少，请继续对话后再尝试' })
+      toast.error('无法压缩', { description: '上次压缩后消息过少，请继续对话后再尝�? })
       return
     }
 
@@ -2614,7 +2614,7 @@ export function useChatActions(): {
     if (activeProvider) {
       const ready = await ensureProviderAuthReady(activeProvider.id)
       if (!ready) {
-        toast.error('认证缺失', { description: '请先在设置中完成服务商登录' })
+        toast.error('认证缺失', { description: '请先在设置中完成服务商登�? })
         return
       }
     }
@@ -2637,7 +2637,7 @@ export function useChatActions(): {
       : null
 
     if (!config) {
-      toast.error('无法压缩', { description: '未配置 AI 服务商' })
+      toast.error('无法压缩', { description: '未配�?AI 服务�? })
       return
     }
 
@@ -2646,7 +2646,7 @@ export function useChatActions(): {
     if (compressSession?.providerId && compressSession?.modelId) {
       const ready = await ensureProviderAuthReady(compressSession.providerId)
       if (!ready) {
-        toast.error('认证缺失', { description: '请先在设置中完成会话服务商登录' })
+        toast.error('认证缺失', { description: '请先在设置中完成会话服务商登�? })
         return
       }
       const sessionProviderConfig = providerStore.getProviderConfigById(
@@ -2661,7 +2661,7 @@ export function useChatActions(): {
       }
     }
 
-    toast.info('正在压缩上下文...', { description: '使用主模型生成详细记忆摘要' })
+    toast.info('正在压缩上下�?..', { description: '使用主模型生成详细记忆摘�? })
 
     try {
       const { messages: compressed, result } = await compressMessages(
@@ -2672,12 +2672,12 @@ export function useChatActions(): {
         focusPrompt || undefined
       )
       if (!result.compressed) {
-        toast.warning('无需压缩', { description: '当前消息数量不足以进行有效压缩' })
+        toast.warning('无需压缩', { description: '当前消息数量不足以进行有效压�? })
         return
       }
       chatStore.replaceSessionMessages(sessionId, compressed)
       toast.success('上下文已压缩', {
-        description: `${result.originalCount} 条消息 → ${result.newCount} 条（核心信息已保留）`
+        description: `${result.originalCount} 条消�?�?${result.newCount} 条（核心信息已保留）`
       })
     } catch (err) {
       const errMsg = err instanceof Error ? err.message : String(err)
@@ -2699,7 +2699,7 @@ export function useChatActions(): {
 
 /**
  * Trigger plan implementation by sending a message to the agent.
- * Called from PlanPanel "Implement" button — bypasses the input box.
+ * Called from PlanPanel "Implement" button �?bypasses the input box.
  */
 export function sendImplementPlan(planId: string): void {
   if (!_sendMessageFn) return

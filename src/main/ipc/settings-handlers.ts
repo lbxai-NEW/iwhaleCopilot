@@ -3,7 +3,7 @@ import * as fs from 'fs'
 import * as path from 'path'
 import * as os from 'os'
 
-const DATA_DIR = path.join(os.homedir(), '.open-cowork')
+const DATA_DIR = path.join(os.homedir(), '.iwhale-copilot')
 const SETTINGS_FILE = 'settings.json'
 
 function getSettingsPath(): string {

@@ -12,22 +12,22 @@ const cronAddHandler: ToolHandler = {
     name: 'CronAdd',
     description:
       'Schedule a background Agent task. Three schedule kinds:\n\n' +
-      '1. kind="at" â€” ONE-SHOT, runs once then auto-deletes.\n' +
+      '1. kind="at" â€?ONE-SHOT, runs once then auto-deletes.\n' +
       '   ALWAYS use relative offset format for the "at" field:\n' +
-      '   - "1 minute later" â†’ { kind: "at", at: "+1m" }\n' +
-      '   - "10 minutes later" â†’ { kind: "at", at: "+10m" }\n' +
-      '   - "2 hours later" â†’ { kind: "at", at: "+2h" }\n' +
-      '   - "30 seconds later" â†’ { kind: "at", at: "+30s" }\n' +
-      '   - "1 day later" â†’ { kind: "at", at: "+1d" }\n' +
+      '   - "1 minute later" â†?{ kind: "at", at: "+1m" }\n' +
+      '   - "10 minutes later" â†?{ kind: "at", at: "+10m" }\n' +
+      '   - "2 hours later" â†?{ kind: "at", at: "+2h" }\n' +
+      '   - "30 seconds later" â†?{ kind: "at", at: "+30s" }\n' +
+      '   - "1 day later" â†?{ kind: "at", at: "+1d" }\n' +
       '   Supported units: s (seconds), m (minutes), h (hours), d (days).\n' +
-      '   DO NOT use ISO 8601 timestamps or absolute times â€” you do not know the current time. ONLY use "+Xm" / "+Xh" / "+Xs" / "+Xd" format.\n\n' +
-      '2. kind="every" â€” REPEATING at fixed interval (ms):\n' +
-      '   - "every 30 minutes" â†’ { kind: "every", every: 1800000 }\n' +
-      '   - "every hour" â†’ { kind: "every", every: 3600000 }\n\n' +
-      '3. kind="cron" â€” REPEATING with cron expression (5-field):\n' +
-      '   - "daily at 9am" â†’ { kind: "cron", expr: "0 9 * * *" }\n' +
-      '   - "every 15 min" â†’ { kind: "cron", expr: "*/15 * * * *" }\n' +
-      '   - "weekdays at 6pm" â†’ { kind: "cron", expr: "0 18 * * 1-5" }\n\n' +
+      '   DO NOT use ISO 8601 timestamps or absolute times â€?you do not know the current time. ONLY use "+Xm" / "+Xh" / "+Xs" / "+Xd" format.\n\n' +
+      '2. kind="every" â€?REPEATING at fixed interval (ms):\n' +
+      '   - "every 30 minutes" â†?{ kind: "every", every: 1800000 }\n' +
+      '   - "every hour" â†?{ kind: "every", every: 3600000 }\n\n' +
+      '3. kind="cron" â€?REPEATING with cron expression (5-field):\n' +
+      '   - "daily at 9am" â†?{ kind: "cron", expr: "0 9 * * *" }\n' +
+      '   - "every 15 min" â†?{ kind: "cron", expr: "*/15 * * * *" }\n' +
+      '   - "weekdays at 6pm" â†?{ kind: "cron", expr: "0 18 * * 1-5" }\n\n' +
       'IMPORTANT: For "in X minutes/hours" requests, ALWAYS use kind="at" with relative offset like "+10m". NEVER use ISO timestamps.\n\n' +
       'Delivery: by default, CronAgent will Notify on desktop. To force delivery through a messaging plugin (Feishu, WhatsApp, etc.), provide pluginId + pluginChatId explicitly when creating the job.',
     inputSchema: {
@@ -160,7 +160,7 @@ const cronAddHandler: ToolHandler = {
         }
         schedule.at = Date.now() + value * (multipliers[unit] ?? 60_000)
       } else {
-        // AI passed an ISO timestamp or other string â€” try to parse it
+        // AI passed an ISO timestamp or other string â€?try to parse it
         const parsed = new Date(schedule.at).getTime()
         if (!isNaN(parsed)) {
           // If the parsed time is in the past, reject with a helpful error

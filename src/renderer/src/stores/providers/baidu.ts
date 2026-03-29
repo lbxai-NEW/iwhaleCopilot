@@ -2,7 +2,7 @@ import type { BuiltinProviderPreset } from './types'
 
 export const baiduCodingPreset: BuiltinProviderPreset = {
   builtinId: 'baidu-coding',
-  name: '百度智能云（套餐）',
+  name: '百度智能云（套餐�?,
   type: 'anthropic',
   defaultBaseUrl: 'https://qianfan.baidubce.com/anthropic/coding',
   homepage: 'https://cloud.baidu.com/product/codingplan.html',
@@ -103,7 +103,7 @@ export const baiduCodingPreset: BuiltinProviderPreset = {
 
 export const baiduPreset: BuiltinProviderPreset = {
   builtinId: 'baidu',
-  name: '百度智能云（官方）',
+  name: '百度智能云（官方�?,
   type: 'openai-chat',
   defaultBaseUrl: 'https://qianfan.baidubce.com/v2',
   homepage: 'https://cloud.baidu.com/product-s/qianfan_home',

@@ -141,7 +141,7 @@ export const useAppPluginStore = create<AppPluginStore>()(
       isDesktopControlToolAvailable: () => false
     }),
     {
-      name: 'opencowork-app-plugins',
+      name: 'iwhaleCopilot-app-plugins',
       version: 2,
       storage: createJSONStorage(() => configStorage),
       migrate: (persisted) => {

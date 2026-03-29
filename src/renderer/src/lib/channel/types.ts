@@ -1,4 +1,4 @@
-// ── Plugin System — Renderer-side Types ──
+// ── Plugin System �?Renderer-side Types ──
 // Mirrors main process types for use in renderer
 
 export interface ConfigFieldSchema {

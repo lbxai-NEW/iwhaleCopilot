@@ -96,7 +96,7 @@ export function MermaidBlock({ code }: { code: string }): React.JSX.Element {
                 className="h-5 gap-1 px-2 text-[10px]"
                 onClick={() => setZoomOpen(true)}
                 disabled={!svg.trim()}
-                title="放大 Mermaid 图"
+                title="放大 Mermaid �?
               >
                 <ZoomIn className="size-3" />
                 <span>放大</span>
@@ -107,10 +107,10 @@ export function MermaidBlock({ code }: { code: string }): React.JSX.Element {
                 className="h-5 gap-1 px-2 text-[10px]"
                 onClick={() => void handleCopyImage()}
                 disabled={busy || !svg.trim()}
-                title="复制 Mermaid 图到剪贴板"
+                title="复制 Mermaid 图到剪贴�?
               >
                 {copied ? <Check className="size-3" /> : <ImageDown className="size-3" />}
-                <span>{copied ? '已复制' : '复制'}</span>
+                <span>{copied ? '已复�? : '复制'}</span>
               </Button>
             </>
           )}

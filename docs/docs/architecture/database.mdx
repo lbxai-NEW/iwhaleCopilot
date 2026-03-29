@@ -1,19 +1,19 @@
 ---
-title: 数据库设计
-description: OpenCowork SQLite 数据库的表结构与迁移策略。
+title: 数据库设�?
+description: iwhaleCopilot SQLite 数据库的表结构与迁移策略�?
 ---
 
-# 数据库设计 / Database Design
+# 数据库设�?/ Database Design
 
-OpenCowork 使用 SQLite（`better-sqlite3`）存储持久化数据，数据库文件位于 `~/.open-cowork/data.db`。
+iwhaleCopilot 使用 SQLite（`better-sqlite3`）存储持久化数据，数据库文件位于 `~/.iwhale-copilot/data.db`�?
 
 ## 配置 / Configuration
 
-- **WAL 模式**：启用 Write-Ahead Logging，提升并发读性能
-- **位置**：`~/.open-cowork/data.db`
-- **初始化**：`src/main/db/database.ts`
+- **WAL 模式**：启�?Write-Ahead Logging，提升并发读性能
+- **位置**：`~/.iwhale-copilot/data.db`
+- **初始�?*：`src/main/db/database.ts`
 
-## 表结构 / Schema
+## 表结�?/ Schema
 
 ### sessions
 
@@ -108,8 +108,8 @@ Schema 迁移使用内联 `ALTER TABLE` + `try/catch` 实现幂等性：
 try {
   db.exec(`ALTER TABLE sessions ADD COLUMN model TEXT`)
 } catch {
-  // 列已存在，忽略
+  // 列已存在，忽�?
 }
 ```
 
-这种方式简单可靠，适合桌面应用的渐进式 schema 演进。
+这种方式简单可靠，适合桌面应用的渐进式 schema 演进�?

@@ -31,7 +31,7 @@ export class DiscordService extends BasePluginService {
   }
 
   async replyMessage(_messageId: string, content: string): Promise<{ messageId: string }> {
-    // Discord reply requires channelId â€” stub for now
+    // Discord reply requires channelId â€?stub for now
     return this.api.sendMessage('', content)
   }
 

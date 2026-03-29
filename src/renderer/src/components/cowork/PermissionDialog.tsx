@@ -179,7 +179,7 @@ function formatToolSummary(name: string, input: Record<string, unknown>): string
   if (name === 'TaskCreate') return `Create task: ${input.subject ?? ''}`
   if (name === 'TaskGet') return `Get task: #${input.taskId ?? ''}`
   if (name === 'TaskUpdate')
-    return `Update task: #${input.taskId ?? ''}${input.status ? ` â†’ ${input.status}` : ''}`
+    return `Update task: #${input.taskId ?? ''}${input.status ? ` â†?${input.status}` : ''}`
   if (name === 'TaskList') return `List all tasks`
   if (name === 'Task') return `[${input.subagent_type ?? '?'}] ${input.description ?? ''}`
   return null

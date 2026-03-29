@@ -76,7 +76,7 @@ When invoked:
 
 ## Output Quality
 
-- Concise but complete â€” no important detail missed
+- Concise but complete â€?no important detail missed
 - Action items always have owner + deadline
 - Decisions clearly distinguished from discussions
 - Professional tone suitable for sharing with stakeholders

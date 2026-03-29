@@ -105,7 +105,7 @@ export function ResourcesPage(): React.JSX.Element {
     const result = await saveSelected()
     toast[result.success ? 'success' : 'error'](
       result.success
-        ? t('resourcesPage.saved', { defaultValue: '已保存' })
+        ? t('resourcesPage.saved', { defaultValue: '已保�? })
         : result.error || t('resourcesPage.saveFailed', { defaultValue: '保存失败' })
     )
   }
@@ -114,7 +114,7 @@ export function ResourcesPage(): React.JSX.Element {
     const result = await createCommand(newCommandName)
     toast[result.success ? 'success' : 'error'](
       result.success
-        ? t('resourcesPage.commandCreated', { defaultValue: '命令已创建' })
+        ? t('resourcesPage.commandCreated', { defaultValue: '命令已创�? })
         : result.error || t('resourcesPage.commandCreateFailed', { defaultValue: '创建命令失败' })
     )
 
@@ -139,7 +139,7 @@ export function ResourcesPage(): React.JSX.Element {
           </h1>
           <p className="text-xs text-muted-foreground">
             {t('resourcesPage.subtitle', {
-              defaultValue: '统一管理 SubAgents 与 Commands'
+              defaultValue: '统一管理 SubAgents �?Commands'
             })}
           </p>
         </div>
@@ -180,13 +180,13 @@ export function ResourcesPage(): React.JSX.Element {
             <DialogTitle>{t('resourcesPage.addCommand', { defaultValue: '新增命令' })}</DialogTitle>
             <DialogDescription>
               {t('resourcesPage.addCommandDesc', {
-                defaultValue: '请输入 kebab-case 命令名，创建后会写入用户命令目录并进入编辑状态。'
+                defaultValue: '请输�?kebab-case 命令名，创建后会写入用户命令目录并进入编辑状态�?
               })}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
             <label className="text-xs font-medium text-foreground/80">
-              {t('resourcesPage.commandName', { defaultValue: '命令名' })}
+              {t('resourcesPage.commandName', { defaultValue: '命令�? })}
             </label>
             <Input
               value={newCommandName}
@@ -204,7 +204,7 @@ export function ResourcesPage(): React.JSX.Element {
             />
             <p className="text-[11px] text-muted-foreground">
               {t('resourcesPage.commandNameHint', {
-                defaultValue: '仅允许小写字母、数字和连字符，例如 release-note。'
+                defaultValue: '仅允许小写字母、数字和连字符，例如 release-note�?
               })}
             </p>
           </div>
@@ -257,7 +257,7 @@ export function ResourcesPage(): React.JSX.Element {
             {listLoading ? (
               <div className="flex items-center justify-center py-8 text-xs text-muted-foreground">
                 <Loader2 className="mr-2 size-3.5 animate-spin" />
-                {t('resourcesPage.loadingList', { defaultValue: '加载列表中...' })}
+                {t('resourcesPage.loadingList', { defaultValue: '加载列表�?..' })}
               </div>
             ) : filteredItems.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-2 py-10 text-center">
@@ -295,7 +295,7 @@ export function ResourcesPage(): React.JSX.Element {
                           <SourceBadge source={item.source} />
                           {item.kind === 'commands' && item.effective ? (
                             <Badge variant="outline">
-                              {t('resourcesPage.effective', { defaultValue: '生效中' })}
+                              {t('resourcesPage.effective', { defaultValue: '生效�? })}
                             </Badge>
                           ) : null}
                         </div>
@@ -318,7 +318,7 @@ export function ResourcesPage(): React.JSX.Element {
                     <SourceBadge source={selectedResource.source} />
                     {selectedResource.kind === 'commands' && selectedResource.effective ? (
                       <Badge variant="outline">
-                        {t('resourcesPage.effective', { defaultValue: '生效中' })}
+                        {t('resourcesPage.effective', { defaultValue: '生效�? })}
                       </Badge>
                     ) : null}
                   </div>
@@ -359,7 +359,7 @@ export function ResourcesPage(): React.JSX.Element {
               {!selectedResource.editable ? (
                 <div className="border-b bg-muted/20 px-4 py-2 text-xs text-muted-foreground">
                   {t('resourcesPage.readonlyNotice', {
-                    defaultValue: '这是内置资源，当前版本只支持预览，不支持直接编辑。'
+                    defaultValue: '这是内置资源，当前版本只支持预览，不支持直接编辑�?
                   })}
                 </div>
               ) : null}
@@ -374,7 +374,7 @@ export function ResourcesPage(): React.JSX.Element {
                 {detailLoading ? (
                   <div className="flex items-center justify-center py-10 text-sm text-muted-foreground">
                     <Loader2 className="mr-2 size-4 animate-spin" />
-                    {t('resourcesPage.loadingDetail', { defaultValue: '加载内容中...' })}
+                    {t('resourcesPage.loadingDetail', { defaultValue: '加载内容�?..' })}
                   </div>
                 ) : editing ? (
                   <textarea
@@ -393,11 +393,11 @@ export function ResourcesPage(): React.JSX.Element {
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
               <p className="text-sm text-muted-foreground">
-                {t('resourcesPage.selectTitle', { defaultValue: '选择一个资源' })}
+                {t('resourcesPage.selectTitle', { defaultValue: '选择一个资�? })}
               </p>
               <p className="text-xs text-muted-foreground/70">
                 {t('resourcesPage.selectDesc', {
-                  defaultValue: '左侧可切换资源类型，并在列表中选择具体条目。'
+                  defaultValue: '左侧可切换资源类型，并在列表中选择具体条目�?
                 })}
               </p>
             </div>

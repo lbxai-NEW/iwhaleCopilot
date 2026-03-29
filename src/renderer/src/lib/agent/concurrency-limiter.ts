@@ -22,7 +22,7 @@ export class ConcurrencyLimiter {
   /**
    * Acquire a slot. Resolves immediately if a slot is available,
    * otherwise blocks until one opens up.
-   * Supports AbortSignal â€” rejects with AbortError if aborted while waiting.
+   * Supports AbortSignal â€?rejects with AbortError if aborted while waiting.
    */
   acquire(signal?: AbortSignal): Promise<void> {
     if (signal?.aborted) {
@@ -62,7 +62,7 @@ export class ConcurrencyLimiter {
   }
 
   /**
-   * Convenience wrapper: acquire â†’ run fn â†’ release.
+   * Convenience wrapper: acquire â†?run fn â†?release.
    * Automatically releases even if fn throws.
    */
   async run<T>(fn: () => Promise<T>, signal?: AbortSignal): Promise<T> {

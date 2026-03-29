@@ -74,7 +74,7 @@ function deriveModuleGroups(
   }
   return Array.from(groups.entries())
     .map(([name, groupFiles]) => ({
-      name: name === 'root' ? '项目根目录' : `${name} 模块`,
+      name: name === 'root' ? '项目根目�? : `${name} 模块`,
       description: `覆盖 ${groupFiles.length} 个相关文件，用于帮助理解 ${name} 的职责与业务边界。`,
       files: groupFiles
     }))
@@ -89,31 +89,31 @@ function buildDocumentContent(args: {
   files: string[]
   commitId: string | null
 }): string {
-  const fileList = args.files.map((file) => `- \`${file}\``).join('\n') || '- 无'
+  const fileList = args.files.map((file) => `- \`${file}\``).join('\n') || '- �?
   return [
     `# ${args.documentName}`,
     '',
     args.description,
     '',
     '## 背景',
-    `- 项目：${args.projectName}`,
+    `- 项目�?{args.projectName}`,
     `- 工作目录：\`${args.workingFolder}\``,
-    `- 生成 Commit：${args.commitId ?? '未知'}`,
+    `- 生成 Commit�?{args.commitId ?? '未知'}`,
     '',
     '## 主要职责',
-    '- 该文档由当前项目源码结构自动归纳生成。',
-    '- 当前版本为 V1 基础稿，后续可继续人工编辑并补充业务细节。',
+    '- 该文档由当前项目源码结构自动归纳生成�?,
+    '- 当前版本�?V1 基础稿，后续可继续人工编辑并补充业务细节�?,
     '',
     '## 关键文件',
     fileList,
     '',
     '## 业务说明',
-    '请在这里补充该模块的业务目标、核心流程、上下游依赖、异常处理与边界条件。',
+    '请在这里补充该模块的业务目标、核心流程、上下游依赖、异常处理与边界条件�?,
     '',
-    '## 待完善',
+    '## 待完�?,
     '- 补充真实业务流程',
-    '- 标注关键入口、数据流和外部依赖',
-    '- 沉淀容易误解的设计约束'
+    '- 标注关键入口、数据流和外部依�?,
+    '- 沉淀容易误解的设计约�?
   ].join('\n')
 }
 
@@ -241,7 +241,7 @@ async function generateProjectWiki(
   const summaryDocs = [
     {
       name: '项目总览',
-      description: '帮助快速理解项目整体结构、模块分布和代码入口。',
+      description: '帮助快速理解项目整体结构、模块分布和代码入口�?,
       files: files.slice(0, Math.min(files.length, 40))
     },
     ...grouped.slice(0, 12)
@@ -283,7 +283,7 @@ async function generateProjectWiki(
         title: '关键文件',
         anchor: 'key-files',
         sortOrder: 0,
-        summary: '该文档绑定的关键源码文件。',
+        summary: '该文档绑定的关键源码文件�?,
         contentMarkdown: doc.files.map((file) => `- \`${file}\``).join('\n')
       }
     ])

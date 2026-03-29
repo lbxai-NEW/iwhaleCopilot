@@ -1,5 +1,5 @@
-appId: com.opencowork.app
-productName: OpenCoWork
+appId: com.iwhaleCopilot.app
+productName: iwhaleCopilot
 directories:
   buildResources: build
 afterPack: build/after-sign-mac.cjs
@@ -109,9 +109,9 @@ asarUnpack:
   - node_modules/@jitsi/robotjs/**
   - node_modules/node-gyp-build/**
 win:
-  executableName: OpenCoWork
+  executableName: iwhaleCopilot
   icon: build/icon.ico
-  legalTrademarks: OpenCoWork
+  legalTrademarks: iwhaleCopilot
 nsis:
   artifactName: ${name}-${version}-setup.${ext}
   shortcutName: ${productName}
@@ -142,8 +142,8 @@ appImage:
 npmRebuild: true
 publish:
   provider: github
-  owner: AIDotNet
-  repo: OpenCowork
+  owner: lbxai-NEW
+  repo: iwhaleCopilot
   releaseType: release
 electronDownload:
   mirror: https://npmmirror.com/mirrors/electron/

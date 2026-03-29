@@ -32,7 +32,7 @@ class ProviderRequestError extends Error {
 /**
  * Core Agentic Loop - an AsyncGenerator that yields AgentEvents.
  *
- * Flow: Send to LLM â†’ Parse Stream â†’ If tool calls â†’ Execute â†’ Append results â†’ Loop
+ * Flow: Send to LLM â†?Parse Stream â†?If tool calls â†?Execute â†?Append results â†?Loop
  * UI layer consumes events and updates stores accordingly.
  */
 export async function* runAgentLoop(
@@ -376,7 +376,7 @@ export async function* runAgentLoop(
     }
     conversationMessages.push(assistantMsg)
 
-    // 2. No tool calls â†’ done
+    // 2. No tool calls â†?done
     if (toolCalls.length === 0) {
       yield { type: 'loop_end', reason: 'completed' }
       return

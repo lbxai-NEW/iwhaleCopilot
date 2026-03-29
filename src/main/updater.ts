@@ -29,7 +29,7 @@ interface UpdaterLogger {
 
 function isAutoUpdateEnabled(): boolean {
   const settings = readSettings()
-  const persistedSettings = settings['opencowork-settings']
+  const persistedSettings = settings['iwhaleCopilot-settings']
 
   if (!persistedSettings || typeof persistedSettings !== 'object') {
     return true
@@ -253,7 +253,7 @@ function formatErrorMessage(error: unknown): string {
 
   if (
     /code signature/i.test(message) &&
-    /(did not pass validation|代码未能满足指定的代码要求)/i.test(message)
+    /(did not pass validation|代码未能满足指定的代码要�?/i.test(message)
   ) {
     return 'Automatic update installation failed because this macOS build is not signed with a compatible Developer ID certificate. Download the latest DMG manually.'
   }

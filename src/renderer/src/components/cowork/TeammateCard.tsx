@@ -168,7 +168,7 @@ export function TeammateCard({
         <div className="border-t border-cyan-500/10 px-3 py-1.5 max-h-24 overflow-y-auto">
           <p className="text-[10px] text-muted-foreground/60 leading-relaxed whitespace-pre-wrap break-words">
             {member.streamingText.length > 500
-              ? `â€¦${member.streamingText.slice(-500)}`
+              ? `â€?{member.streamingText.slice(-500)}`
               : member.streamingText}
           </p>
         </div>

@@ -94,7 +94,7 @@ export function shouldPreCompress(inputTokens: number, config: CompressionConfig
 
 /**
  * Lightweight pre-compression: clear stale tool results and old thinking blocks.
- * No API call needed â€” just truncates content in-place.
+ * No API call needed â€?just truncates content in-place.
  * Returns a new message array with stale content cleared.
  */
 export function preCompressMessages(messages: UnifiedMessage[]): UnifiedMessage[] {
@@ -299,7 +299,7 @@ async function callSummarizer(
   const config: ProviderConfig = {
     ...providerConfig,
     systemPrompt: COMPRESSION_SYSTEM_PROMPT,
-    // Disable thinking for compression â€” we want direct output
+    // Disable thinking for compression â€?we want direct output
     thinkingEnabled: false
   }
 

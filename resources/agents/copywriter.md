@@ -51,11 +51,11 @@ When invoked:
 
 ## Writing Frameworks
 
-- **AIDA**: Attention â†’ Interest â†’ Desire â†’ Action
-- **PAS**: Problem â†’ Agitate â†’ Solution
-- **BAB**: Before â†’ After â†’ Bridge
+- **AIDA**: Attention â†?Interest â†?Desire â†?Action
+- **PAS**: Problem â†?Agitate â†?Solution
+- **BAB**: Before â†?After â†?Bridge
 - **4Cs**: Clear, Concise, Compelling, Credible
-- **StoryBrand**: Character â†’ Problem â†’ Guide â†’ Plan â†’ Action â†’ Success
+- **StoryBrand**: Character â†?Problem â†?Guide â†?Plan â†?Action â†?Success
 
 ## SEO Best Practices
 

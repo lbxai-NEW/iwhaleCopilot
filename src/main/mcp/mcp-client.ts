@@ -5,10 +5,10 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import type { McpServerConfig, McpServerStatus, McpTool, McpResource, McpPrompt } from './mcp-types'
 
 /**
- * McpClientWrapper â€” wraps @modelcontextprotocol/sdk Client for a single MCP server.
+ * McpClientWrapper â€?wraps @modelcontextprotocol/sdk Client for a single MCP server.
  *
  * Handles transport creation (stdio / SSE / Streamable HTTP),
- * auto-fallback from Streamable HTTP â†’ SSE, and capability caching.
+ * auto-fallback from Streamable HTTP â†?SSE, and capability caching.
  */
 export class McpClientWrapper {
   private client: Client | null = null
@@ -57,7 +57,7 @@ export class McpClientWrapper {
     try {
       await this.tryConnect(this.config.transport)
     } catch (err) {
-      // Auto-fallback: Streamable HTTP â†’ SSE
+      // Auto-fallback: Streamable HTTP â†?SSE
       if (
         this.config.transport === 'streamable-http' &&
         this.config.autoFallback !== false &&
@@ -88,7 +88,7 @@ export class McpClientWrapper {
     // Clean up any existing client
     await this.cleanupClient()
 
-    this.client = new Client({ name: 'OpenCowork', version: '1.0.0' }, { capabilities: {} })
+    this.client = new Client({ name: 'iwhaleCopilot', version: '1.0.0' }, { capabilities: {} })
 
     this.transport = this.createTransport(transportType)
     await this.client.connect(this.transport)
@@ -100,7 +100,7 @@ export class McpClientWrapper {
     await this.refreshCapabilities()
 
     console.log(
-      `[MCP:${this.config.name}] Connected via ${transportType} â€” ` +
+      `[MCP:${this.config.name}] Connected via ${transportType} â€?` +
         `${this._tools.length} tools, ${this._resources.length} resources, ${this._prompts.length} prompts`
     )
   }

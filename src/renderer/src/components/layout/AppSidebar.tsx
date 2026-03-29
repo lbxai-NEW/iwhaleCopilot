@@ -311,11 +311,11 @@ export function AppSidebar(): React.JSX.Element {
           <div className="flex items-center gap-2.5 px-1 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
             <img
               src={appIconUrl}
-              alt="OpenCowork"
+              alt="iwhaleCopilot"
               className="size-8 rounded-xl object-cover shadow-sm"
             />
             <span className="text-sm font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
-              OpenCowork
+              iwhaleCopilot
             </span>
           </div>
         </SidebarHeader>
@@ -769,7 +769,7 @@ export function AppSidebar(): React.JSX.Element {
                 <p>{t('sidebar.deleteConfirm', { title: deleteTarget?.title })}</p>
                 {deleteTargetRunningInfo?.hasRunning && (
                   <p className="text-destructive font-medium">
-                    âš  This session has active tasks that will be stopped:
+                    âš?This session has active tasks that will be stopped:
                     {[
                       deleteTargetRunningInfo.isAgentRunning && 'running agent',
                       deleteTargetRunningInfo.hasActiveSubAgents && 'running sub-agents',

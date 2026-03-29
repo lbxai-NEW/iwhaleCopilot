@@ -26,7 +26,7 @@ export class TelegramService extends BasePluginService {
   }
 
   async replyMessage(_messageId: string, content: string): Promise<{ messageId: string }> {
-    // Telegram reply requires chatId â€” for now send without reply context
+    // Telegram reply requires chatId â€?for now send without reply context
     // In practice, the auto-reply pipeline provides chatId
     return this.api.sendMessage('', content)
   }

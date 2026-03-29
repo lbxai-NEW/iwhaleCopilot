@@ -26,7 +26,7 @@ export function useDebouncedTokens(text: string, delay = 300): number {
 
 /**
  * Hook that estimates token count for static/rarely-changing text (e.g. message content).
- * Uses useMemo to cache the result â€” only recalculates when text actually changes.
+ * Uses useMemo to cache the result â€?only recalculates when text actually changes.
  */
 export function useMemoizedTokens(text: string): number {
   return useMemo(() => (text ? estimateTokens(text) : 0), [text])

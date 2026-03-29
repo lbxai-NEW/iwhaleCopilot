@@ -27,7 +27,7 @@ export const ipcStorage: StateStorage = {
       }
       await ipcClient.invoke('settings:set', { key: name, value: parsed })
     } catch {
-      // Silently fail â€” main process logs the error
+      // Silently fail â€?main process logs the error
     }
   },
 

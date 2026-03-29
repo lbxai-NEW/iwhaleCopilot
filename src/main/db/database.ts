@@ -4,7 +4,7 @@ import * as os from 'os'
 import * as fs from 'fs'
 import { nanoid } from 'nanoid'
 
-const DATA_DIR = path.join(os.homedir(), '.open-cowork')
+const DATA_DIR = path.join(os.homedir(), '.iwhale-copilot')
 const DB_PATH = path.join(DATA_DIR, 'data.db')
 
 let db: Database.Database | null = null
@@ -279,7 +279,7 @@ export function getDb(): Database.Database {
   try {
     db.exec(`ALTER TABLE sessions ADD COLUMN icon TEXT`)
   } catch {
-    // Column already exists — ignore
+    // Column already exists �?ignore
   }
 
   // Migration: add plugin_id column for plugin-initiated sessions
@@ -287,7 +287,7 @@ export function getDb(): Database.Database {
     try {
       db.exec(`ALTER TABLE sessions ADD COLUMN plugin_id TEXT`)
     } catch {
-      // Column already exists — ignore
+      // Column already exists �?ignore
     }
   }
 
@@ -303,7 +303,7 @@ export function getDb(): Database.Database {
     try {
       db.exec(`ALTER TABLE sessions ADD COLUMN external_chat_id TEXT`)
     } catch {
-      // Column already exists — ignore
+      // Column already exists �?ignore
     }
   }
 
@@ -318,7 +318,7 @@ export function getDb(): Database.Database {
   try {
     db.exec(`ALTER TABLE sessions ADD COLUMN plan_id TEXT`)
   } catch {
-    // Column already exists — ignore
+    // Column already exists �?ignore
   }
 
   // Migration: add provider_id and model_id columns for per-session provider binding

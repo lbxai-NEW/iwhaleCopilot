@@ -151,7 +151,7 @@ export function SshConnectionList({ onConnect }: SshConnectionListProps): React.
 
       const date = new Date().toISOString().slice(0, 10)
       const filePick = await ipcClient.invoke(IPC.FS_SELECT_SAVE_FILE, {
-        defaultPath: `open-cowork-ssh-${scope}-${date}.json`,
+        defaultPath: `iwhale-copilot-ssh-${scope}-${date}.json`,
         filters: [{ name: 'JSON', extensions: ['json'] }]
       })
       if (!filePick || typeof filePick !== 'object' || !('path' in filePick) || !filePick.path)

@@ -269,7 +269,7 @@ function acquireListDirSlot(sessionId: string): Promise<() => void> {
       })
       setTimeout(() => {
         if (resolved) return
-        console.warn('[SshStore] slot acquire timeout â€” force-resetting queue', {
+        console.warn('[SshStore] slot acquire timeout â€?force-resetting queue', {
           sessionId,
           active: queue.active,
           queued: queue.queue.length

@@ -24,7 +24,7 @@ interface AnsweredPair {
   answer: string
 }
 
-const RECOMMENDED_OPTION_RE = /(?:\(|（)\s*(recommended|推荐)\s*(?:\)|）)/i
+const RECOMMENDED_OPTION_RE = /(?:\(|�?\s*(recommended|推荐)\s*(?:\)|�?/i
 
 function isRecommendedOptionLabel(label: string): boolean {
   return RECOMMENDED_OPTION_RE.test(label)
@@ -162,7 +162,7 @@ function QuestionBlock({
           disabled={disabled}
           value={customText}
           onChange={(e) => onCustomTextChange(index, e.target.value)}
-          placeholder={t('askUser.answerPlaceholder', { defaultValue: '输入你的回答…' })}
+          placeholder={t('askUser.answerPlaceholder', { defaultValue: '输入你的回答�? })}
           rows={2}
           className={cn(
             'w-full rounded-lg border bg-background/70 px-3 py-2 text-sm',
@@ -406,9 +406,9 @@ export function AskUserQuestionCard({
             <CheckCircle2 className="size-3.5 text-primary" />
           </span>
           <div className="min-w-0 flex-1">
-            <div>{t('askUser.answeredTitle', { defaultValue: '问题已回答' })}</div>
+            <div>{t('askUser.answeredTitle', { defaultValue: '问题已回�? })}</div>
             <div className="text-[11px] text-muted-foreground">
-              {t('askUser.answeredSubtitle', { defaultValue: '已记录你的选择与补充说明' })}
+              {t('askUser.answeredSubtitle', { defaultValue: '已记录你的选择与补充说�? })}
             </div>
           </div>
         </div>
@@ -457,10 +457,10 @@ export function AskUserQuestionCard({
         </span>
         <div className="min-w-0 flex-1">
           <div className="text-sm font-medium text-foreground">
-            {t('askUser.title', { defaultValue: '需要你的回答' })}
+            {t('askUser.title', { defaultValue: '需要你的回�? })}
           </div>
           <div className="text-[11px] text-muted-foreground">
-            {t('askUser.subtitle', { defaultValue: '回答这些问题后，我再继续处理。' })}
+            {t('askUser.subtitle', { defaultValue: '回答这些问题后，我再继续处理�? })}
           </div>
         </div>
         <div className="flex items-center gap-2 text-[11px] text-muted-foreground/80">
@@ -500,7 +500,7 @@ export function AskUserQuestionCard({
               className="gap-1 text-[12px]"
             >
               <ChevronLeft className="size-3.5" />
-              {t('askUser.previous', { defaultValue: '上一步' })}
+              {t('askUser.previous', { defaultValue: '上一�? })}
             </Button>
           )}
 
@@ -513,7 +513,7 @@ export function AskUserQuestionCard({
               size="xs"
               className="gap-1 text-[12px]"
             >
-              {t('askUser.next', { defaultValue: '下一步' })}
+              {t('askUser.next', { defaultValue: '下一�? })}
               <ChevronRight className="size-3.5" />
             </Button>
           )}

@@ -72,11 +72,11 @@ When invoked:
 
 ## Risk Severity Classification
 
-- **Critical**: Exploitable immediately, data breach risk â†’ Fix now
-- **High**: Exploitable with moderate effort â†’ Fix within days
-- **Medium**: Requires specific conditions to exploit â†’ Fix within sprint
-- **Low**: Minor risk or defense-in-depth â†’ Fix when convenient
-- **Info**: Best practice deviation, no immediate risk â†’ Track
+- **Critical**: Exploitable immediately, data breach risk â†?Fix now
+- **High**: Exploitable with moderate effort â†?Fix within days
+- **Medium**: Requires specific conditions to exploit â†?Fix within sprint
+- **Low**: Minor risk or defense-in-depth â†?Fix when convenient
+- **Info**: Best practice deviation, no immediate risk â†?Track
 
 ## Output Format
 

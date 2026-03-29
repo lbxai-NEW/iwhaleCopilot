@@ -381,7 +381,7 @@ export function ContextPanel(): React.JSX.Element {
                         {formatTokens(totalTokens)} tokens
                         <span className="text-muted-foreground/50">
                           {' '}
-                          ({formatTokens(totals.input)}↓ {formatTokens(totals.output)}↑)
+                          ({formatTokens(totals.input)}�?{formatTokens(totals.output)}�?
                         </span>
                         {cost !== null && (
                           <span className="text-emerald-500/70"> · {formatCost(cost)}</span>
@@ -425,7 +425,7 @@ export function ContextPanel(): React.JSX.Element {
                         onClick={() => setShowCompressPanel(true)}
                       >
                         <Archive className="size-3" />
-                        {compressing ? '压缩中...' : '压缩上下文'}
+                        {compressing ? '压缩�?..' : '压缩上下�?}
                       </Button>
                     )}
                     {showCompressPanel && (
@@ -433,7 +433,7 @@ export function ContextPanel(): React.JSX.Element {
                         <input
                           type="text"
                           className="w-full rounded border bg-background px-2 py-1 text-[11px] placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-ring"
-                          placeholder="聚焦方向（可选），如：保留 API 相关变更"
+                          placeholder="聚焦方向（可选），如：保�?API 相关变更"
                           value={focusPrompt}
                           onChange={(e) => setFocusPrompt(e.target.value)}
                           disabled={compressing}
@@ -465,7 +465,7 @@ export function ContextPanel(): React.JSX.Element {
                             }}
                           >
                             <Archive className="size-3 mr-1" />
-                            {compressing ? '压缩中...' : '确认压缩'}
+                            {compressing ? '压缩�?..' : '确认压缩'}
                           </Button>
                           <Button
                             variant="ghost"

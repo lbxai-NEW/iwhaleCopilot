@@ -101,4 +101,4 @@ When invoked:
 4. **Results**: Before/after measurements
 5. **Monitoring**: Ongoing metrics to track
 
-Always measure before and after. Optimize the biggest bottleneck first. Avoid premature optimization â€” profile first, then optimize.
+Always measure before and after. Optimize the biggest bottleneck first. Avoid premature optimization â€?profile first, then optimize.

@@ -58,7 +58,7 @@ export function registerNotifyHandlers(): void {
     'notify:desktop',
     async (_event, args: { title: string; body: string; type?: string; duration?: number }) => {
       try {
-        showSystemNotification(args.title ?? 'OpenCowork', args.body ?? '')
+        showSystemNotification(args.title ?? 'iwhaleCopilot', args.body ?? '')
         return { success: true }
       } catch (err) {
         return { success: false, error: err instanceof Error ? err.message : String(err) }

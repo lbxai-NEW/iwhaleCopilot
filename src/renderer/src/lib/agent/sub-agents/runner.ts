@@ -26,7 +26,7 @@ interface ReportCaptureState {
 }
 
 /**
- * Run a SubAgent â€” executes an inner agent loop with a focused system prompt
+ * Run a SubAgent â€?executes an inner agent loop with a focused system prompt
  * and restricted tool set, then returns a consolidated result.
  *
  * SubAgents auto-approve read-only tools. Write tools bubble approval up

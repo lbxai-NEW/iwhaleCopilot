@@ -33,7 +33,7 @@ const enterPlanModeHandler: ToolHandler = {
     description:
       'Enter Plan Mode to explore the codebase and create a detailed implementation plan before writing any code. ' +
       'Use this proactively when starting non-trivial tasks that require architectural decisions, multi-file changes, ' +
-      'or when multiple valid approaches exist. In plan mode, only read/search and plan tools are allowed â€” ' +
+      'or when multiple valid approaches exist. In plan mode, only read/search and plan tools are allowed â€?' +
       'no Edit/Shell commands.',
     inputSchema: {
       type: 'object',
@@ -105,7 +105,7 @@ const exitPlanModeHandler: ToolHandler = {
       'Exit Plan Mode after completing the plan. This signals that the plan is finalized and ready for user review. ' +
       'The user can then click "Implement" in the Plan panel or reply to start implementation. ' +
       'IMPORTANT: Ensure you have called SavePlan before calling this tool. ' +
-      'After calling this tool, you MUST STOP and wait for the user to review the plan â€” do NOT continue with any further actions.',
+      'After calling this tool, you MUST STOP and wait for the user to review the plan â€?do NOT continue with any further actions.',
     inputSchema: {
       type: 'object',
       properties: {}
@@ -128,7 +128,7 @@ const exitPlanModeHandler: ToolHandler = {
     return encodeStructuredToolResult({
       status: 'exited',
       message:
-        'Plan mode exited. STOP HERE â€” wait for the user to review and approve the plan in the panel.'
+        'Plan mode exited. STOP HERE â€?wait for the user to review and approve the plan in the panel.'
     })
   },
   requiresApproval: () => false

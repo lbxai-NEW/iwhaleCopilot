@@ -281,15 +281,15 @@ function buildGifPrompt(
 
 function buildGifRunSummary(input: DrawGifInputSnapshot): string {
   const parts = [
-    input.inputMode === 'reference' ? '参考图模式' : `角色：${input.characterPrompt}`,
+    input.inputMode === 'reference' ? '参考图模式' : `角色�?{input.characterPrompt}`,
     input.inputMode === 'reference' && input.characterPrompt
-      ? `角色补充：${input.characterPrompt}`
+      ? `角色补充�?{input.characterPrompt}`
       : null,
-    `风格：${input.stylePrompt}`,
-    `动作：${input.actionPrompt}`
+    `风格�?{input.stylePrompt}`,
+    `动作�?{input.actionPrompt}`
   ].filter(Boolean)
 
-  return parts.join('｜')
+  return parts.join('�?)
 }
 
 function drawRunImageFromAsset(

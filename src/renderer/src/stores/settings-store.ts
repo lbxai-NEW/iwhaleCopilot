@@ -159,7 +159,7 @@ export const useSettingsStore = create<SettingsStore>()(
       updateSettings: (patch) => set(patch)
     }),
     {
-      name: 'opencowork-settings',
+      name: 'iwhaleCopilot-settings',
       version: 9,
       storage: createJSONStorage(() => ipcStorage),
       migrate: (persisted: unknown, version: number) => {

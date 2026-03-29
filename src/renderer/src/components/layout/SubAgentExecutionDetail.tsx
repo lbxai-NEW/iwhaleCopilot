@@ -29,7 +29,7 @@ function formatElapsed(ms: number): string {
 }
 
 function formatDateTime(ts: number | null | undefined): string {
-  if (!ts) return '—'
+  if (!ts) return '�?
   return new Date(ts).toLocaleString()
 }
 
@@ -39,16 +39,16 @@ function getReportStatusLabel(
 ): string {
   switch (status) {
     case 'submitted':
-      return t('subAgentsPanel.reportStatusSubmitted', { defaultValue: '已提交' })
+      return t('subAgentsPanel.reportStatusSubmitted', { defaultValue: '已提�? })
     case 'retrying':
-      return t('subAgentsPanel.reportStatusRetrying', { defaultValue: '补救中' })
+      return t('subAgentsPanel.reportStatusRetrying', { defaultValue: '补救�? })
     case 'fallback':
       return t('subAgentsPanel.reportStatusFallback', { defaultValue: '兜底生成' })
     case 'missing':
       return t('subAgentsPanel.reportStatusMissing', { defaultValue: '缺失' })
     case 'pending':
     default:
-      return t('subAgentsPanel.reportStatusPending', { defaultValue: '待生成' })
+      return t('subAgentsPanel.reportStatusPending', { defaultValue: '待生�? })
   }
 }
 
@@ -129,7 +129,7 @@ export function SubAgentExecutionDetail({
       <div className="flex h-full min-h-0 flex-col items-center justify-center rounded-2xl border border-dashed border-border/60 bg-background/40 px-6 text-center">
         <Bot className="mb-3 size-8 text-muted-foreground/40" />
         <p className="text-sm text-muted-foreground">
-          {t('detailPanel.noSubAgentRecords', { defaultValue: '暂无子代理记录' })}
+          {t('detailPanel.noSubAgentRecords', { defaultValue: '暂无子代理记�? })}
         </p>
         {inlineText ? (
           <div className="mt-4 max-w-3xl text-left prose prose-sm max-w-none dark:prose-invert">
@@ -174,10 +174,10 @@ export function SubAgentExecutionDetail({
                 )}
               >
                 {agent.isRunning
-                  ? t('subAgentsPanel.running', { defaultValue: '运行中' })
+                  ? t('subAgentsPanel.running', { defaultValue: '运行�? })
                   : isFailed
                     ? t('detailPanel.error', { defaultValue: '失败' })
-                    : t('subAgentsPanel.completed', { defaultValue: '已完成' })}
+                    : t('subAgentsPanel.completed', { defaultValue: '已完�? })}
               </Badge>
             </div>
             {agent.description ? (
@@ -194,14 +194,14 @@ export function SubAgentExecutionDetail({
                 <CheckCircle2 className="size-3.5" />
                 {t('detailPanel.iterations', {
                   count: agent.iteration,
-                  defaultValue: `迭代：${agent.iteration}`
+                  defaultValue: `迭代�?{agent.iteration}`
                 })}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-background/70 px-2.5 py-1">
                 <Wrench className="size-3.5" />
                 {t('detailPanel.toolCalls', {
                   count: agent.toolCalls.length,
-                  defaultValue: `工具调用：${agent.toolCalls.length}`
+                  defaultValue: `工具调用�?{agent.toolCalls.length}`
                 })}
               </span>
             </div>
@@ -232,7 +232,7 @@ export function SubAgentExecutionDetail({
                   {t('subAgentsPanel.description', { defaultValue: '描述' })}
                 </div>
                 <div className="whitespace-pre-wrap break-words text-sm leading-6 text-foreground/88">
-                  {agent.description || '—'}
+                  {agent.description || '�?}
                 </div>
               </div>
               <div>
@@ -240,13 +240,13 @@ export function SubAgentExecutionDetail({
                   {t('subAgentsPanel.promptLabel', { defaultValue: 'Prompt' })}
                 </div>
                 <div className="rounded-lg border border-border/60 bg-muted/15 px-3 py-2.5 font-mono text-[12px] leading-5 text-foreground/88 whitespace-pre-wrap break-words">
-                  {agent.prompt || '—'}
+                  {agent.prompt || '�?}
                 </div>
               </div>
               <div className="grid gap-2 sm:grid-cols-3">
                 <div>
                   <div className="mb-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground/55">
-                    {t('subAgentsPanel.startedAt', { defaultValue: '开始' })}
+                    {t('subAgentsPanel.startedAt', { defaultValue: '开�? })}
                   </div>
                   <div className="text-sm text-foreground/88">
                     {formatDateTime(agent.startedAt)}
@@ -262,7 +262,7 @@ export function SubAgentExecutionDetail({
                 </div>
                 <div>
                   <div className="mb-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground/55">
-                    {t('subAgentsPanel.statusLabel', { defaultValue: '状态' })}
+                    {t('subAgentsPanel.statusLabel', { defaultValue: '状�? })}
                   </div>
                   <div className="text-sm text-foreground/88">
                     {getReportStatusLabel(agent.reportStatus, t)}
@@ -289,7 +289,7 @@ export function SubAgentExecutionDetail({
           <section className="rounded-xl border border-border/60 bg-background/70 p-3.5">
             <div className="mb-3 flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground/65">
               <MessageSquareText className="size-3.5" />
-              <span>{t('subAgentsPanel.report', { defaultValue: '最终结果' })}</span>
+              <span>{t('subAgentsPanel.report', { defaultValue: '最终结�? })}</span>
             </div>
             {summaryText ? (
               <div className="prose prose-sm max-w-none prose-headings:text-foreground prose-p:text-foreground/90 prose-li:text-foreground/90 prose-strong:text-foreground dark:prose-invert">
@@ -298,11 +298,11 @@ export function SubAgentExecutionDetail({
             ) : (
               <div className="text-sm text-muted-foreground/70">
                 {agent.reportStatus === 'retrying'
-                  ? t('subAgentsPanel.reportStatusRetrying', { defaultValue: '补救中' })
+                  ? t('subAgentsPanel.reportStatusRetrying', { defaultValue: '补救�? })
                   : agent.reportStatus === 'missing'
-                    ? t('subAgentsPanel.reportMissing', { defaultValue: '未捕获到总结报告。' })
+                    ? t('subAgentsPanel.reportMissing', { defaultValue: '未捕获到总结报告�? })
                     : t('subAgentsPanel.reportPending', {
-                        defaultValue: '当前执行尚未生成总结报告。'
+                        defaultValue: '当前执行尚未生成总结报告�?
                       })}
               </div>
             )}

@@ -58,7 +58,7 @@ interface FileSearchItem {
   path: string
 }
 
-const INTERNAL_FILE_DRAG_MIME = 'application/x-opencowork-file-paths'
+const INTERNAL_FILE_DRAG_MIME = 'application/x-iwhaleCopilot-file-paths'
 
 // --- File icon helper ---
 
@@ -862,7 +862,7 @@ export function FileTreePanel(): React.JSX.Element {
             </span>
             {isSearching && (
               <span className="rounded-full border border-primary/20 bg-primary/8 px-2 py-1 text-primary/80">
-                {searchResults.length} 个结果
+                {searchResults.length} 个结�?
               </span>
             )}
           </div>
@@ -903,13 +903,13 @@ export function FileTreePanel(): React.JSX.Element {
             searchLoading ? (
               <div className="flex items-center gap-2 rounded-xl border border-border/60 bg-muted/20 px-3 py-3 text-xs text-muted-foreground">
                 <RefreshCw className="size-3.5 animate-spin" />
-                <span>{t('fileTree.searching', { defaultValue: '搜索文件中...' })}</span>
+                <span>{t('fileTree.searching', { defaultValue: '搜索文件�?..' })}</span>
               </div>
             ) : searchResults.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 bg-muted/15 px-4 py-10 text-center">
                 <Search className="size-5 text-muted-foreground/50" />
                 <div className="text-xs text-muted-foreground">
-                  {t('fileTree.noSearchResults', { defaultValue: '没有匹配的文件' })}
+                  {t('fileTree.noSearchResults', { defaultValue: '没有匹配的文�? })}
                 </div>
               </div>
             ) : (
@@ -977,7 +977,7 @@ export function FileTreePanel(): React.JSX.Element {
 
         <div className="border-t border-border/60 bg-background/40 px-3 py-2 text-[10px] text-muted-foreground/80">
           {isSearching
-            ? t('fileTree.searchHint', { defaultValue: '点击预览，拖到输入框可插入文件引用' })
+            ? t('fileTree.searchHint', { defaultValue: '点击预览，拖到输入框可插入文件引�? })
             : t('fileTree.stats', {
                 folders: treeStats.folders,
                 files: treeStats.files

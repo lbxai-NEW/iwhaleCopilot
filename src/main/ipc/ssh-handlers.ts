@@ -208,7 +208,7 @@ async function zipLocalFolder(
 
   const baseName = path.basename(folderPath)
   const zipName = `${baseName}-${nowStamp()}-${Math.random().toString(36).slice(2, 6)}.zip`
-  const tempDir = path.join(app.getPath('temp'), 'open-cowork-uploads')
+  const tempDir = path.join(app.getPath('temp'), 'iwhale-copilot-uploads')
   await fs.promises.mkdir(tempDir, { recursive: true })
   const zipPath = path.join(tempDir, zipName)
 
@@ -762,7 +762,7 @@ async function pruneSftpDirCursors(now: number): Promise<void> {
         'SFTP close timeout (cursor prune)'
       )
     } catch {
-      // ignore – handle may already be invalid
+      // ignore �?handle may already be invalid
     }
   }
 }
@@ -1179,7 +1179,7 @@ export function registerSshHandlers(): void {
                 const localZipPath = await zipLocalFolder(taskId, args.connectionId, args.localPath)
                 task.localTempZipPath = localZipPath
 
-                const tmpDir = `${resolvedRemoteDir}/.open-cowork-tmp`
+                const tmpDir = `${resolvedRemoteDir}/.iwhale-copilot-tmp`
                 const remoteTmpZip = `${tmpDir}/${folderName}-${nowStamp()}-${Math.random().toString(36).slice(2, 6)}.zip`
                 task.remoteTempZipPath = remoteTmpZip
 

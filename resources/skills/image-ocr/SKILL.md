@@ -43,7 +43,7 @@ For additional language support:
 - **Windows**: Select languages during installation
 - **Linux**: `sudo apt install tesseract-ocr-chi-sim` (Chinese Simplified), `tesseract-ocr-jpn` (Japanese), etc.
 
-> **CRITICAL â€” Dependency Error Recovery**: If the script fails with an `ImportError` or "tesseract not found" error, install the missing dependencies using the commands above, then **re-run the EXACT SAME script command that failed**.
+> **CRITICAL â€?Dependency Error Recovery**: If the script fails with an `ImportError` or "tesseract not found" error, install the missing dependencies using the commands above, then **re-run the EXACT SAME script command that failed**.
 
 ### 2. Extract text from an image
 
@@ -53,11 +53,11 @@ python scripts/ocr_extract.py "IMAGE_PATH"
 
 Options:
 
-- `--lang LANG` â€” OCR language (default: `eng`). Use `chi_sim` for Chinese, `jpn` for Japanese, `eng+chi_sim` for multiple.
-- `--save OUTPUT_PATH` â€” Save extracted text to a file
-- `--preprocess MODE` â€” Image preprocessing: `none` (default), `grayscale`, `threshold`, `blur`
-- `--dpi DPI` â€” Set image DPI for better accuracy (default: auto-detect)
-- `--psm MODE` â€” Tesseract page segmentation mode (0-13, default: 3 = auto)
+- `--lang LANG` â€?OCR language (default: `eng`). Use `chi_sim` for Chinese, `jpn` for Japanese, `eng+chi_sim` for multiple.
+- `--save OUTPUT_PATH` â€?Save extracted text to a file
+- `--preprocess MODE` â€?Image preprocessing: `none` (default), `grayscale`, `threshold`, `blur`
+- `--dpi DPI` â€?Set image DPI for better accuracy (default: auto-detect)
+- `--psm MODE` â€?Tesseract page segmentation mode (0-13, default: 3 = auto)
 
 Examples:
 
@@ -103,4 +103,4 @@ python scripts/ocr_extract.py "plate.jpg" --psm 7
 
 ## Scripts
 
-- [ocr_extract.py](scripts/ocr_extract.py) â€” Extract text from images using Tesseract OCR
+- [ocr_extract.py](scripts/ocr_extract.py) â€?Extract text from images using Tesseract OCR

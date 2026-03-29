@@ -219,7 +219,7 @@ export const bigmodelPreset: BuiltinProviderPreset = {
     },
     {
       id: 'glm-z1-flash',
-      name: 'GLM-Z1 Flash (免费版)',
+      name: 'GLM-Z1 Flash (免费�?',
       icon: 'bigmodel',
       enabled: true,
       contextLength: 128_000,

@@ -3,7 +3,7 @@ import * as fs from 'fs'
 import * as os from 'os'
 import * as path from 'path'
 
-const USER_COMMANDS_DIR = path.join(os.homedir(), '.open-cowork', 'commands')
+const USER_COMMANDS_DIR = path.join(os.homedir(), '.iwhale-copilot', 'commands')
 
 export interface CommandInfo {
   name: string

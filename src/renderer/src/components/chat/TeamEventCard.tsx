@@ -65,7 +65,7 @@ export function TeamEventCard({ name, input, output }: TeamEventCardProps): Reac
   switch (name) {
     case 'TeamCreate':
       summary = `${input.team_name ?? ''}`
-      if (input.description) summary += ` â€” ${input.description}`
+      if (input.description) summary += ` â€?${input.description}`
       break
     case 'TaskCreate':
       summary = `${input.subject ?? ''}`
@@ -73,15 +73,15 @@ export function TeamEventCard({ name, input, output }: TeamEventCardProps): Reac
       break
     case 'TaskUpdate':
       summary = `#${input.task_id ?? ''}`
-      if (input.status) summary += ` â†’ ${input.status}`
+      if (input.status) summary += ` â†?${input.status}`
       if (input.owner) summary += ` (${input.owner})`
       break
     case 'Task':
       summary = `${input.name ?? ''}`
-      if (input.description) summary += ` â€” ${input.description}`
+      if (input.description) summary += ` â€?${input.description}`
       break
     case 'SendMessage':
-      summary = `â†’ ${input.recipient ?? 'all'}: ${String(input.content ?? '').slice(0, 80)}`
+      summary = `â†?${input.recipient ?? 'all'}: ${String(input.content ?? '').slice(0, 80)}`
       break
     case 'TeamDelete':
       if (parsed && !isError)

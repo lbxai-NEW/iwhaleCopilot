@@ -106,7 +106,7 @@ export function ProjectHomePage(): React.JSX.Element {
         )}
         <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-8 text-center">
           <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">{t('projectHome.noProjectSelected', { defaultValue: '未选择项目' })}</h1>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">{t('projectHome.noProjectSelectedDesc', { defaultValue: '请返回首页选择或创建一个项目后再继续。' })}</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">{t('projectHome.noProjectSelectedDesc', { defaultValue: '请返回首页选择或创建一个项目后再继续�? })}</p>
           <Button className="mt-6" onClick={() => useUIStore.getState().navigateToHome()}>{t('projectHome.backHome', { defaultValue: '返回首页' })}</Button>
         </div>
       </div>
@@ -191,7 +191,7 @@ export function ProjectHomePage(): React.JSX.Element {
             </h1>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
               {t('projectHome.heroDesc', {
-                defaultValue: '围绕当前项目继续推进，默认使用当前项目工作目录创建新会话。'
+                defaultValue: '围绕当前项目继续推进，默认使用当前项目工作目录创建新会话�?
               })}
             </p>
           </div>

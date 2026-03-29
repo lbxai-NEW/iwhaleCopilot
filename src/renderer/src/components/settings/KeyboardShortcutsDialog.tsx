@@ -32,7 +32,7 @@ const shortcutGroups = [
       { keys: 'Ctrl+B', descKey: 'toggleSidebar' },
       { keys: 'Ctrl+Shift+B', descKey: 'toggleRightPanel' },
       { keys: 'Ctrl+K', descKey: 'commandPalette' },
-      { keys: 'Ctrl+â†‘/â†“', descKey: 'prevNextSession' },
+      { keys: 'Ctrl+â†?â†?, descKey: 'prevNextSession' },
       { keys: 'Ctrl+1/2/3', descKey: 'switchMode' },
       { keys: 'Ctrl+Home/End', descKey: 'scrollTopBottom' },
       { keys: 'Ctrl+Shift+T', descKey: 'cycleRightTab' }
@@ -44,7 +44,7 @@ const shortcutGroups = [
       { keys: 'Enter', descKey: 'sendMessage' },
       { keys: 'Ctrl+Enter', descKey: 'sendMessageAlt' },
       { keys: 'Shift+Enter', descKey: 'newLine' },
-      { keys: 'â†‘/â†“', descKey: 'inputHistory' },
+      { keys: 'â†?â†?, descKey: 'inputHistory' },
       { keys: 'Escape', descKey: 'stopStreaming' },
       { keys: 'Ctrl+L', descKey: 'clearConversation' },
       { keys: 'Ctrl+Shift+E', descKey: 'exportConversation' },

@@ -38,7 +38,7 @@ export interface SshConfigData {
 
 type SshConfigListener = (data: SshConfigData) => void
 
-const CONFIG_PATH = path.join(os.homedir(), '.open-cowork.json')
+const CONFIG_PATH = path.join(os.homedir(), '.iwhale-copilot.json')
 const EMPTY_CONFIG: SshConfigData = { groups: [], connections: [] }
 
 let cachedConfig: SshConfigData = EMPTY_CONFIG

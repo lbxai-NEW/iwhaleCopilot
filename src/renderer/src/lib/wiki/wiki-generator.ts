@@ -181,11 +181,11 @@ function validateTreeStructure(nodes: WikiTreeNodeDraft[]): WikiTreeNodeDraft[] 
     const sourceFiles = uniqueStrings(Array.isArray(node.sourceFiles) ? node.sourceFiles : [])
 
     if (!title) throw new Error('节点 title 不能为空')
-    if (names.has(title)) throw new Error(`节点标题重复：${title}`)
+    if (names.has(title)) throw new Error(`节点标题重复�?{title}`)
     names.add(title)
 
     if (children.length === 0 && sourceFiles.length === 0) {
-      throw new Error(`叶子节点必须提供 sourceFiles：${title}`)
+      throw new Error(`叶子节点必须提供 sourceFiles�?{title}`)
     }
 
     return {
@@ -211,13 +211,13 @@ function buildPlanningSystemPrompt(workingFolder: string, toolDefs: ToolDefiniti
     toolDefs,
     language: useSettingsStore.getState().language,
     userRules: [
-      '当前任务是生成项目 Wiki 的树形结构，而不是直接回答用户。',
-      '必须先使用 Read / Glob / Grep 主动探索项目代码，再一次性调用 `SetWikiStructure` 提交完整结构。',
-      '如果最终没有调用 `SetWikiStructure`，任务视为失败。不要只返回自然语言说明。',
-      '分组必须基于逻辑职责，不要机械照搬目录。',
-      '父节点仅用于分类，不生成 Wiki 内容。',
-      '叶子节点必须严格列出全部 sourceFiles，且标题全局唯一。',
-      '请优先覆盖关键架构模块、核心业务链路、重要基础设施与配置入口。'
+      '当前任务是生成项�?Wiki 的树形结构，而不是直接回答用户�?,
+      '必须先使�?Read / Glob / Grep 主动探索项目代码，再一次性调�?`SetWikiStructure` 提交完整结构�?,
+      '如果最终没有调�?`SetWikiStructure`，任务视为失败。不要只返回自然语言说明�?,
+      '分组必须基于逻辑职责，不要机械照搬目录�?,
+      '父节点仅用于分类，不生成 Wiki 内容�?,
+      '叶子节点必须严格列出全部 sourceFiles，且标题全局唯一�?,
+      '请优先覆盖关键架构模块、核心业务链路、重要基础设施与配置入口�?
     ].join('\n')
   })
 }
@@ -227,14 +227,14 @@ function buildPlanningPrompt(projectName: string, workingFolder: string): Unifie
     id: nanoid(),
     role: 'user',
     content: [
-      `请为项目「${projectName}」生成 Wiki 树形目录结构。`,
+      `请为项目�?{projectName}」生�?Wiki 树形目录结构。`,
       `工作目录：\`${workingFolder}\``,
-      '要求：',
-      '1. 先扫描分析代码，再给结构。',
-      '2. 只允许一次性调用 SetWikiStructure。',
-      '3. 父节点只负责分类；叶子节点后续要生成 Wiki。',
-      '4. 叶子节点必须严格列出全部相关 sourceFiles。',
-      '5. 目录按逻辑职责划分，而不是简单目录映射。'
+      '要求�?,
+      '1. 先扫描分析代码，再给结构�?,
+      '2. 只允许一次性调�?SetWikiStructure�?,
+      '3. 父节点只负责分类；叶子节点后续要生成 Wiki�?,
+      '4. 叶子节点必须严格列出全部相关 sourceFiles�?,
+      '5. 目录按逻辑职责划分，而不是简单目录映射�?
     ].join('\n'),
     createdAt: Date.now()
   }
@@ -243,14 +243,14 @@ function buildPlanningPrompt(projectName: string, workingFolder: string): Unifie
 function buildLeafDefinition(): SubAgentDefinition {
   return {
     name: 'WikiLeafWriter',
-    description: '为单个 Wiki 叶子节点生成 Markdown 文档。',
+    description: '为单�?Wiki 叶子节点生成 Markdown 文档�?,
     systemPrompt: [
-      '你正在为项目 Wiki 的单个叶子节点撰写内容。',
-      '必须使用 Read / Glob / Grep 阅读给定来源文件。',
-      '输出必须为中文 Markdown，适合 AI 查阅，结构清晰，避免空话。',
-      '必须覆盖：模块职责、关键入口、核心流程、重要类型/接口、数据流、依赖关系、边界条件、异常/风险、维护提示。',
-      '不要编造不存在的实现；不确定的内容要明确说明。',
-      '完成后必须调用 SubAgentWriteReport，并把完整 Markdown 填入 report。'
+      '你正在为项目 Wiki 的单个叶子节点撰写内容�?,
+      '必须使用 Read / Glob / Grep 阅读给定来源文件�?,
+      '输出必须为中�?Markdown，适合 AI 查阅，结构清晰，避免空话�?,
+      '必须覆盖：模块职责、关键入口、核心流程、重要类�?接口、数据流、依赖关系、边界条件、异�?风险、维护提示�?,
+      '不要编造不存在的实现；不确定的内容要明确说明�?,
+      '完成后必须调�?SubAgentWriteReport，并把完�?Markdown 填入 report�?
     ].join('\n'),
     allowedTools: ['Read', 'Glob', 'Grep'],
     maxIterations: 12,
@@ -340,7 +340,7 @@ async function replaceSources(documentId: string, sourceFiles: string[]): Promis
         title: '来源文件',
         anchor: 'source-files',
         sortOrder: 0,
-        summary: '该 Wiki 节点绑定的来源代码文件。',
+        summary: '�?Wiki 节点绑定的来源代码文件�?,
         contentMarkdown: sourceFiles.map((file) => `- \`${file}\``).join('\n')
       }
     ]
@@ -446,14 +446,14 @@ async function generateStructureJsonFallback(options: {
   const provider = createProvider({
     ...options.providerConfig,
     systemPrompt: [
-      '你是项目 Wiki 目录规划器。',
-      '你的唯一任务是输出严格合法的 JSON。',
-      '禁止输出 Markdown、解释、注释、前后缀文字。',
-      'JSON 顶层必须是对象，格式为 {"nodes": [...]}。',
-      '每个节点必须包含 title、description、sourceFiles、children。',
-      '父节点的 sourceFiles 必须为空数组。',
-      '叶子节点必须严格列出全部相关 sourceFiles。',
-      '分组按逻辑职责，而不是按目录机械拆分。'
+      '你是项目 Wiki 目录规划器�?,
+      '你的唯一任务是输出严格合法的 JSON�?,
+      '禁止输出 Markdown、解释、注释、前后缀文字�?,
+      'JSON 顶层必须是对象，格式�?{"nodes": [...]}�?,
+      '每个节点必须包含 title、description、sourceFiles、children�?,
+      '父节点的 sourceFiles 必须为空数组�?,
+      '叶子节点必须严格列出全部相关 sourceFiles�?,
+      '分组按逻辑职责，而不是按目录机械拆分�?
     ].join('\n')
   })
 
@@ -461,11 +461,11 @@ async function generateStructureJsonFallback(options: {
     id: nanoid(),
     role: 'user',
     content: [
-      `请为项目「${options.projectName}」生成 Wiki 树形结构 JSON。`,
+      `请为项目�?{options.projectName}」生�?Wiki 树形结构 JSON。`,
       `工作目录：\`${options.workingFolder}\``,
-      '请先在脑中完成分析，然后只返回 JSON，不要返回任何解释。',
+      '请先在脑中完成分析，然后只返�?JSON，不要返回任何解释�?,
       '格式：{"nodes":[{"title":"...","description":"...","sourceFiles":[],"children":[]}]}',
-      '父节点不生成 Wiki；叶子节点必须列出严格完整的来源文件。'
+      '父节点不生成 Wiki；叶子节点必须列出严格完整的来源文件�?
     ].join('\n'),
     createdAt: Date.now()
   }
@@ -489,7 +489,7 @@ function createStructureTool(state: { nodes: WikiTreeNodeDraft[] | null }): Tool
   return {
     definition: {
       name: 'SetWikiStructure',
-      description: '一次性提交完整的 Wiki 树形结构 JSON。',
+      description: '一次性提交完整的 Wiki 树形结构 JSON�?,
       inputSchema: {
         type: 'object',
         properties: {
@@ -588,10 +588,10 @@ async function generateStructure(options: {
       id: nanoid(),
       role: 'user',
       content: [
-        '你刚才没有调用 SetWikiStructure。',
-        '现在必须立即调用一次 SetWikiStructure 提交完整结构。',
-        '不要继续解释，不要输出自然语言，直接提交 tool 调用。',
-        '如果你已经整理好了结果，也可以先输出合法 JSON，再立刻调用 SetWikiStructure。'
+        '你刚才没有调�?SetWikiStructure�?,
+        '现在必须立即调用一�?SetWikiStructure 提交完整结构�?,
+        '不要继续解释，不要输出自然语言，直接提�?tool 调用�?,
+        '如果你已经整理好了结果，也可以先输出合法 JSON，再立刻调用 SetWikiStructure�?
       ].join('\n'),
       createdAt: Date.now()
     })
@@ -603,7 +603,7 @@ async function generateStructure(options: {
     return jsonFallback
   }
 
-  throw new Error('AI 未提交 Wiki 树结构')
+  throw new Error('AI 未提�?Wiki 树结�?)
 }
 
 async function persistStructure(
@@ -667,7 +667,7 @@ async function generateLeafMarkdown(args: {
 
   const markdown = result.finalReportMarkdown?.trim() || result.output.trim()
   if (!markdown) {
-    throw new Error(`叶子节点生成失败：${args.document.name}`)
+    throw new Error(`叶子节点生成失败�?{args.document.name}`)
   }
   return markdown
 }
@@ -707,7 +707,7 @@ export class WikiGeneratorController {
     try {
       const providerConfig = getProviderConfig(sessionId)
       if (!providerConfig || (!providerConfig.apiKey && providerConfig.requiresApiKey !== false)) {
-        throw new Error('请先在设置中配置可用的 AI Provider')
+        throw new Error('请先在设置中配置可用�?AI Provider')
       }
       if (providerConfig.providerId) {
         const ready = await ensureProviderAuthReady(providerConfig.providerId)
@@ -784,7 +784,7 @@ export class WikiGeneratorController {
       if (effectiveMode === 'regenerate') {
         reportProgress({
           stage: 'planning',
-          message: 'AI 正在扫描项目并规划 Wiki 树结构',
+          message: 'AI 正在扫描项目并规�?Wiki 树结�?,
           totalLeafCount: 0,
           completedLeafCount: 0,
           runId: activeRunId
@@ -798,7 +798,7 @@ export class WikiGeneratorController {
 
         reportProgress({
           stage: 'saving-structure',
-          message: '正在保存 Wiki 树结构',
+          message: '正在保存 Wiki 树结�?,
           totalLeafCount: countLeafNodes(tree),
           completedLeafCount: 0,
           runId: activeRunId
@@ -853,7 +853,7 @@ export class WikiGeneratorController {
           })
           reportProgress({
             stage: 'completed',
-            message: '变更未命中任何现有 Wiki 节点',
+            message: '变更未命中任何现�?Wiki 节点',
             totalLeafCount: 0,
             completedLeafCount: 0,
             runId: activeRunId
@@ -895,7 +895,7 @@ export class WikiGeneratorController {
             callbacks.onDocumentsUpdated?.(await loadDocuments(options.projectId))
             reportProgress({
               stage: 'generating',
-              message: `正在生成 Wiki：${document.name}`,
+              message: `正在生成 Wiki�?{document.name}`,
               totalLeafCount,
               completedLeafCount,
               currentNodeTitle: document.name,
@@ -934,7 +934,7 @@ export class WikiGeneratorController {
               callbacks.onDocumentsUpdated?.(await loadDocuments(options.projectId))
               reportProgress({
                 stage: 'generating',
-                message: `已完成 ${completedLeafCount}/${totalLeafCount}：${document.name}`,
+                message: `已完�?${completedLeafCount}/${totalLeafCount}�?{document.name}`,
                 totalLeafCount,
                 completedLeafCount,
                 currentNodeTitle: document.name,
@@ -1018,7 +1018,7 @@ export class WikiGeneratorController {
       }
       reportProgress({
         stage: cancelled ? 'cancelled' : 'error',
-        message: cancelled ? 'Wiki 生成已取消' : message,
+        message: cancelled ? 'Wiki 生成已取�? : message,
         totalLeafCount,
         completedLeafCount,
         runId: runId ?? undefined

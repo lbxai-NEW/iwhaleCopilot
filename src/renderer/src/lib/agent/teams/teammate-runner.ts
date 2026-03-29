@@ -19,7 +19,7 @@ const teammateAbortControllers = new Map<string, AbortController>()
 
 // --- Graceful shutdown registry ---
 // When a shutdown_request is received, the teammate finishes its current
-// iteration and then stops â€” instead of hard aborting mid-tool-call.
+// iteration and then stops â€?instead of hard aborting mid-tool-call.
 const teammateShutdownRequested = new Set<string>()
 // 0 => unlimited iterations (teammate stops only on completion/shutdown/error/abort)
 const DEFAULT_TEAMMATE_MAX_ITERATIONS = 0
@@ -196,7 +196,7 @@ export async function runTeammate(options: RunTeammateOptions): Promise<void> {
     // --- P0: Auto-notify lead with completion summary ---
     // IMPORTANT: Do NOT emit for aborted teammates. When the user clicks Stop,
     // abortAllTeammates() fires. If we still emit here, the completion message
-    // triggers drainLeadMessages â†’ new main agent turn â†’ potential re-spawn â†’ dead loop.
+    // triggers drainLeadMessages â†?new main agent turn â†?potential re-spawn â†?dead loop.
     if (endReason !== 'aborted') {
       emitCompletionMessage(memberName, endReason, {
         totalIterations,
@@ -382,7 +382,7 @@ async function runSingleTaskLoop(opts: {
             break
           }
           // Check if current task was already completed by the LLM (via TaskUpdate)
-          // in a previous iteration. If so, stop the loop early â€” no need to
+          // in a previous iteration. If so, stop the loop early â€?no need to
           // keep running more iterations on a finished task.
           if (taskId) {
             const currentTeam = useTeamStore.getState().activeTeam
@@ -636,7 +636,7 @@ function buildTeammateSystemPrompt(options: {
     `- Use SendMessage to communicate with the lead or other teammates if needed.`,
     `- After completing your task, you will stop. The framework will automatically assign remaining pending tasks to new teammates.`,
     `- If you receive a shutdown request, finish your current work promptly and stop.`,
-    `- Be concise and efficient â€” you have limited iterations.`,
+    `- Be concise and efficient â€?you have limited iterations.`,
     `\n## Reporting`,
     `IMPORTANT: Mark task status correctly with the TaskUpdate tool when your assigned work is done:`,
     `\`TaskUpdate(task_id="...", status="completed")\``,

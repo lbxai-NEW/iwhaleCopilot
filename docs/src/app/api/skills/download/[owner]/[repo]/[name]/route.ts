@@ -92,7 +92,7 @@ export async function GET(
         repo,
         files,
         github: `https://github.com/${owner}/${repo}`,
-        url: `https://open-cowork.shop/skills/${owner}/${repo}/${name}`
+        url: `https://iwhale-copilot.shop/skills/${owner}/${repo}/${name}`
       },
       {
         headers: { 'Cache-Control': 'public, max-age=3600' }

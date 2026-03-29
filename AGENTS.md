@@ -44,4 +44,4 @@
 ## Release & Security Notes
 
 - When bumping the app version, also update the docs homepage version in `docs/src/app/(home)/page.tsx` and keep download links aligned with release assets.
-- Never commit secrets, API keys, or local user data. Runtime config lives under `~/.open-cowork/` and should stay out of version control.
+- Never commit secrets, API keys, or local user data. Runtime config lives under `~/.iwhale-copilot/` and should stay out of version control.

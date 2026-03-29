@@ -1,7 +1,7 @@
 import type { SubAgentDefinition } from './types'
 
 /**
- * SubAgent Registry â€” manages available SubAgent definitions.
+ * SubAgent Registry â€?manages available SubAgent definitions.
  * Similar pattern to ToolRegistry but for SubAgents.
  */
 class SubAgentRegistry {

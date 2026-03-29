@@ -46,7 +46,7 @@ function dbDeletePlan(id: string): void {
   ipcClient.invoke('db:plans:delete', id).catch(() => {})
 }
 
-// --- Row â†’ Plan conversion ---
+// --- Row â†?Plan conversion ---
 
 interface PlanRow {
   id: string

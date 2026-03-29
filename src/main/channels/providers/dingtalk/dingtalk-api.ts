@@ -155,7 +155,7 @@ export class DingTalkApi {
     )
   }
 
-  /** Get messages from a conversation — DingTalk uses event subscription/stream for this.
+  /** Get messages from a conversation �?DingTalk uses event subscription/stream for this.
    *  This is a placeholder that returns empty until stream mode is implemented. */
   async getMessages(
     _openConversationId: string,
@@ -178,7 +178,7 @@ export class DingTalkApi {
     return []
   }
 
-  // ── Card API — Streaming Card Support ──
+  // ── Card API �?Streaming Card Support ──
 
   /**
    * Create and deliver a card to a chat.

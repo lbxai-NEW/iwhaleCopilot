@@ -29,7 +29,7 @@ export interface SubAgentDefinition {
   model?: string
   /** Optional temperature override */
   temperature?: number
-  /** Input schema â€” what the parent agent passes to this SubAgent */
+  /** Input schema â€?what the parent agent passes to this SubAgent */
   inputSchema: {
     type: 'object'
     properties: Record<string, unknown>

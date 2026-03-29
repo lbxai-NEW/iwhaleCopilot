@@ -272,13 +272,13 @@ export function SessionListPanel(): React.JSX.Element {
         return t('sidebar.yesterday')
       }
       if (elapsed < WEEK_MS) {
-        return t('sidebar.recentWeek', { defaultValue: '最近一周' })
+        return t('sidebar.recentWeek', { defaultValue: '最近一�? })
       }
       if (elapsed < TWO_WEEKS_MS) {
         return t('sidebar.twoWeeks', { defaultValue: '2周内' })
       }
       if (elapsed < MONTH_MS) {
-        return t('sidebar.oneMonth', { defaultValue: '1个月内' })
+        return t('sidebar.oneMonth', { defaultValue: '1个月�? })
       }
       return t('sidebar.older')
     },
@@ -504,7 +504,7 @@ export function SessionListPanel(): React.JSX.Element {
       sshConnectionId: null
     })
     setDirectoryDialog(null)
-    toast.success('项目工作目录已更新')
+    toast.success('项目工作目录已更�?)
   }, [directoryDialog, directoryValue, updateProjectDirectory])
 
   const selectProjectDirectory = useCallback(async (): Promise<void> => {
@@ -565,7 +565,7 @@ export function SessionListPanel(): React.JSX.Element {
         target.updatedAt = now
       })
       setProjectModelDialog(null)
-      toast.success('项目默认模型已更新')
+      toast.success('项目默认模型已更�?)
     },
     [projectModelDialog]
   )
@@ -876,8 +876,8 @@ export function SessionListPanel(): React.JSX.Element {
             togglePinSession(session.id)
             toast.success(
               session.pinned
-                ? t('sidebar_toast.sessionUnpinned', { defaultValue: '会话已取消置顶' })
-                : t('sidebar_toast.sessionPinned', { defaultValue: '会话已置顶' })
+                ? t('sidebar_toast.sessionUnpinned', { defaultValue: '会话已取消置�? })
+                : t('sidebar_toast.sessionPinned', { defaultValue: '会话已置�? })
             )
           }}
         >
@@ -1074,8 +1074,8 @@ export function SessionListPanel(): React.JSX.Element {
                 togglePinProject(group.project.id)
                 toast.success(
                   group.project.pinned
-                    ? t('sidebar_toast.projectUnpinned', { defaultValue: '项目已取消置顶' })
-                    : t('sidebar_toast.projectPinned', { defaultValue: '项目已置顶' })
+                    ? t('sidebar_toast.projectUnpinned', { defaultValue: '项目已取消置�? })
+                    : t('sidebar_toast.projectPinned', { defaultValue: '项目已置�? })
                 )
               }}
             >
@@ -1147,7 +1147,7 @@ export function SessionListPanel(): React.JSX.Element {
                         ? t('sidebar.collapseOlderSessions', { defaultValue: '收起历史记录' })
                         : t('sidebar.expandOlderSessions', {
                             count: historicalItems.length,
-                            defaultValue: '展开历史记录（{{count}}）'
+                            defaultValue: '展开历史记录（{{count}}�?
                           })}
                     </span>
                   </button>
@@ -1361,7 +1361,7 @@ export function SessionListPanel(): React.JSX.Element {
                 {deleteTarget?.queueCount ? (
                   <p>
                     {t('sidebar.deleteQueuedMessagesNotice', {
-                      defaultValue: '该会话还有 {{count}} 条待发送消息，也会一起删除。',
+                      defaultValue: '该会话还�?{{count}} 条待发送消息，也会一起删除�?,
                       count: deleteTarget.queueCount
                     })}
                   </p>
@@ -1369,7 +1369,7 @@ export function SessionListPanel(): React.JSX.Element {
                 {deleteTargetRunningInfo?.hasRunning && (
                   <p className="font-medium text-destructive">
                     {t('sidebar.deleteRunningNotice', {
-                      defaultValue: '该会话存在正在运行的任务，删除前会先停止当前运行。'
+                      defaultValue: '该会话存在正在运行的任务，删除前会先停止当前运行�?
                     })}
                   </p>
                 )}
@@ -1496,7 +1496,7 @@ export function SessionListPanel(): React.JSX.Element {
             <Input
               value={directoryValue}
               onChange={(event) => setDirectoryValue(event.target.value)}
-              placeholder="输入本地工作目录，留空表示清空"
+              placeholder="输入本地工作目录，留空表示清�?
               onKeyDown={(event) => {
                 if (event.key === 'Enter') {
                   event.preventDefault()

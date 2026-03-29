@@ -1,15 +1,15 @@
 ---
-title: 技能与工作流
-description: 使用技能和工作流自动化重复任务。
+title: 技能与工作�?
+description: 使用技能和工作流自动化重复任务�?
 ---
 
-# 技能与工作流 / Skills & Workflows
+# 技能与工作�?/ Skills & Workflows
 
-技能（Skills）是预定义的提示模板，工作流（Workflows）是可复用的 Agent 执行序列。
+技能（Skills）是预定义的提示模板，工作流（Workflows）是可复用的 Agent 执行序列�?
 
-## 技能 / Skills
+## 技�?/ Skills
 
-技能通过 `Skill` 工具调用：
+技能通过 `Skill` 工具调用�?
 
 ```json
 {
@@ -18,38 +18,38 @@ description: 使用技能和工作流自动化重复任务。
 }
 ```
 
-### 内置技能
+### 内置技�?
 
 | 技能名        | 描述                       |
 | ------------- | -------------------------- |
-| `commit`      | 生成规范的 Git commit 消息 |
+| `commit`      | 生成规范�?Git commit 消息 |
 | `review-pr`   | 审查 Pull Request          |
 | `web-scraper` | 抓取网页内容               |
 
-### 自定义技能
+### 自定义技�?
 
-技能定义存储在 `~/.open-cowork/workflows/` 目录下的 `.md` 文件中：
+技能定义存储在 `~/.iwhale-copilot/workflows/` 目录下的 `.md` 文件中：
 
 ```markdown
 ---
 name: my-skill
-description: 我的自定义技能
+description: 我的自定义技�?
 ---
 
-执行以下操作：
+执行以下操作�?
 
-1. 读取 {args} 指定的文件
+1. 读取 {args} 指定的文�?
 2. 分析内容
 3. 生成报告
 ```
 
-## 工作流 / Workflows
+## 工作�?/ Workflows
 
-工作流是更复杂的自动化序列，支持条件分支和循环。工作流文件同样存储在 `~/.open-cowork/workflows/` 目录。
+工作流是更复杂的自动化序列，支持条件分支和循环。工作流文件同样存储�?`~/.iwhale-copilot/workflows/` 目录�?
 
 ## 斜杠命令 / Slash Commands
 
-在聊天输入框中输入 `/` 可以快速调用技能：
+在聊天输入框中输�?`/` 可以快速调用技能：
 
 ```
 /commit

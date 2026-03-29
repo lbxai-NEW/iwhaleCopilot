@@ -41,9 +41,9 @@ COPY docs/ .
 # Extract built desktop apps
 RUN mkdir -p public/downloads
 COPY --from=electron-builder /workspace/dist/ /tmp/dist/
-RUN find /tmp/dist -name "*.exe" -exec cp {} public/downloads/OpenCowork-Windows-Setup.exe \; || true
-RUN find /tmp/dist -name "*.AppImage" -exec cp {} public/downloads/OpenCowork.AppImage \; || true
-RUN find /tmp/dist -name "*.deb" -exec cp {} public/downloads/OpenCowork.deb \; || true
+RUN find /tmp/dist -name "*.exe" -exec cp {} public/downloads/iwhaleCopilot-Windows-Setup.exe \; || true
+RUN find /tmp/dist -name "*.AppImage" -exec cp {} public/downloads/iwhaleCopilot.AppImage \; || true
+RUN find /tmp/dist -name "*.deb" -exec cp {} public/downloads/iwhaleCopilot.deb \; || true
 
 RUN npm rebuild esbuild lightningcss
 RUN npm run postinstall

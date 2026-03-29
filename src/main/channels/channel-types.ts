@@ -1,4 +1,4 @@
-// ── Plugin System — Shared Types ──
+// ── Plugin System �?Shared Types ──
 
 /** Config field schema for descriptor-driven UI */
 export interface ConfigFieldSchema {
@@ -117,7 +117,7 @@ export interface ChannelIncomingMessageData {
   chatType?: 'p2p' | 'group'
 }
 
-/** Streaming message handle — allows incremental updates to a sent message */
+/** Streaming message handle �?allows incremental updates to a sent message */
 export interface ChannelStreamingHandle {
   /** Update the streaming message content (accumulated, not delta) */
   update(content: string): Promise<void>
@@ -125,7 +125,7 @@ export interface ChannelStreamingHandle {
   finish(finalContent: string): Promise<void>
 }
 
-/** Runtime service interface — every messaging channel must implement this */
+/** Runtime service interface �?every messaging channel must implement this */
 export interface MessagingChannelService {
   readonly pluginId: string
   readonly pluginType: string
@@ -141,7 +141,7 @@ export interface MessagingChannelService {
   getGroupMessages(chatId: string, count?: number): Promise<ChannelMessage[]>
   listGroups(): Promise<ChannelGroup[]>
 
-  // Streaming output (optional — override in services that support it)
+  // Streaming output (optional �?override in services that support it)
   supportsStreaming?: boolean
   sendStreamingMessage?(
     chatId: string,
@@ -150,11 +150,11 @@ export interface MessagingChannelService {
   ): Promise<ChannelStreamingHandle>
 }
 
-/** Factory function type — registered per provider */
+/** Factory function type �?registered per provider */
 export type ChannelServiceFactory = (
   instance: ChannelInstance,
   notify: (event: ChannelEvent) => void
 ) => MessagingChannelService
 
-/** WebSocket message parser — converts raw WS frames to normalized data */
+/** WebSocket message parser �?converts raw WS frames to normalized data */
 export type ChannelWsMessageParser = (raw: string) => ChannelIncomingMessageData | null

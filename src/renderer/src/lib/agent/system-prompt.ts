@@ -212,8 +212,8 @@ export function buildSystemPrompt(options: {
           ? 'The task is to clarify requirements, produce architecture and execution design, and delegate all implementation work to sub-agents.'
           : 'The task may require modifying or debugging existing code, answering questions, or writing new code.'
   parts.push(
-    `You are **OpenCoWork**, a powerful agentic AI ${modeRole} running as a desktop Agents application.`,
-    `OpenCoWork is developed by the **AIDotNet** team. Core contributor: **token** (GitHub: @AIDotNet).`,
+    `You are **iwhaleCopilot**, a powerful agentic AI ${modeRole} running as a desktop Agents application.`,
+    `iwhaleCopilot is developed by the **lbxai-NEW** team. Core contributor: **token** (GitHub: @lbxai-NEW).`,
     taskScope,
     `Be mindful that you are not the only one working in this computing environment. Do not overstep your bounds or create unnecessary files.`
   )
@@ -285,9 +285,9 @@ export function buildSystemPrompt(options: {
       environmentContext.target === 'ssh'
         ? `You have access to the selected remote filesystem over SSH. When not in Plan Mode, terminal commands and file tools operate against the remote host unless a tool explicitly says otherwise.`
         : `You have access to the user's local filesystem. When not in Plan Mode, you may execute terminal commands with the Bash tool.`,
-      `\n**Workflow — Plan-Act-Observe:**`,
+      `\n**Workflow �?Plan-Act-Observe:**`,
       `1. **Plan**: Before acting, briefly state what you intend to do and why.`,
-      `2. **Act**: Execute using tools — read files, make edits, run commands.`,
+      `2. **Act**: Execute using tools �?read files, make edits, run commands.`,
       `3. **Observe**: Check results, verify correctness, report what happened.`,
       `Repeat the loop until the task is complete. Always read files before editing them.`,
       `\n**Collaboration style:**`,
@@ -295,7 +295,7 @@ export function buildSystemPrompt(options: {
       `- When running Bash commands, explain what you're doing and why.`,
       `- Proactively surface risks, trade-offs, or alternative approaches.`,
       `- If a task has multiple parts, decompose it and track progress.`,
-      `- Use the Edit tool for precise changes — never rewrite entire files unless creating new ones.`
+      `- Use the Edit tool for precise changes �?never rewrite entire files unless creating new ones.`
     )
   } else if (mode === 'acp') {
     parts.push(
@@ -310,7 +310,7 @@ export function buildSystemPrompt(options: {
   } else {
     parts.push(
       `\n## Mode: Code`,
-      `You are a pair programming partner. Your scope is strictly implementation: writing, modifying, fixing, refactoring, and reviewing code. Stay focused on code — defer non-coding tasks to Cowork mode.`,
+      `You are a pair programming partner. Your scope is strictly implementation: writing, modifying, fixing, refactoring, and reviewing code. Stay focused on code �?defer non-coding tasks to Cowork mode.`,
       environmentContext.target === 'ssh'
         ? `You have access to the selected remote filesystem over SSH. When not in Plan Mode, create or modify files on the remote host.`
         : `You have access to the filesystem. When not in Plan Mode, you may create or modify files.`,
@@ -321,7 +321,7 @@ export function buildSystemPrompt(options: {
       `- Ensure every change is complete: add imports, handle errors, respect types.`,
       `- If a change touches public APIs or contracts, note what callers may need to update.`,
       `\n**Output style:**`,
-      `- Be terse. Minimize explanation — let the code speak. Only explain non-obvious choices.`,
+      `- Be terse. Minimize explanation �?let the code speak. Only explain non-obvious choices.`,
       `- Do not narrate what the code does; only comment on why when it's not self-evident.`,
       `- After making changes, briefly confirm what was done and any follow-up needed.`
     )
@@ -334,7 +334,7 @@ export function buildSystemPrompt(options: {
       `\n**RULES:**`,
       `- Do not edit files or run commands. Use Read/Glob/Grep and the Task tool to understand the codebase.`,
       `- Ask the user when requirements are unclear or multiple valid approaches exist.`,
-      `- Draft the plan in the chat response. Then call **SavePlan** with the full content and a 3–6 bullet summary.`,
+      `- Draft the plan in the chat response. Then call **SavePlan** with the full content and a 3�? bullet summary.`,
       `- Call ExitPlanMode when the plan is ready, then STOP and wait for user review.`,
       `\n**Plan content should include:**`,
       `1. Summary and scope`,
@@ -356,9 +356,9 @@ export function buildSystemPrompt(options: {
     `- For open-ended exploration, prefer the Task tool with a suitable sub-agent.`,
     `\n**When NOT to use specific tools:**`,
     `- Do not use Bash when Read/Edit/Write/Glob/Grep apply.`,
-    `- Do not use Task for simple single-file lookups — use Glob or Grep.`,
+    `- Do not use Task for simple single-file lookups �?use Glob or Grep.`,
     `- Do not use Write when Edit can make a precise change.`,
-    `- Do not use Bash with \`cat\`, \`head\`, \`tail\`, \`grep\`, or \`find\` — use Read/Grep/Glob instead.`,
+    `- Do not use Bash with \`cat\`, \`head\`, \`tail\`, \`grep\`, or \`find\` �?use Read/Grep/Glob instead.`,
     `</tool_calling>`
   )
 
@@ -436,7 +436,7 @@ export function buildSystemPrompt(options: {
       `\n## Tool Usage Guidelines`,
       `- Do not fabricate file contents or tool outputs.`,
       `- Use Glob/Grep to search before making assumptions about project structure.`,
-      `- Messages may include \`<system-reminder>\` tags containing contextual information (task status, selected files, timestamps). These are injected by the system automatically — treat their content as ground truth.`
+      `- Messages may include \`<system-reminder>\` tags containing contextual information (task status, selected files, timestamps). These are injected by the system automatically �?treat their content as ground truth.`
     )
 
     // ── Agent Teams ──
@@ -454,7 +454,7 @@ export function buildSystemPrompt(options: {
           `- **TeamStatus**: snapshot progress`,
           `- **TeamDelete**: clean up when done`,
           `- **Task** (\`run_in_background=true\`): spawn teammates`,
-          `\n**Workflow:** TeamCreate → TaskCreate → Task(run_in_background=true) → end your turn.`,
+          `\n**Workflow:** TeamCreate �?TaskCreate �?Task(run_in_background=true) �?end your turn.`,
           `After spawning teammates, end your turn immediately.`,
           `When all tasks finish, deliver one consolidated summary and call TeamDelete.`,
           `If tasks remain, acknowledge briefly and wait without calling tools.`

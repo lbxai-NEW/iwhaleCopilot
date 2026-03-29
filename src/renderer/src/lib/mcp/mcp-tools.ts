@@ -4,7 +4,7 @@ import type { McpServerConfig, McpTool } from './types'
 import { IPC } from '../ipc/channels'
 
 /**
- * MCP Tool Bridge â€” dynamically maps MCP server tools to ToolHandlers
+ * MCP Tool Bridge â€?dynamically maps MCP server tools to ToolHandlers
  * registered in the global tool registry.
  *
  * Tool naming: `mcp__{serverId}__{toolName}`

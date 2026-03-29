@@ -231,7 +231,7 @@ export function WebSearchPanel(): React.JSX.Element {
               {requiresApiKey && (
                 <p>
                   <strong>{t('websearch.apiKey')}:</strong>{' '}
-                  {settings.webSearchApiKey ? '••••••••' : t('websearch.notSet')}
+                  {settings.webSearchApiKey ? '•••••••�? : t('websearch.notSet')}
                 </p>
               )}
               {isLocalSearch && (

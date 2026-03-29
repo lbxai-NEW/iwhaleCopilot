@@ -362,10 +362,10 @@ export function registerApiProxyHandlers(): void {
         // - Connection: max wait for the server to start responding (first byte)
         // - Idle: max gap between consecutive data chunks during streaming
         const CONNECTION_TIMEOUT = readTimeoutFromEnv(
-          'OPENCOWORK_API_CONNECTION_TIMEOUT_MS',
+          'iwhaleCopilot_API_CONNECTION_TIMEOUT_MS',
           180_000
         )
-        const IDLE_TIMEOUT = readTimeoutFromEnv('OPENCOWORK_API_IDLE_TIMEOUT_MS', 300_000)
+        const IDLE_TIMEOUT = readTimeoutFromEnv('iwhaleCopilot_API_IDLE_TIMEOUT_MS', 300_000)
         let idleTimer: ReturnType<typeof setTimeout> | null = null
 
         const clearIdleTimer = (): void => {
@@ -539,8 +539,8 @@ export function registerApiProxyHandlers(): void {
       // Timeouts (ms):
       // - Connection: max wait for the server to start responding (first byte)
       // - Idle: max gap between consecutive data chunks during streaming
-      const CONNECTION_TIMEOUT = readTimeoutFromEnv('OPENCOWORK_API_CONNECTION_TIMEOUT_MS', 180_000)
-      const IDLE_TIMEOUT = readTimeoutFromEnv('OPENCOWORK_API_IDLE_TIMEOUT_MS', 300_000)
+      const CONNECTION_TIMEOUT = readTimeoutFromEnv('iwhaleCopilot_API_CONNECTION_TIMEOUT_MS', 180_000)
+      const IDLE_TIMEOUT = readTimeoutFromEnv('iwhaleCopilot_API_IDLE_TIMEOUT_MS', 300_000)
       let idleTimer: ReturnType<typeof setTimeout> | null = null
 
       const clearIdleTimer = (): void => {

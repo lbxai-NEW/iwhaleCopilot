@@ -53,7 +53,7 @@ function buildFetchHttpInstance(): Lark.HttpInstance {
 }
 
 /**
- * FeishuService â€” uses @larksuiteoapi/node-sdk WSClient with a custom
+ * FeishuService â€?uses @larksuiteoapi/node-sdk WSClient with a custom
  * fetch-based httpInstance to bypass axios failures in Electron.
  * SDK handles protobuf frame parsing; we only handle event dispatch.
  */
@@ -70,11 +70,11 @@ export class FeishuService implements MessagingChannelService {
   private _cardSequences = new Map<string, number>()
   /** Dedup: track recently processed message IDs to prevent duplicate event delivery */
   private _processedMsgIds = new Set<string>()
-  /** Cache: chat_id â†’ chat name */
+  /** Cache: chat_id â†?chat name */
   private _chatNameCache = new Map<string, string>()
-  /** Cache: user_id/open_id â†’ user display name */
+  /** Cache: user_id/open_id â†?user display name */
   private _userNameCache = new Map<string, string>()
-  /** Bot's own open_id â€” fetched once at startup for reliable @mention detection */
+  /** Bot's own open_id â€?fetched once at startup for reliable @mention detection */
   private _botOpenId = ''
 
   constructor(instance: ChannelInstance, notify: (event: ChannelEvent) => void) {
@@ -374,7 +374,7 @@ export class FeishuService implements MessagingChannelService {
     isFirstCard: boolean
   }): Promise<string> {
     const title = this._streamCardTitle(params.cardIndex)
-    const { cardId } = await this.api.createCard(params.initialContent || 'â³ Thinking...', title)
+    const { cardId } = await this.api.createCard(params.initialContent || 'â?Thinking...', title)
 
     if (params.isFirstCard && params.replyToMessageId) {
       await this.api.replyCardMessage(params.replyToMessageId, cardId)
@@ -393,7 +393,7 @@ export class FeishuService implements MessagingChannelService {
     let cardIndex = 1
     let currentCardId = await this._createStreamingCard({
       chatId,
-      initialContent: initialContent || 'â³ Thinking...',
+      initialContent: initialContent || 'â?Thinking...',
       replyToMessageId: messageId,
       cardIndex,
       isFirstCard: true
@@ -429,7 +429,7 @@ export class FeishuService implements MessagingChannelService {
       cardIndex += 1
       currentCardId = await this._createStreamingCard({
         chatId,
-        initialContent: 'â³ Continuing...',
+        initialContent: 'â?Continuing...',
         cardIndex,
         isFirstCard: false
       })
@@ -446,13 +446,13 @@ export class FeishuService implements MessagingChannelService {
         lastUpdateTime = now
 
         await ensureNextCardIfNeeded(content)
-        const segmentContent = content.slice(segmentStartOffset) || 'â³ Thinking...'
+        const segmentContent = content.slice(segmentStartOffset) || 'â?Thinking...'
         await flushCurrentCard(segmentContent)
         await maybeRotateCard(content)
       },
       finish: async (finalContent: string) => {
         await ensureNextCardIfNeeded(finalContent)
-        const finalSegmentContent = finalContent.slice(segmentStartOffset) || 'âœ… Done'
+        const finalSegmentContent = finalContent.slice(segmentStartOffset) || 'âœ?Done'
         await flushCurrentCard(finalSegmentContent)
 
         for (const [cardId] of this._cardSequences) {

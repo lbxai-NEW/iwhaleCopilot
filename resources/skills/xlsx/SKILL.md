@@ -134,7 +134,7 @@ english_font = Font(name='Times New Roman', size=11)
 - **Bold Text**: Use bold font weight to distinguish titles instead of background colors
 
 ```python
-# ‚úÖ CORRECT Title Style
+# ‚ú?CORRECT Title Style
 
 from openpyxl.styles import Font, Alignment
 from openpyxl import Workbook
@@ -151,7 +151,7 @@ sheet['B2'].font = title_font
 sheet['B2'].alignment = title_alignment
 # NO fill applied - title has no background shading
 
-# ‚ùå WRONG - Do NOT use background shading on titles
+# ‚ù?WRONG - Do NOT use background shading on titles
 # title_fill = PatternFill(start_color="333333", fill_type="solid")  # FORBIDDEN
 # sheet['B2'].fill = title_fill  # FORBIDDEN
 ```
@@ -167,8 +167,8 @@ sheet['B2'].alignment = title_alignment
 - **Base Colors**: White (#FFFFFF), Black (#000000), and Grey scales ONLY.
 - **Accent Color**: **Blue** (varying saturation) is the ONLY allowed accent color for highlighting or differentiation.
 - **Restrictions**:
-  - ‚ùå NO Green, Red, Orange, Purple, Yellow, or Pink.
-  - ‚ùå NO Gradients or Rainbow schemes.
+  - ‚ù?NO Green, Red, Orange, Purple, Yellow, or Pink.
+  - ‚ù?NO Gradients or Rainbow schemes.
 
 ```python
 # Palette
@@ -258,7 +258,7 @@ Apply specific font colors to indicate data source and functionality (consistent
 
 ## Chart Creation Notes
 
-### 1. Data Source Must Contain ‚ÄúActual Values‚Äù
+### 1. Data Source Must Contain ‚ÄúActual Values‚Ä?
 
 - Excel formulas written via **openpyxl** are not automatically calculated, which can cause charts to appear blank because no cached values are available.
 - You can use `recalc.py` to calculate the values so that charts reference computed results.
@@ -270,10 +270,10 @@ Apply specific font colors to indicate data source and functionality (consistent
   If this row is empty or contains numeric data, it may result in incorrect series names or data misalignment.
 - Ensure that the chart‚Äôs reference range starts from the data rows and does not incorrectly include title rows.
 
-### 3. Impact of ‚ÄúVisibility‚Äù on Chart Data
+### 3. Impact of ‚ÄúVisibility‚Ä?on Chart Data
 
 - By default, Excel charts do not plot data from hidden rows or columns (auxiliary tables are often hidden).
-  You must **explicitly disable the ‚Äúplot visible cells only‚Äù option**, otherwise the chart will appear blank.
+  You must **explicitly disable the ‚Äúplot visible cells only‚Ä?option**, otherwise the chart will appear blank.
 
 ```python
 # After hiding auxiliary data rows, for each chart object,
@@ -311,7 +311,7 @@ df.to_excel('output.xlsx', index=False)
 
 **Always use Excel formulas instead of calculating values in Python and hardcoding them.** This ensures the spreadsheet remains dynamic and updateable.
 
-### ‚ùå WRONG - Hardcoding Calculated Values
+### ‚ù?WRONG - Hardcoding Calculated Values
 
 ```python
 # Bad: Calculating in Python and hardcoding result
@@ -327,7 +327,7 @@ avg = sum(values) / len(values)
 sheet['D20'] = avg  # Hardcodes 42.5
 ```
 
-### ‚úÖ CORRECT - Using Excel Formulas
+### ‚ú?CORRECT - Using Excel Formulas
 
 ```python
 # Good: Let Excel calculate the sum
@@ -361,7 +361,7 @@ This applies to ALL calculations - totals, percentages, ratios, differences, etc
      - `#REF!`: Invalid cell references
      - `#DIV/0!`: Division by zero
      - `#NAME?`: Unrecognized formula name
-       - **When writing to Excel, do not directly assign plain text that begins with ‚Äú=‚Äù to a cell; otherwise, the system may misinterpret it as an invalid formula and trigger a `#NAME?` error.**
+       - **When writing to Excel, do not directly assign plain text that begins with ‚Ä?‚Ä?to a cell; otherwise, the system may misinterpret it as an invalid formula and trigger a `#NAME?` error.**
        - **For non-calculative descriptive text (such as legends), be sure to remove the leading equals sign before writing it in code, so it is correctly recognized as a regular string.**
      - `#VALUE!`: Wrong data type in formula
 

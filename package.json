@@ -1,5 +1,5 @@
 {
-  "name": "open-cowork",
+  "name": "iwhale-copilot",
   "version": "0.7.3",
   "description": "Open-source desktop platform for multi-agent AI collaboration with local tools and workplace integration",
   "main": "./out/main/index.js",

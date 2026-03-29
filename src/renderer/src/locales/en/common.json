@@ -89,8 +89,8 @@
   "app": {
     "cron": {
       "status": {
-        "success": "✅ Success",
-        "error": "❌ Failed",
+        "success": "�?Success",
+        "error": "�?Failed",
         "stopped": "⚠️ Stopped"
       },
       "toolCallCount": "{{count}} tool calls",

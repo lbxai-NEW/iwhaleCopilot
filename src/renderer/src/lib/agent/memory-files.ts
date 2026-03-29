@@ -357,7 +357,7 @@ export async function resolveGlobalMemoryHomePath(ipc: IPCClient): Promise<strin
       return undefined
     }
 
-    cachedGlobalHomePath = joinFsPath(homeDirResult, '.open-cowork')
+    cachedGlobalHomePath = joinFsPath(homeDirResult, '.iwhale-copilot')
     return cachedGlobalHomePath
   } catch {
     return undefined

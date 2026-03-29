@@ -37,8 +37,8 @@ import { toast } from 'sonner'
 import { ipcClient } from '@renderer/lib/ipc/ipc-client'
 import { SkillInstallDialog } from './SkillInstallDialog'
 
-const SKILLS_MARKET_DOCS_URL = 'https://skills.open-cowork.shop/docs'
-const SKILLS_MARKET_DASHBOARD_URL = 'https://skills.open-cowork.shop/dashboard'
+const SKILLS_MARKET_DOCS_URL = 'https://skills.iwhale-copilot.shop/docs'
+const SKILLS_MARKET_DASHBOARD_URL = 'https://skills.iwhale-copilot.shop/dashboard'
 
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
@@ -372,7 +372,7 @@ export function SkillsPage(): React.JSX.Element {
 
       <div className="flex-1" />
 
-      {/* Search — context-aware */}
+      {/* Search �?context-aware */}
       <div className="relative w-56">
         <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
         {activeTab === 'market' ? (
@@ -408,7 +408,7 @@ export function SkillsPage(): React.JSX.Element {
     </div>
   )
 
-  // ── MARKET TAB — full-width grid ─────────────────────────────────────
+  // ── MARKET TAB �?full-width grid ─────────────────────────────────────
   if (activeTab === 'market') {
     return (
       <div className="flex h-full flex-col">
@@ -483,7 +483,7 @@ export function SkillsPage(): React.JSX.Element {
     )
   }
 
-  // ── INSTALLED TAB — split panel ─────────────────────────────────────────────
+  // ── INSTALLED TAB �?split panel ─────────────────────────────────────────────
   return (
     <div className="flex h-full flex-col">
       {TopBar}

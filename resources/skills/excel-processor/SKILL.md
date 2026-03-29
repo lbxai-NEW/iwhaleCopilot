@@ -30,7 +30,7 @@ Read, write, analyze, and format Excel spreadsheets (.xlsx) using Python.
 pip install openpyxl
 ```
 
-> **CRITICAL â€” Dependency Error Recovery**: If the script fails with an `ImportError`, install the missing dependency using the command above, then **re-run the EXACT SAME script command that failed**.
+> **CRITICAL â€?Dependency Error Recovery**: If the script fails with an `ImportError`, install the missing dependency using the command above, then **re-run the EXACT SAME script command that failed**.
 
 ### 2. Read an Excel file
 
@@ -40,10 +40,10 @@ python scripts/excel_tool.py read "INPUT.xlsx"
 
 Options:
 
-- `--sheet SHEET_NAME` â€” Read a specific sheet (default: active sheet)
-- `--format json` â€” Output as JSON instead of table
-- `--format csv` â€” Output as CSV
-- `--save OUTPUT_PATH` â€” Save output to file
+- `--sheet SHEET_NAME` â€?Read a specific sheet (default: active sheet)
+- `--format json` â€?Output as JSON instead of table
+- `--format csv` â€?Output as CSV
+- `--save OUTPUT_PATH` â€?Save output to file
 
 ### 3. Create a new Excel file from CSV
 
@@ -53,12 +53,12 @@ python scripts/excel_tool.py create "OUTPUT.xlsx" --from-csv "DATA.csv"
 
 Options:
 
-- `--from-csv PATH` â€” Import data from CSV file
-- `--from-json PATH` â€” Import data from JSON file
-- `--sheet SHEET_NAME` â€” Set the sheet name (default: Sheet1)
-- `--title TITLE` â€” Add a title row with merged cells
-- `--auto-width` â€” Auto-adjust column widths to fit content
-- `--header-style` â€” Apply bold + colored header row
+- `--from-csv PATH` â€?Import data from CSV file
+- `--from-json PATH` â€?Import data from JSON file
+- `--sheet SHEET_NAME` â€?Set the sheet name (default: Sheet1)
+- `--title TITLE` â€?Add a title row with merged cells
+- `--auto-width` â€?Auto-adjust column widths to fit content
+- `--header-style` â€?Apply bold + colored header row
 
 ### 4. Add a sheet to existing workbook
 
@@ -74,10 +74,10 @@ python scripts/excel_tool.py format "FILE.xlsx" --auto-width --header-style --fr
 
 Options:
 
-- `--auto-width` â€” Auto-fit column widths
-- `--header-style` â€” Bold white text on blue background for header
-- `--freeze-header` â€” Freeze the first row
-- `--number-format COLS FORMAT` â€” Apply number format (e.g., `--number-format "C,D" "#,##0.00"`)
+- `--auto-width` â€?Auto-fit column widths
+- `--header-style` â€?Bold white text on blue background for header
+- `--freeze-header` â€?Freeze the first row
+- `--number-format COLS FORMAT` â€?Apply number format (e.g., `--number-format "C,D" "#,##0.00"`)
 
 ### 6. Analyze / summarize
 
@@ -107,8 +107,8 @@ python scripts/excel_tool.py formula "FILE.xlsx" --column "E" --formula "=SUM(B{
 
 ### Quick data inspection
 
-1. `excel_tool.py analyze "data.xlsx"` â€” overview
-2. `excel_tool.py read "data.xlsx" --sheet "Sheet1"` â€” view contents
+1. `excel_tool.py analyze "data.xlsx"` â€?overview
+2. `excel_tool.py read "data.xlsx" --sheet "Sheet1"` â€?view contents
 
 ## Edge cases
 
@@ -120,4 +120,4 @@ python scripts/excel_tool.py formula "FILE.xlsx" --column "E" --formula "=SUM(B{
 
 ## Scripts
 
-- [excel_tool.py](scripts/excel_tool.py) â€” Read, write, format, and analyze Excel files
+- [excel_tool.py](scripts/excel_tool.py) â€?Read, write, format, and analyze Excel files

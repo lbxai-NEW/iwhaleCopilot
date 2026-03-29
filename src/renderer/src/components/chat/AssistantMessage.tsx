@@ -282,11 +282,11 @@ function MermaidImageCopyButton({ svg }: { svg: string }): React.JSX.Element {
     <button
       onClick={() => void handleCopy()}
       disabled={busy || !svg.trim()}
-      title="复制 Mermaid 图到剪贴板"
+      title="复制 Mermaid 图到剪贴�?
       className="flex items-center rounded px-1.5 py-0.5 text-[10px] text-muted-foreground hover:bg-muted-foreground/10 transition-colors disabled:opacity-50"
     >
       {copied ? <Check className="size-3" /> : <ImageDown className="size-3" />}
-      <span>{copied ? '已复制' : '下载'}</span>
+      <span>{copied ? '已复�? : '下载'}</span>
     </button>
   )
 }
@@ -337,7 +337,7 @@ function MermaidCodeBlock({ code }: { code: string }): React.JSX.Element {
           <button
             onClick={() => setZoomOpen(true)}
             disabled={!svg.trim()}
-            title="放大 Mermaid 图"
+            title="放大 Mermaid �?
             className="flex items-center rounded px-1.5 py-0.5 text-[10px] text-muted-foreground hover:bg-muted-foreground/10 transition-colors disabled:opacity-50"
           >
             <ZoomIn className="size-3" />
@@ -1154,7 +1154,7 @@ export function AssistantMessage({
           )
           const groupKey = `group-${item.indices[0]}`
 
-          // Single item in group — render directly without wrapper
+          // Single item in group �?render directly without wrapper
           if (groupBlocks.length === 1) {
             const block = groupBlocks[0]
             const result = toolResults?.get(block.id)
@@ -1175,7 +1175,7 @@ export function AssistantMessage({
             )
           }
 
-          // Multiple items — wrap in ToolCallGroup
+          // Multiple items �?wrap in ToolCallGroup
           const groupItems = groupBlocks.map((block) => {
             const result = toolResults?.get(block.id)
             const liveTc = effectiveLiveToolCallMap?.get(block.id)
@@ -1367,7 +1367,7 @@ export function AssistantMessage({
                       const cost = calculateCost(u, modelCfg)
                       return (
                         <>
-                          {`${formatTokens(total)} ${t('unit.tokens', { ns: 'common' })} (${formatTokens(billableInput)}↓ ${formatTokens(u.outputTokens)}↑`}
+                          {`${formatTokens(total)} ${t('unit.tokens', { ns: 'common' })} (${formatTokens(billableInput)}�?${formatTokens(u.outputTokens)}↑`}
                           {u.cacheReadTokens
                             ? ` · ${formatTokens(u.cacheReadTokens)} ${t('unit.cached', { ns: 'common' })}`
                             : ''}
@@ -1437,7 +1437,7 @@ export function AssistantMessage({
               {showRetry && onRetry ? (
                 <ActionIconButton
                   label={t('assistantMessage.regenerateReference', {
-                    defaultValue: '重新生成参考'
+                    defaultValue: '重新生成参�?
                   })}
                   icon={<RotateCcw className="size-3.5" />}
                   onClick={onRetry}
@@ -1500,7 +1500,7 @@ export function AssistantMessage({
                     <DropdownMenuItem onSelect={onRetry}>
                       <RotateCcw className="size-4" />
                       {t('assistantMessage.regenerateReference', {
-                        defaultValue: '重新生成参考'
+                        defaultValue: '重新生成参�?
                       })}
                     </DropdownMenuItem>
                   )}

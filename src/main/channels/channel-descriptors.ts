@@ -1,6 +1,6 @@
 import type { ChannelProviderDescriptor } from './channel-types'
 
-/** Optional WS relay URL — only for platforms without native WS support */
+/** Optional WS relay URL �?only for platforms without native WS support */
 const wsRelayField = {
   key: 'wsUrl',
   label: 'channel.wsUrl',
@@ -157,7 +157,7 @@ export const CHANNEL_PROVIDERS: ChannelProviderDescriptor[] = [
   {
     type: 'weixin-official',
     displayName: '官方微信',
-    description: '官方微信绑定渠道（扫码登录 + 长轮询）',
+    description: '官方微信绑定渠道（扫码登�?+ 长轮询）',
     icon: 'wechat',
     builtin: true,
     tools: WEIXIN_PLUGIN_TOOLS,

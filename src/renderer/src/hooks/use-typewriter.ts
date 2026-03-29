@@ -6,7 +6,7 @@ import { useRef, useState, useEffect } from 'react'
  *
  * Uses requestAnimationFrame with adaptive easing: reveals 12% of the
  * remaining buffer per tick (min 3 chars) at ~30 fps. This produces a
- * natural ease-out feel â€” text flows quickly when the buffer is large
+ * natural ease-out feel â€?text flows quickly when the buffer is large
  * and slows gracefully as it catches up to the live content.
  *
  * @param fullText - The complete text content from the store
@@ -33,7 +33,7 @@ export function useTypewriter(fullText: string, isStreaming: boolean): string {
     }
 
     const tick = (now: number): void => {
-      // Throttle to ~30 fps â€” markdown re-parsing is expensive
+      // Throttle to ~30 fps â€?markdown re-parsing is expensive
       if (now - lastTickRef.current >= 33) {
         lastTickRef.current = now
         const target = targetRef.current
@@ -42,7 +42,7 @@ export function useTypewriter(fullText: string, isStreaming: boolean): string {
           const gap = target - cur
           // Adaptive easing: 12 % of remaining gap, floor 3 chars.
           // At typical LLM speed (~150 chars/s) this gives a ~35-char
-          // natural buffer â€” about half a line of visible delay.
+          // natural buffer â€?about half a line of visible delay.
           const step = Math.max(3, Math.ceil(gap * 0.12))
           currentRef.current = Math.min(cur + step, target)
           setDisplayLen(currentRef.current)

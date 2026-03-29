@@ -1,11 +1,11 @@
 ---
 title: 插件系统概述
-description: OpenCowork 消息平台插件架构与自动回复机制。
+description: iwhaleCopilot 消息平台插件架构与自动回复机制�?
 ---
 
 # 插件系统概述 / Plugin System Overview
 
-消息平台插件让 OpenCowork 能够连接主流聊天平台，把外部消息流接入本地 Agent。
+消息平台插件�?iwhaleCopilot 能够连接主流聊天平台，把外部消息流接入本�?Agent�?
 
 ## 架构 / Architecture
 
@@ -20,7 +20,7 @@ flowchart TD
 
 ## 管理方式 / Channel Registry
 
-`ChannelManager` 使用工厂模式管理各个平台服务：
+`ChannelManager` 使用工厂模式管理各个平台服务�?
 
 ```typescript
 channelManager.registerFactory('feishu-bot', createFeishuService)
@@ -30,23 +30,23 @@ channelManager.registerParser('telegram-bot', parseTelegramWsMessage)
 ```
 
 - 工厂负责创建平台服务实例
-- Parser 负责把原始 WebSocket 帧转换成标准消息
+- Parser 负责把原�?WebSocket 帧转换成标准消息
 - `ChannelManager` 统一负责 start / stop / restart / status
 
-## 传输层 / Transport
+## 传输�?/ Transport
 
-大多数平台服务基于 `BasePluginService` 或 SDK 封装实现：
+大多数平台服务基�?`BasePluginService` �?SDK 封装实现�?
 
 - 自动重连（指数退避）
 - 心跳保活
-- 断线缓存与恢复
+- 断线缓存与恢�?
 - 平台级消息标准化
 
-飞书使用官方 Lark SDK；钉钉使用 `dingtalk-stream`；其余平台按各自协议适配。
+飞书使用官方 Lark SDK；钉钉使�?`dingtalk-stream`；其余平台按各自协议适配�?
 
 ## 自动回复机制 / Auto-Reply
 
-收到消息后，服务会把事件送入自动回复流水线，再由 Agent 生成回复：
+收到消息后，服务会把事件送入自动回复流水线，再由 Agent 生成回复�?
 
 ```typescript
 await runAgentLoop({
@@ -56,13 +56,13 @@ await runAgentLoop({
 })
 ```
 
-`forceApproval` 模式下，Agent 可以无需用户确认地执行工具操作，因此插件配置需要保持可信。
+`forceApproval` 模式下，Agent 可以无需用户确认地执行工具操作，因此插件配置需要保持可信�?
 
 ## 插件工具 / Plugin Tools
 
-平台启用时会动态注册专属工具，例如发送消息、获取群组信息、登录授权等。插件禁用时自动注销这些工具。
+平台启用时会动态注册专属工具，例如发送消息、获取群组信息、登录授权等。插件禁用时自动注销这些工具�?
 
-## 支持的平台 / Supported Platforms
+## 支持的平�?/ Supported Platforms
 
 | 平台 | 文档 |
 | --- | --- |

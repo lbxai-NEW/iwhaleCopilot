@@ -2,7 +2,7 @@
   "page": {
     "title": "Settings",
     "subtitle": "Preferences & Model Settings",
-    "poweredBy": "Powered by OpenCowork",
+    "poweredBy": "Powered by iwhaleCopilot",
     "groups": {
       "foundation": "Foundation",
       "ai": "AI Capabilities",
@@ -91,10 +91,10 @@
   },
   "memory": {
     "title": "Global Identity & Memory",
-    "subtitle": "Manage SOUL.md, USER.md, MEMORY.md, and daily memory files under ~/.open-cowork",
+    "subtitle": "Manage SOUL.md, USER.md, MEMORY.md, and daily memory files under ~/.iwhale-copilot",
     "rootPathLabel": "Global memory root",
     "pathUnavailable": "Path unavailable",
-    "resolvePathFailed": "Failed to resolve ~/.open-cowork",
+    "resolvePathFailed": "Failed to resolve ~/.iwhale-copilot",
     "reloadAction": "Reload",
     "effectiveHint": "These files reload on the next agent request; main and shared sessions load different layers.",
     "editorPlaceholder": "Edit {{file}} here...",
@@ -272,7 +272,7 @@
     "framework": "Framework",
     "ui": "UI",
     "license": "License",
-    "description": "OpenCowork is an open-source AI collaboration platform supporting multiple LLM providers.",
+    "description": "iwhaleCopilot is an open-source AI collaboration platform supporting multiple LLM providers.",
     "github": "GitHub",
     "heroTagline": "AI Collaborative Workbench",
     "heroDescription": "Coordinate multiple models, agents, and skills inside one native workspace.",
@@ -294,7 +294,7 @@
         "desc": "Connect MCP servers, skills, and third-party channles seamlessly."
       }
     },
-    "summary": "OpenCowork unifies multi-model workflows, MCP servers, skills, and custom channles inside one desktop experience so you can switch between Chat, Cowork, or Code modes while staying in control."
+    "summary": "iwhaleCopilot unifies multi-model workflows, MCP servers, skills, and custom channles inside one desktop experience so you can switch between Chat, Cowork, or Code modes while staying in control."
   },
   "dialog": {
     "title": "Quick Settings",
@@ -798,15 +798,15 @@
     "provider": "Market Provider",
     "providerDesc": "Select where to fetch skills from",
     "selectProvider": "Select a provider",
-    "skillsmpDesc": "OpenCoWork Skills marketplace (API key optional)",
+    "skillsmpDesc": "iwhaleCopilot Skills marketplace (API key optional)",
     "builtinLabel": "Built-in",
     "builtinDesc": "Local bundled skills list (no API key required)",
     "builtinInfo": "Uses the bundled skills shipped with the app. Marketplace installs download the official skill package and run local safety checks before installation.",
-    "skillsmpInfo": "Fetches the latest skills catalog from skills.open-cowork.shop. Browsing no longer requires an API key; if you need extra capabilities, create one in Dashboard and use Docs for setup.",
+    "skillsmpInfo": "Fetches the latest skills catalog from skills.iwhale-copilot.shop. Browsing no longer requires an API key; if you need extra capabilities, create one in Dashboard and use Docs for setup.",
     "apiKey": "API Key",
-    "apiKeyDesc": "Optional: your OpenCoWork Skills API key, if you have one",
+    "apiKeyDesc": "Optional: your iwhaleCopilot Skills API key, if you have one",
     "apiKeyPlaceholder": "sk_live_...",
-    "apiKeyRequired": "Browsing the OpenCoWork Skills marketplace no longer requires an API key.",
+    "apiKeyRequired": "Browsing the iwhaleCopilot Skills marketplace no longer requires an API key.",
     "getApiKey": "Get API Key",
     "openDocs": "Open Docs",
     "test": "Test Connection",

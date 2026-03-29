@@ -1,6 +1,6 @@
 Generate a file named AGENTS.md that serves as a contributor guide for this repository. Your goal is to produce a clear, concise, and well-structured document with descriptive headings and actionable explanations for each section.
 
-Follow the outline below, but adapt as needed â€” add sections if relevant, and omit those that do not apply to this project.
+Follow the outline below, but adapt as needed â€?add sections if relevant, and omit those that do not apply to this project.
 
 Document Requirements
 

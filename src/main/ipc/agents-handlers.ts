@@ -3,7 +3,7 @@ import * as fs from 'fs'
 import * as path from 'path'
 import * as os from 'os'
 
-const AGENTS_DIR = path.join(os.homedir(), '.open-cowork', 'agents')
+const AGENTS_DIR = path.join(os.homedir(), '.iwhale-copilot', 'agents')
 
 /**
  * Resolve the path to the bundled resources/agents/ directory.
@@ -26,7 +26,7 @@ function getBundledAgentsDir(): string {
 }
 
 /**
- * Copy built-in agents from resources/agents/ to ~/.open-cowork/agents/.
+ * Copy built-in agents from resources/agents/ to ~/.iwhale-copilot/agents/.
  * Only copies an agent if it does not already exist in the target,
  * so user modifications are preserved.
  */
@@ -181,7 +181,7 @@ export function registerAgentsHandlers(): void {
   ensureBuiltinAgents()
 
   /**
-   * agents:list — scan ~/.open-cowork/agents/ and return all available agents.
+   * agents:list �?scan ~/.iwhale-copilot/agents/ and return all available agents.
    * Each .md file with valid frontmatter is treated as an agent.
    */
   ipcMain.handle('agents:list', async (): Promise<AgentInfo[]> => {
@@ -206,7 +206,7 @@ export function registerAgentsHandlers(): void {
   })
 
   /**
-   * agents:load — read and parse a specific agent .md file by name.
+   * agents:load �?read and parse a specific agent .md file by name.
    */
   ipcMain.handle(
     'agents:load',

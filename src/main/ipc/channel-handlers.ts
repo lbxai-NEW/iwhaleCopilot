@@ -21,7 +21,7 @@ import {
   DEFAULT_WEIXIN_BASE_URL
 } from '../channels/providers/weixin/weixin-login'
 
-const DATA_DIR = path.join(os.homedir(), '.open-cowork')
+const DATA_DIR = path.join(os.homedir(), '.iwhale-copilot')
 const PLUGINS_FILE = path.join(DATA_DIR, 'plugins.json')
 
 async function captureQrPageAsDataUrl(url: string): Promise<string | undefined> {
@@ -519,7 +519,7 @@ export function registerChannelHandlers(channelManager: ChannelManager): void {
     return channelManager.getStatus(id)
   })
 
-  // Unified action dispatch — routes to the correct MessagingPluginService method
+  // Unified action dispatch �?routes to the correct MessagingPluginService method
   ipcMain.handle(
     'plugin:exec',
     async (

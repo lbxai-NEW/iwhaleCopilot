@@ -49,23 +49,23 @@ python scripts/email_draft.py --type TYPE --to "RECIPIENT" --subject "SUBJECT" -
 
 ### 3. Tone options
 
-- `formal` — Traditional business correspondence
-- `professional` — Standard professional (default)
-- `friendly` — Warm but professional
-- `casual` — Informal, for colleagues you know well
-- `urgent` — Time-sensitive communication
+- `formal` �?Traditional business correspondence
+- `professional` �?Standard professional (default)
+- `friendly` �?Warm but professional
+- `casual` �?Informal, for colleagues you know well
+- `urgent` �?Time-sensitive communication
 
 ### 4. Options
 
-- `--type TYPE` — Email type (see table above)
-- `--to "NAME"` — Recipient name
-- `--from "NAME"` — Sender name
-- `--subject "SUBJECT"` — Email subject line
-- `--body "KEY_POINTS"` — Key points to include (semicolon-separated)
-- `--tone TONE` — Writing tone (default: professional)
-- `--lang LANG` — Language: `en` (default), `zh`, `ja`, `ko`
-- `--save PATH` — Save draft to file
-- `--context "CONTEXT"` — Additional context or background
+- `--type TYPE` �?Email type (see table above)
+- `--to "NAME"` �?Recipient name
+- `--from "NAME"` �?Sender name
+- `--subject "SUBJECT"` �?Email subject line
+- `--body "KEY_POINTS"` �?Key points to include (semicolon-separated)
+- `--tone TONE` �?Writing tone (default: professional)
+- `--lang LANG` �?Language: `en` (default), `zh`, `ja`, `ko`
+- `--save PATH` �?Save draft to file
+- `--context "CONTEXT"` �?Additional context or background
 
 ### 5. Examples
 
@@ -74,7 +74,7 @@ python scripts/email_draft.py --type TYPE --to "RECIPIENT" --subject "SUBJECT" -
 python scripts/email_draft.py --type follow-up --to "John" --subject "Follow up on our meeting" --body "discussed Q3 targets;agreed on timeline;need budget approval" --tone professional
 
 # Formal Chinese business email
-python scripts/email_draft.py --type request --to "王经理" --subject "关于项目合作" --body "希望安排会议;讨论合作细节;下周方便的时间" --tone formal --lang zh
+python scripts/email_draft.py --type request --to "王经�? --subject "关于项目合作" --body "希望安排会议;讨论合作细节;下周方便的时�? --tone formal --lang zh
 
 # Internal announcement
 python scripts/email_draft.py --type announcement --to "Team" --subject "New office policy" --body "remote work policy update;3 days in office;effective next month" --tone friendly
@@ -92,4 +92,4 @@ python scripts/email_draft.py --type cold-outreach --to "Sarah" --from "Alex" --
 
 ## Scripts
 
-- [email_draft.py](scripts/email_draft.py) — Generate professional email drafts
+- [email_draft.py](scripts/email_draft.py) �?Generate professional email drafts

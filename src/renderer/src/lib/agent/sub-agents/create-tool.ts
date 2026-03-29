@@ -170,11 +170,11 @@ When NOT to use the Task tool:
 
 Usage notes:
 1. Launch multiple tasks concurrently whenever possible.
-2. When the sub-agent is done, it will return a single message back to you. The result is not visible to the user â€” send a text summary.
+2. When the sub-agent is done, it will return a single message back to you. The result is not visible to the user â€?send a text summary.
 3. Each sub-agent invocation is stateless.
 4. The sub-agent's outputs should generally be trusted.
 5. Clearly tell the sub-agent whether you expect it to write code or just do research.
-6. Set run_in_background=true to spawn a teammate agent that runs independently. When done, the teammate sends its results to you via SendMessage. Your turn ends after spawning â€” you will be notified when teammates finish.`
+6. Set run_in_background=true to spawn a teammate agent that runs independently. When done, the teammate sends its results to you via SendMessage. Your turn ends after spawning â€?you will be notified when teammates finish.`
 }
 
 /**
@@ -263,7 +263,7 @@ async function executeBackgroundTeammate(
     })
     .catch((err) => {
       console.error(`[Task/background] Failed to start teammate "${memberName}":`, err)
-      // NOTE: Don't release here â€” if acquire() rejected, no slot was acquired.
+      // NOTE: Don't release here â€?if acquire() rejected, no slot was acquired.
       // If runTeammate() failed after acquire(), .finally() already released.
     })
 

@@ -131,7 +131,7 @@ function sendToRenderer(channel: string, data: unknown): void {
 // ── Job fired handler ────────────────────────────────────────────
 
 function onJobFired(job: CronJobRecord): void {
-  // Concurrency guard — prevent firing if this job is already running
+  // Concurrency guard �?prevent firing if this job is already running
   if (activeRunJobIds.has(job.id)) {
     console.warn(`[CronScheduler] Job ${job.id} is already running, skipping fire`)
     return
@@ -146,7 +146,7 @@ function onJobFired(job: CronJobRecord): void {
       'UPDATE cron_jobs SET last_fired_at = ?, fire_count = fire_count + 1 WHERE id = ?'
     ).run(Date.now(), job.id)
 
-    // Forward to renderer — cron-agent-runner.ts handles execution
+    // Forward to renderer �?cron-agent-runner.ts handles execution
     sendToRenderer('cron:fired', {
       jobId: job.id,
       name: job.name,
@@ -200,12 +200,12 @@ export function scheduleJob(record: CronJobRecord): boolean {
     if (!targetMs) return false
     const delay = targetMs - Date.now()
     if (delay <= -30_000) {
-      // More than 30s in the past — skip instead of firing immediately
+      // More than 30s in the past �?skip instead of firing immediately
       console.warn(`[CronScheduler] Job ${record.id} schedule_at is in the past, skipping`)
       return false
     }
     if (delay <= 0) {
-      // Within 30s tolerance — fire immediately (e.g. app just started)
+      // Within 30s tolerance �?fire immediately (e.g. app just started)
       onJobFired(record)
       return true
     }

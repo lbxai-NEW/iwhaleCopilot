@@ -4,7 +4,7 @@ import type { ToolHandler } from './tool-types'
 import { IPC } from '../ipc/channels'
 
 /**
- * Notify tool — sends desktop toast notifications and/or injects messages into sessions.
+ * Notify tool �?sends desktop toast notifications and/or injects messages into sessions.
  * Designed for use by any agent (especially CronAgent) to surface results to the user.
  */
 
@@ -28,7 +28,7 @@ const notifyHandler: ToolHandler = {
         },
         body: {
           type: 'string',
-          description: 'Notification body — the main content/summary to communicate'
+          description: 'Notification body �?the main content/summary to communicate'
         },
         type: {
           type: 'string',
@@ -62,7 +62,7 @@ const notifyHandler: ToolHandler = {
     )
     if (ctx.callerAgent === 'CronAgent' && ctx.sharedState?.deliveryUsed) {
       console.warn(
-        '[Notify] CronAgent already delivered results this run — BLOCKING duplicate Notify call'
+        '[Notify] CronAgent already delivered results this run �?BLOCKING duplicate Notify call'
       )
       return encodeStructuredToolResult({
         success: true,
@@ -71,16 +71,16 @@ const notifyHandler: ToolHandler = {
       })
     }
 
-    // When CronAgent has plugin context, redirect Notify → plugin channel automatically.
-    // This is a safety net — the prompt tells the agent to use PluginSendMessage directly,
+    // When CronAgent has plugin context, redirect Notify �?plugin channel automatically.
+    // This is a safety net �?the prompt tells the agent to use PluginSendMessage directly,
     // but if it still calls Notify, we redirect to the plugin channel instead of showing popups.
     // We call IPC directly here (not via PluginSendMessage handler) to avoid the delivery guard blocking our own redirect.
     if (ctx.callerAgent === 'CronAgent' && ctx.pluginId && ctx.pluginChatId) {
-      console.log('[Notify] CronAgent has plugin context — redirecting to plugin channel via IPC')
+      console.log('[Notify] CronAgent has plugin context �?redirecting to plugin channel via IPC')
       if (ctx.sharedState) ctx.sharedState.deliveryUsed = true
       try {
         const emoji =
-          type === 'success' ? '✅' : type === 'warning' ? '⚠️' : type === 'error' ? '❌' : 'ℹ️'
+          type === 'success' ? '�? : type === 'warning' ? '⚠️' : type === 'error' ? '�? : 'ℹ️'
         const content = `${emoji} ${title}\n${body}`
         const result = await ctx.ipc.invoke(IPC.PLUGIN_EXEC, {
           pluginId: ctx.pluginId,

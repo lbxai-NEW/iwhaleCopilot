@@ -14,9 +14,9 @@ interface LoadingIndicatorProps {
 
 /**
  * Loading indicator showing request/response status with animated token counts
- * - sending: â†‘ with input token count animation
- * - waiting: â†‘ with static input token count
- * - receiving: â†“ with output token count animation (cumulative from previous value)
+ * - sending: â†?with input token count animation
+ * - waiting: â†?with static input token count
+ * - receiving: â†?with output token count animation (cumulative from previous value)
  */
 export function LoadingIndicator({
   state,
@@ -26,7 +26,7 @@ export function LoadingIndicator({
 }: LoadingIndicatorProps): React.JSX.Element {
   const previousOutputRef = useRef(0)
   const isReceiving = state === 'receiving'
-  const arrow = isReceiving ? 'â†“' : 'â†‘'
+  const arrow = isReceiving ? 'â†? : 'â†?
   const tokens = isReceiving ? outputTokens : inputTokens
   const startFrom = isReceiving ? previousOutputRef.current : 0
   const shouldAnimate = state === 'sending' || state === 'receiving'

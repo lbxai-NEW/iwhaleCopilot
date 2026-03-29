@@ -8,7 +8,7 @@ import type {
 import type { BasePluginService } from './base-plugin-service'
 
 /**
- * ChannelManager â€” manages channel service lifecycle with a factory registry pattern.
+ * ChannelManager â€?manages channel service lifecycle with a factory registry pattern.
  * Adding a new provider = register one factory function.
  */
 export class ChannelManager {
@@ -27,7 +27,7 @@ export class ChannelManager {
     this.parsers.set(type, parser)
   }
 
-  /** Start a plugin instance â€” creates service via factory, calls .start() */
+  /** Start a plugin instance â€?creates service via factory, calls .start() */
   async startPlugin(
     instance: ChannelInstance,
     notify: (event: ChannelEvent) => void

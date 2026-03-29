@@ -44,9 +44,9 @@ crawl4ai-setup
 
 > **Note**: `crawl4ai-setup` downloads a Chromium browser (~150 MB). Only install if you actually need dynamic page support.
 
-> **CRITICAL â€” Dependency Error Recovery**: If ANY script below fails with an `ImportError` or "module not found" error, install the missing dependencies using the command above, then **re-run the EXACT SAME script command that failed**. Do NOT write inline Python code (`python -c "..."`) or your own ad-hoc scripts as a substitute. These scripts handle encoding, error handling, and output formatting that inline code will miss.
+> **CRITICAL â€?Dependency Error Recovery**: If ANY script below fails with an `ImportError` or "module not found" error, install the missing dependencies using the command above, then **re-run the EXACT SAME script command that failed**. Do NOT write inline Python code (`python -c "..."`) or your own ad-hoc scripts as a substitute. These scripts handle encoding, error handling, and output formatting that inline code will miss.
 
-### 2. Fetch a web page (static â€” recommended first choice)
+### 2. Fetch a web page (static â€?recommended first choice)
 
 Use this for most websites. It's fast, lightweight, and works for articles, docs, blogs, etc.
 
@@ -56,10 +56,10 @@ python scripts/fetch_page.py "URL"
 
 Options:
 
-- `--raw` â€” Output full page Markdown instead of extracted article content
-- `--selector "CSS_SELECTOR"` â€” Extract only elements matching the CSS selector (e.g. `".article-body"`, `"table"`, `"#content"`)
-- `--save OUTPUT_PATH` â€” Also save output to a file
-- `--max-length N` â€” Truncate output to N characters (default: no limit)
+- `--raw` â€?Output full page Markdown instead of extracted article content
+- `--selector "CSS_SELECTOR"` â€?Extract only elements matching the CSS selector (e.g. `".article-body"`, `"table"`, `"#content"`)
+- `--save OUTPUT_PATH` â€?Also save output to a file
+- `--max-length N` â€?Truncate output to N characters (default: no limit)
 
 Examples:
 
@@ -84,9 +84,9 @@ python scripts/search_web.py "search query"
 
 Options:
 
-- `--max-results N` â€” Number of results to return (default: 10)
-- `--region REGION` â€” Region code, e.g. `cn-zh`, `us-en`, `jp-jp` (default: `wt-wt` for worldwide)
-- `--news` â€” Search news instead of general web
+- `--max-results N` â€?Number of results to return (default: 10)
+- `--region REGION` â€?Region code, e.g. `cn-zh`, `us-en`, `jp-jp` (default: `wt-wt` for worldwide)
+- `--news` â€?Search news instead of general web
 
 Examples:
 
@@ -95,7 +95,7 @@ Examples:
 python search_web.py "Python web scraping best practices 2025"
 
 # News search, Chinese region, 5 results
-python search_web.py "AI æœ€æ–°è¿›å±•" --news --region cn-zh --max-results 5
+python search_web.py "AI æœ€æ–°è¿›å±? --news --region cn-zh --max-results 5
 ```
 
 ### 4. Crawl a dynamic / JavaScript-rendered page
@@ -108,11 +108,11 @@ python scripts/crawl_dynamic.py "URL"
 
 Options:
 
-- `--wait N` â€” Wait N seconds after page load for JS to finish (default: 3)
-- `--selector "CSS_SELECTOR"` â€” Wait for a specific element to appear before extracting
-- `--scroll` â€” Scroll to bottom of page to trigger lazy loading
-- `--save OUTPUT_PATH` â€” Also save output to a file
-- `--max-length N` â€” Truncate output to N characters
+- `--wait N` â€?Wait N seconds after page load for JS to finish (default: 3)
+- `--selector "CSS_SELECTOR"` â€?Wait for a specific element to appear before extracting
+- `--scroll` â€?Scroll to bottom of page to trigger lazy loading
+- `--save OUTPUT_PATH` â€?Also save output to a file
+- `--max-length N` â€?Truncate output to N characters
 
 ### 5. Extract links from a page
 
@@ -124,33 +124,33 @@ python scripts/extract_links.py "URL"
 
 Options:
 
-- `--filter PATTERN` â€” Only show links matching a regex pattern (applied to URL)
-- `--external-only` â€” Only show external links
-- `--json` â€” Output as JSON instead of Markdown
+- `--filter PATTERN` â€?Only show links matching a regex pattern (applied to URL)
+- `--external-only` â€?Only show external links
+- `--json` â€?Output as JSON instead of Markdown
 
 ## Decision guide: which script to use
 
-1. **Start with `fetch_page.py`** â€” handles 90% of websites (articles, docs, blogs, wikis).
-2. If `fetch_page.py` returns empty/garbled content â†’ try **`crawl_dynamic.py`** (the page likely needs JavaScript).
-3. Need to find URLs first? â†’ Use **`search_web.py`** to discover relevant pages.
-4. Need to navigate a site structure? â†’ Use **`extract_links.py`** to map out links, then fetch individual pages.
+1. **Start with `fetch_page.py`** â€?handles 90% of websites (articles, docs, blogs, wikis).
+2. If `fetch_page.py` returns empty/garbled content â†?try **`crawl_dynamic.py`** (the page likely needs JavaScript).
+3. Need to find URLs first? â†?Use **`search_web.py`** to discover relevant pages.
+4. Need to navigate a site structure? â†?Use **`extract_links.py`** to map out links, then fetch individual pages.
 
 ## Common workflows
 
 ### Research a topic
 
-1. `search_web.py "topic"` â†’ get relevant URLs
-2. `fetch_page.py "best_url"` â†’ read the content
+1. `search_web.py "topic"` â†?get relevant URLs
+2. `fetch_page.py "best_url"` â†?read the content
 3. Repeat for multiple sources, then synthesize
 
 ### Scrape structured data from a page
 
-1. `fetch_page.py "url" --selector "table"` â†’ extract tables
-2. Or `fetch_page.py "url" --selector ".product-card"` â†’ extract specific elements
+1. `fetch_page.py "url" --selector "table"` â†?extract tables
+2. Or `fetch_page.py "url" --selector ".product-card"` â†?extract specific elements
 
 ### Crawl a modern web app (SPA)
 
-1. `crawl_dynamic.py "url" --wait 5 --scroll` â†’ full JS-rendered content
+1. `crawl_dynamic.py "url" --wait 5 --scroll` â†?full JS-rendered content
 
 ## Edge cases
 
@@ -162,7 +162,7 @@ Options:
 
 ## Scripts
 
-- [fetch_page.py](scripts/fetch_page.py) â€” Fetch and extract readable content as Markdown
-- [search_web.py](scripts/search_web.py) â€” Search the web via DuckDuckGo
-- [crawl_dynamic.py](scripts/crawl_dynamic.py) â€” Crawl JavaScript-rendered pages
-- [extract_links.py](scripts/extract_links.py) â€” Extract and categorize page links
+- [fetch_page.py](scripts/fetch_page.py) â€?Fetch and extract readable content as Markdown
+- [search_web.py](scripts/search_web.py) â€?Search the web via DuckDuckGo
+- [crawl_dynamic.py](scripts/crawl_dynamic.py) â€?Crawl JavaScript-rendered pages
+- [extract_links.py](scripts/extract_links.py) â€?Extract and categorize page links

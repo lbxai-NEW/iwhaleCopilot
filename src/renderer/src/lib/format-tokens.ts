@@ -3,7 +3,7 @@ import type { TokenUsage, AIModelConfig, ProviderType } from './api/types'
 
 /**
  * Format a token count into a compact, human-readable string.
- * Examples: 0 â†’ "0", 850 â†’ "850", 1200 â†’ "1.2k", 12500 â†’ "12.5k", 1234567 â†’ "1.23M"
+ * Examples: 0 â†?"0", 850 â†?"850", 1200 â†?"1.2k", 12500 â†?"12.5k", 1234567 â†?"1.23M"
  */
 export function formatTokens(n: number): string {
   if (n < 1_000) return String(n)
@@ -17,7 +17,7 @@ export function formatTokens(n: number): string {
 
 /**
  * Format token count with K/M units and always 2 decimal places (for animations)
- * Examples: 850 â†’ "850", 1234 â†’ "1.23K", 12500 â†’ "12.50K", 1234567 â†’ "1.23M"
+ * Examples: 850 â†?"850", 1234 â†?"1.23K", 12500 â†?"12.50K", 1234567 â†?"1.23M"
  */
 export function formatTokensDecimal(n: number): string {
   if (n < 1000) return String(Math.round(n))
@@ -75,7 +75,7 @@ export function calculateCost(
 
 /**
  * Format a USD cost value into a display string.
- * Examples: 0.001 â†’ "<$0.01", 0.05 â†’ "$0.05", 1.234 â†’ "$1.23"
+ * Examples: 0.001 â†?"<$0.01", 0.05 â†?"$0.05", 1.234 â†?"$1.23"
  */
 export function formatCost(cost: number): string {
   if (cost < 0.001) return '<$0.001'
@@ -85,7 +85,7 @@ export function formatCost(cost: number): string {
 
 /**
  * Estimate the number of tokens in a string using OpenAI's tokenizer (cl100k_base).
- * Use this only when the LLM does not provide token usage â€” prefer API-reported counts.
+ * Use this only when the LLM does not provide token usage â€?prefer API-reported counts.
  */
 export function estimateTokens(text: string): number {
   if (!text) return 0

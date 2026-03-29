@@ -1,15 +1,15 @@
-Create or improve one user-defined agent definition for OpenCoWork under the current user's agent directory.
+Create or improve one user-defined agent definition for iwhaleCopilot under the current user's agent directory.
 
 Target location
 
-- The file must live under the current user's home directory at `~/.open-cowork/agents`.
-- Resolve that to the real home path on the current machine before writing. On Windows, that typically means a path like `C:\Users\<user>\.open-cowork\agents\<name>.md`.
+- The file must live under the current user's home directory at `~/.iwhale-copilot/agents`.
+- Resolve that to the real home path on the current machine before writing. On Windows, that typically means a path like `C:\Users\<user>\.iwhale-copilot\agents\<name>.md`.
 - Create or update exactly one `.md` file.
 - The filename must be kebab-case and should match the agent `name` field, for example `security-auditor.md`.
 
 Primary goal
 
-Create an agent definition that matches the existing OpenCoWork sub-agent style: Markdown with YAML frontmatter followed by a clear system prompt body.
+Create an agent definition that matches the existing iwhaleCopilot sub-agent style: Markdown with YAML frontmatter followed by a clear system prompt body.
 
 Use English by default for the generated agent file.
 
@@ -19,9 +19,9 @@ Execution requirements
 - Treat any user text that follows the command as the requested agent purpose, responsibilities, constraints, or special behavior.
 - If the requested role is underspecified or ambiguous, ask targeted follow-up questions before creating or updating the file.
 - Infer a kebab-case agent name from the requested purpose unless the user provides one explicitly.
-- Check whether `~/.open-cowork/agents/<name>.md` already exists.
+- Check whether `~/.iwhale-copilot/agents/<name>.md` already exists.
 - If it exists, improve the existing file carefully instead of blindly replacing it.
-- You do not need to compare against other agent files unless it is helpful, but the final format must remain compatible with the current OpenCoWork agent loader.
+- You do not need to compare against other agent files unless it is helpful, but the final format must remain compatible with the current iwhaleCopilot agent loader.
 
 Required file structure
 
@@ -59,7 +59,7 @@ Default field rules
 
 Body requirements
 
-Write the prompt body in the style of the existing sub-agents used by OpenCoWork.
+Write the prompt body in the style of the existing sub-agents used by iwhaleCopilot.
 The body should usually include:
 
 - A clear role definition

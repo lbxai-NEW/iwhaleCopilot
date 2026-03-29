@@ -3,7 +3,7 @@ services:
     build:
       context: ..
       dockerfile: docs/Dockerfile
-    image: hejiale010426/open-cowork-docs:latest
+    image: hejiale010426/iwhale-copilot-docs:latest
     environment:
       NODE_ENV: production
       PORT: 3000
@@ -14,4 +14,4 @@ services:
 
 networks:
   default:
-    name: open-cowork-docs-net
+    name: iwhale-copilot-docs-net

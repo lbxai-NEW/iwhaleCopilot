@@ -104,7 +104,7 @@ export function initChannelEventListener(): void {
     }
     if (!task || !task.sessionId) return
 
-    // Dedup by messageId â€” use window-level Set that survives HMR module reloads
+    // Dedup by messageId â€?use window-level Set that survives HMR module reloads
     if (task.messageId) {
       const seen = window.__pluginDispatchedIds!
       if (seen.has(task.messageId)) {

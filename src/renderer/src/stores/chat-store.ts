@@ -279,7 +279,7 @@ interface ChatStore {
 
   // Streaming state (per-session)
   streamingMessageId: string | null
-  /** Per-session streaming message map â€” allows concurrent agents across sessions */
+  /** Per-session streaming message map â€?allows concurrent agents across sessions */
   streamingMessages: Record<string, string>
   setStreamingMessageId: (sessionId: string, id: string | null) => void
   /** Image generation state (per-message) - using Record instead of Set for Immer compatibility */
@@ -1376,7 +1376,7 @@ export const useChatStore = create<ChatStore>()(
           m.content.every((b) => b.type === 'tool_result')
         )
           continue
-        break // hit a real user message or something else â€” stop
+        break // hit a real user message or something else â€?stop
       }
       if (assistantIdx < 0) return false
       // Truncate from the assistant message onward (removes it + trailing tool_result messages)

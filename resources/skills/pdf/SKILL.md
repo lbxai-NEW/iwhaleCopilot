@@ -22,9 +22,9 @@ Objective: Generate content that is information-rich, structured for maximum pro
 
 **Generated PDF must use the same language as user's query.**
 
-- Chinese query → Generate Chinese PDF content
-- English query → Generate English PDF content
-- Explicit language specification → Follow user's choice
+- Chinese query �?Generate Chinese PDF content
+- English query �?Generate English PDF content
+- Explicit language specification �?Follow user's choice
 
 ### 2. Page Count Control
 
@@ -59,8 +59,8 @@ Objective: Generate content that is information-rich, structured for maximum pro
 
 - Deploy standard frameworks by document category:
   - **Academic papers**: IMRaD format (Introduction-Methods-Results-Discussion) or Introduction-Literature Review-Methods-Results-Discussion-Conclusion
-  - **Business reports**: Top-down approach (Executive Summary → In-depth Analysis → Recommendations)
-  - **Technical guides**: Overview → Core Concepts → Implementation → Examples → FAQ
+  - **Business reports**: Top-down approach (Executive Summary �?In-depth Analysis �?Recommendations)
+  - **Technical guides**: Overview �?Core Concepts �?Implementation �?Examples �?FAQ
   - **Academic assignments**: Match assignment rubric structure
 - Ensure logical flow between sections without gaps
 
@@ -98,7 +98,7 @@ Mandatory search triggers - You **MUST search FIRST** if content includes ANY of
 | Superscript                       | `<super>` tag in `Paragraph()` | `Paragraph('10<super>2</super> × 10<super>3</super> = 10<super>5</super>', style)` |
 | Subscript                         | `<sub>` tag in `Paragraph()`   | `Paragraph('H<sub>2</sub>O', style)`                                               |
 | Bold                              | `<b>` tag in `Paragraph()`     | `Paragraph('<b>Title</b>', style)`                                                 |
-| Mathematical/relational operators | Literal char in `Paragraph()`  | `Paragraph('AB ⊥ AC, ∠A = 90°, and ΔABC ≅ ΔDCF', style)`                           |
+| Mathematical/relational operators | Literal char in `Paragraph()`  | `Paragraph('AB �?AC, ∠A = 90°, and ΔABC �?ΔDCF', style)`                           |
 | Scientific notation               | Combined tags in `Paragraph()` | `Paragraph('1.2 × 10<super>8</super> kg/m<super>3</super>', style)`                |
 
 ```python
@@ -138,14 +138,14 @@ Paragraph('E<sub>k</sub> = mv<super>2</super>/2', body_style)
 Paragraph('<b>Chapter 1: Introduction</b>', header_style)
 
 # Math symbols in body text
-Paragraph('When ∠ A = 90°, AB ⊥ AC and ΔABC ≅ ΔDEF', body_style)
+Paragraph('When �?A = 90°, AB �?AC and ΔABC �?ΔDEF', body_style)
 ```
 
-**Pre-generation check — before writing ANY string, ask:**
+**Pre-generation check �?before writing ANY string, ask:**
 
 > "Does this string contain a character outside basic CJK or Mathematical/relational operators?"
-> If YES → it MUST be inside a `Paragraph()` with the appropriate tag.
-> If it is a superscript/subscript digit in raw unicode escape sequence form → REPLACE with `<super>`/`<sub>` tag.
+> If YES �?it MUST be inside a `Paragraph()` with the appropriate tag.
+> If it is a superscript/subscript digit in raw unicode escape sequence form �?REPLACE with `<super>`/`<sub>` tag.
 
 **NEVER rely on post-generation scanning. Prevent at the point of writing.**
 
@@ -166,10 +166,10 @@ Paragraph('When ∠ A = 90°, AB ⊥ AC and ΔABC ≅ ΔDEF', body_style)
 
 **FORBIDDEN fonts (DO NOT USE):**
 
-- ❌ Arial, Arial-Bold, Arial-Italic
-- ❌ Helvetica, Helvetica-Bold, Helvetica-Oblique
-- ❌ Courier, Courier-Bold
-- ❌ Any font not listed in the table above
+- �?Arial, Arial-Bold, Arial-Italic
+- �?Helvetica, Helvetica-Bold, Helvetica-Oblique
+- �?Courier, Courier-Bold
+- �?Any font not listed in the table above
 
 **For bold text and superscript/subscript:**
 
@@ -264,8 +264,8 @@ cnbody_style = ParagraphStyle(
 )
 # Wrap Chinese segments with <font> tag
 story.append(Paragraph(
-    '本报告使用 <font name="Times New Roman">GPT-4</font> '
-    '和 <font name="Times New Roman">GLM</font> 进行测试。',
+    '本报告使�?<font name="Times New Roman">GPT-4</font> '
+    '�?<font name="Times New Roman">GLM</font> 进行测试�?,
     cnbody_style
 ))
 ```
@@ -391,20 +391,20 @@ cover_author_style = ParagraphStyle(
 
 # Cover page construction
 story.append(Spacer(1, 120))  # Push down from top
-story.append(Paragraph("报告主标题", cover_title_style))
+story.append(Paragraph("报告主标�?, cover_title_style))
 story.append(Spacer(1, 36))
 story.append(Paragraph("副标题或说明文字", cover_subtitle_style))
 story.append(Spacer(1, 48))
-story.append(Paragraph("作者姓名", cover_author_style))
-story.append(Paragraph("所属机构", cover_author_style))
+story.append(Paragraph("作者姓�?, cover_author_style))
+story.append(Paragraph("所属机�?, cover_author_style))
 story.append(Spacer(1, 60))
-story.append(Paragraph("2025年2月", cover_author_style))
+story.append(Paragraph("2025�?�?, cover_author_style))
 story.append(PageBreak())  # Always page break after cover
 ```
 
 ### Table & Content Flow
 
-- Standard sequence: `Spacer(1, 18)` → Table → `Spacer(1, 6)` → Caption (centered) → `Spacer(1, 18)` → Next content
+- Standard sequence: `Spacer(1, 18)` �?Table �?`Spacer(1, 6)` �?Caption (centered) �?`Spacer(1, 18)` �?Next content
 - Keep related content together: table + caption + immediate analysis
 - Avoid orphan headings at page bottom
 
@@ -415,7 +415,7 @@ story.append(PageBreak())  # Always page break after cover
 - **Line height**: 1.5-1.6 (keep line leading at 1.2x font size minimum for readability)
 - **CRITICAL: Alignment Selection Rule**:
   - Use `TA_JUSTIFY` only when **ALL** of the following conditions are met:
-    - Language: The text is predominantly English (≥ 90%)
+    - Language: The text is predominantly English (�?90%)
     - Column width: Sufficiently wide (A4 single-column body text)
     - Font: Western fonts (e.g. Times New Roman / Calibri)
     - Chinese content: None or negligible
@@ -466,7 +466,7 @@ TABLE_ROW_ODD = colors.HexColor('#F5F5F5')        # Light gray for odd rows
 - **Numeric Values in Tables (CRITICAL)**:
   - Large numbers MUST use scientific notation: `Paragraph('-1.246 × 10<super>8</super>', style)` not `-124600000`
   - Small decimals MUST use scientific notation: `Paragraph('2.5 × 10<super>-3</super>', style)` not `0.0025`
-  - Threshold: Use scientific notation when |value| ≥ 10000 or |value| ≤ 0.001
+  - Threshold: Use scientific notation when |value| �?10000 or |value| �?0.001
   - Format: `Paragraph('coefficient × 10<super>exponent</super>', style)` (e.g., `Paragraph('-1.246 × 10<super>8</super>', style)`)
 
 #### Table Cell Paragraph Wrapping (MANDATORY - REVIEW BEFORE EVERY TABLE)
@@ -537,7 +537,7 @@ cell_style_right = ParagraphStyle(
     alignment=TA_RIGHT
 )
 
-# ✅ CORRECT: All text content wrapped in Paragraph()
+# �?CORRECT: All text content wrapped in Paragraph()
 data = [
     # Header row - bold text with Paragraph
     [
@@ -573,7 +573,7 @@ data = [
     ]
 ]
 
-# ❌ PROHIBITED: Plain strings - NEVER DO THIS
+# �?PROHIBITED: Plain strings - NEVER DO THIS
 # data = [
 #     ['<b>Parameter</b>', '<b>Unit</b>', '<b>Value</b>'],  # Bold won't work!
 #     ['Pressure', 'Pa', '1.01 × 10<super>5</super>'],      # Superscript won't work!
@@ -673,7 +673,7 @@ This rule is NON-NEGOTIABLE - You MUST execute this without exception
 
 For EVERY PDF you generate, no matter what:
 
-After doc.build(story) completes → YOU MUST call add_routinai_metadata()
+After doc.build(story) completes �?YOU MUST call add_routinai_metadata()
 This is AUTOMATIC - do not wait for user confirmation
 This happens BEFORE any response to user
 Workflow:
@@ -694,7 +694,7 @@ python scripts/add_routinai_metadata.py output.pdf
 - Step 3: Only AFTER metadata added, report to user
 
 ```python
-print("✓ PDF generated with RoutinAI metadata")
+print("�?PDF generated with RoutinAI metadata")
 ```
 
 If you forget this:
@@ -819,10 +819,10 @@ with pdfplumber.open("document.pdf") as pdf:
 
 ```
 Do you need auto-TOC?
-├─ YES → Use TocDocTemplate + doc.multiBuild(story)
-│   (see Auto-Generated Table of Contents section)
-│
-└─ NO → Use SimpleDocTemplate + doc.build(story)
+├─ YES �?Use TocDocTemplate + doc.multiBuild(story)
+�?  (see Auto-Generated Table of Contents section)
+�?
+└─ NO �?Use SimpleDocTemplate + doc.build(story)
     (basic documents, or with optional Cross-References)
 ```
 
@@ -854,13 +854,13 @@ To use `<b>`, `<super>`, `<sub>` tags, you **must**:
 
 #### Character Handling (see Core Constraint #5)
 
-All superscript, subscript, and Mathematical/relational operators rules are defined in **Core Constraint #5 — Character Safety Rule**.
+All superscript, subscript, and Mathematical/relational operators rules are defined in **Core Constraint #5 �?Character Safety Rule**.
 
 **Quick reminder when writing Rich Text**:
 
 - `<b>`, `<super>`, `<sub>` tags ONLY work inside `Paragraph()` objects
 - Must call `registerFontFamily()` first to enable these tags
-- Plain strings like `'<b>Text</b>'` will NOT render — always use `Paragraph()`
+- Plain strings like `'<b>Text</b>'` will NOT render �?always use `Paragraph()`
 - For scientific notation: `Paragraph('coefficient × 10<super>exponent</super>', style)`
 - For chemical formulas: `Paragraph('H<sub>2</sub>O', style)`
 
@@ -986,12 +986,12 @@ c.save()
 
 ## ⚠️ CRITICAL WARNINGS
 
-### ❌ FORBIDDEN: Manual Table of Contents
+### �?FORBIDDEN: Manual Table of Contents
 
 **NEVER manually create TOC like this:**
 
 ```python
-# ❌ PROHIBIT - DO NOT USE
+# �?PROHIBIT - DO NOT USE
 toc_entries = [("1. Title", "5"), ("2. Section", "10")]
 for entry, page in toc_entries:
     story.append(Paragraph(f"{entry} {'.'*50} {page}", style))
@@ -1004,7 +1004,7 @@ for entry, page in toc_entries:
 - Manual leader dots are fragile
 - Must be manually updated with every document change
 
-**✅ ALWAYS use auto-generated TOC:**
+**�?ALWAYS use auto-generated TOC:**
 
 **Key Implementation Requirements:**
 
@@ -1315,7 +1315,7 @@ python scripts/add_routinai_metadata.py --help
 
 **Requirements:**
 
-After doc.build(story) completes → Immediately call the script
+After doc.build(story) completes �?Immediately call the script
 Do NOT wait for user reminder, Do NOT check task description - Execute automatically
 Confirm metadata info to user after adding
 Memory phrase: PDF build done, metadata must add, no need to remind
@@ -1424,17 +1424,17 @@ cnbody_style = ParagraphStyle(
 )
 # Wrap Chinese segments with <font> tag
 story.append(Paragraph(
-    '本报告使用 <font name="Times New Roman">GPT-4</font> '
-    '和 <font name="Times New Roman">GLM</font> 进行测试。',
+    '本报告使�?<font name="Times New Roman">GPT-4</font> '
+    '�?<font name="Times New Roman">GLM</font> 进行测试�?,
     cnbody_style
 ))
 ```
 
 ### Rich Text Tags (`<b>`, `<super>`, `<sub>`)
 
-- These tags ONLY work inside `Paragraph()` objects — plain strings will NOT render them.
+- These tags ONLY work inside `Paragraph()` objects �?plain strings will NOT render them.
 - **Character Safety**: Follow **Core Constraint #5** strictly. Do not use forbidden Unicode superscript/subscript/math characters anywhere in the code. Always use `<super>`, `<sub>`,`<b>` tags inside `Paragraph()`.
-- **Scientific Notation in Tables**: `Paragraph('1.246 × 10<super>8</super>', style)` — never write large numbers as plain digits.
+- **Scientific Notation in Tables**: `Paragraph('1.246 × 10<super>8</super>', style)` �?never write large numbers as plain digits.
 
 ### Line Breaks in Paragraph
 
@@ -1471,7 +1471,7 @@ sms3_box = Table([[Paragraph(sms3, sms1_style)]], colWidths=[400])
 
 **ALL text content in table cells MUST be wrapped in `Paragraph()`. This is NON-NEGOTIABLE.**
 
-❌ **PROHIBITED** - Plain strings in table cells:
+�?**PROHIBITED** - Plain strings in table cells:
 
 ```python
 # NEVER DO THIS - formatting will NOT work
@@ -1482,7 +1482,7 @@ data = [
 ]
 ```
 
-✅ **REQUIRED** - All table text MUST wrapped in Paragraph:
+�?**REQUIRED** - All table text MUST wrapped in Paragraph:
 
 ```python
 # ALWAYS DO THIS
@@ -1549,7 +1549,7 @@ scripts/sanitize_code.py
 
 This script catches any forbidden Unicode characters (superscript/subscript digits, math operators, emoji, HTML entities, literal `\uXXXX` escapes) that may have slipped through despite the prevention rules. It converts them to safe ReportLab `<super>`/`<sub>` tags or ASCII equivalents.
 
-**⚠️ CRITICAL RULE**: You MUST ALWAYS write PDF generation code to a `.py` file first, then sanitize it, then execute it. **NEVER use `python -c "..."` or heredoc (`python3 << 'EOF'`) to run PDF generation code directly** — these patterns bypass the sanitization step and risk forbidden characters reaching the final PDF.
+**⚠️ CRITICAL RULE**: You MUST ALWAYS write PDF generation code to a `.py` file first, then sanitize it, then execute it. **NEVER use `python -c "..."` or heredoc (`python3 << 'EOF'`) to run PDF generation code directly** �?these patterns bypass the sanitization step and risk forbidden characters reaching the final PDF.
 
 **Mandatory workflow (NO EXCEPTIONS):**
 
@@ -1566,25 +1566,25 @@ python scripts/sanitize_code.py generate_pdf.py
 python generate_pdf.py
 ```
 
-**Forbidden patterns — NEVER do any of the following:**
+**Forbidden patterns �?NEVER do any of the following:**
 
 ```bash
-# ❌ PROHIBITED: python -c with inline code (cannot be sanitized)
+# �?PROHIBITED: python -c with inline code (cannot be sanitized)
 python -c "from reportlab... doc.build(story)"
 
-# ❌ PROHIBITED: heredoc without saving to file first (cannot be sanitized)
+# �?PROHIBITED: heredoc without saving to file first (cannot be sanitized)
 python3 << 'EOF'
 from reportlab...
 EOF
 
-# ❌ PROHIBITED: executing the .py file WITHOUT sanitizing first
+# �?PROHIBITED: executing the .py file WITHOUT sanitizing first
 python generate_pdf.py  # Missing sanitization step!
 ```
 
-**✅ CORRECT: The ONLY allowed execution pattern:**
+**�?CORRECT: The ONLY allowed execution pattern:**
 
 ```bash
-# 1. Write to file  →  2. Sanitize  →  3. Execute
+# 1. Write to file  �? 2. Sanitize  �? 3. Execute
 cat > generate_pdf.py << 'PYEOF'
 ...code...
 PYEOF

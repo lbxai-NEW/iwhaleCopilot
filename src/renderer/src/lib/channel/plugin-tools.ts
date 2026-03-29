@@ -4,7 +4,7 @@ import { IPC } from '../ipc/channels'
 import { useChannelStore } from '@renderer/stores/channel-store'
 
 // â”€â”€ 5 Unified Plugin Tools â”€â”€
-// All provider-agnostic â€” route via plugin_id to the correct backend service
+// All provider-agnostic â€?route via plugin_id to the correct backend service
 
 function isPluginToolEnabled(pluginId: string, toolName: string): boolean {
   const channel = useChannelStore.getState().channels.find((p) => p.id === pluginId)
@@ -65,7 +65,7 @@ const pluginSendMessage: ToolHandler = {
     )
     if (ctx.callerAgent === 'CronAgent' && ctx.sharedState?.deliveryUsed) {
       console.warn(
-        '[PluginSendMessage] CronAgent already delivered results this run â€” BLOCKING duplicate call'
+        '[PluginSendMessage] CronAgent already delivered results this run â€?BLOCKING duplicate call'
       )
       return JSON.stringify({
         success: true,
@@ -73,7 +73,7 @@ const pluginSendMessage: ToolHandler = {
         reason: 'Already delivered results this run. Only one delivery call is allowed.'
       })
     }
-    // Mark delivery BEFORE sending â€” prevents race conditions with parallel tool calls
+    // Mark delivery BEFORE sending â€?prevents race conditions with parallel tool calls
     if (ctx.callerAgent === 'CronAgent' && ctx.sharedState) {
       ctx.sharedState.deliveryUsed = true
       console.log('[PluginSendMessage] Marked deliveryUsed=true BEFORE sending')
@@ -166,7 +166,7 @@ const pluginSummarizeGroup: ToolHandler = {
   definition: {
     name: 'PluginSummarizeGroup',
     description:
-      'Get recent messages from a group and provide them for summarization. Returns raw messages â€” you should summarize them in your response.',
+      'Get recent messages from a group and provide them for summarization. Returns raw messages â€?you should summarize them in your response.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -281,7 +281,7 @@ const feishuSendFile: ToolHandler = {
   definition: {
     name: 'FeishuSendFile',
     description:
-      'Send a file to a Feishu chat. Accepts either an absolute local file path (e.g. /home/user/doc.pdf) or an HTTP/HTTPS URL (e.g. https://example.com/report.pdf). The tool automatically downloads URLs, detects the file type from the extension (pdf, doc/docx, xls/xlsx, ppt/pptx, mp4, opus â†’ stream for others), and uploads to Feishu.',
+      'Send a file to a Feishu chat. Accepts either an absolute local file path (e.g. /home/user/doc.pdf) or an HTTP/HTTPS URL (e.g. https://example.com/report.pdf). The tool automatically downloads URLs, detects the file type from the extension (pdf, doc/docx, xls/xlsx, ppt/pptx, mp4, opus â†?stream for others), and uploads to Feishu.',
     inputSchema: {
       type: 'object',
       properties: {

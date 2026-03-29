@@ -274,7 +274,7 @@ export function SshConnectionForm({
               <Input
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder={isEditing ? '••••••••' : t('form.passwordPlaceholder')}
+                placeholder={isEditing ? '•••••••�? : t('form.passwordPlaceholder')}
                 className="h-8 text-xs flex-1"
                 type="password"
               />

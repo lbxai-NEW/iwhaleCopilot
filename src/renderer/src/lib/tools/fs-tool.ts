@@ -121,7 +121,7 @@ function isPluginPathAllowed(
   mode: 'read' | 'write'
 ): boolean {
   const perms = ctx.channelPermissions
-  if (!perms) return true // No plugin context â€” defer to normal approval logic
+  if (!perms) return true // No plugin context â€?defer to normal approval logic
 
   if (!targetPath) return mode === 'read'
   const normalized = normalizePath(targetPath)

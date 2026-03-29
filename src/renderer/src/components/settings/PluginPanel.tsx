@@ -246,7 +246,7 @@ function ChannelConfigPanelContent({
     const baseUrl = (localConfig.baseUrl || 'https://ilinkai.weixin.qq.com').trim()
 
     setWeixinLoginPending(true)
-    setWeixinLoginMessage(t('channel.weixin.loginStarting', '正在生成二维码...'))
+    setWeixinLoginMessage(t('channel.weixin.loginStarting', '正在生成二维�?..'))
     setWeixinQrUrl('')
     setWeixinSessionKey('')
 
@@ -265,13 +265,13 @@ function ChannelConfigPanelContent({
       }
 
       if ((!startResult?.qrDataUrl && !startResult?.qrUrl) || !startResult.sessionKey) {
-        throw new Error(startResult?.message || '无法获取二维码')
+        throw new Error(startResult?.message || '无法获取二维�?)
       }
 
       setWeixinQrUrl(startResult.qrDataUrl || startResult.qrUrl || '')
       setWeixinSessionKey(startResult.sessionKey)
       setWeixinLoginMessage(
-        startResult.message || t('channel.weixin.scanHint', '请使用微信扫码确认')
+        startResult.message || t('channel.weixin.scanHint', '请使用微信扫码确�?)
       )
 
       const waitResult = (await ipcClient.invoke(IPC.PLUGIN_WEIXIN_LOGIN_WAIT, {
@@ -351,8 +351,8 @@ function ChannelConfigPanelContent({
                 </Badge>
                 <Badge variant={plugin.enabled ? 'outline' : 'secondary'}>
                   {plugin.enabled
-                    ? t('channel.enabled', '已启用')
-                    : t('channel.disabled', '已停用')}
+                    ? t('channel.enabled', '已启�?)
+                    : t('channel.disabled', '已停�?)}
                 </Badge>
               </div>
               <p className="mt-1 truncate text-sm text-muted-foreground">
@@ -362,7 +362,7 @@ function ChannelConfigPanelContent({
           </div>
           <div className="flex shrink-0 items-center gap-3">
             <span className="text-xs text-muted-foreground">
-              {t('channel.autoSaveHint', '修改后自动保存')}
+              {t('channel.autoSaveHint', '修改后自动保�?)}
             </span>
             <Switch
               checked={plugin.enabled}
@@ -383,8 +383,8 @@ function ChannelConfigPanelContent({
           {projectId && (
             <Badge variant={isBoundToCurrentProject ? 'secondary' : 'outline'}>
               {isBoundToCurrentProject
-                ? t('channel.boundCurrentProject', '已绑定当前项目')
-                : (boundProject?.name ?? t('channel.unboundProject', '未绑定项目'))}
+                ? t('channel.boundCurrentProject', '已绑定当前项�?)
+                : (boundProject?.name ?? t('channel.unboundProject', '未绑定项�?))}
             </Badge>
           )}
           {(localModel || globalDefaultModel?.model?.name) && (
@@ -407,7 +407,7 @@ function ChannelConfigPanelContent({
               </Badge>
             </div>
             <p className="text-xs text-muted-foreground">
-              {t('channel.botNameDesc', '用于在项目内识别当前聊天频道。')}
+              {t('channel.botNameDesc', '用于在项目内识别当前聊天频道�?)}
             </p>
           </div>
           <Input
@@ -579,10 +579,10 @@ function ChannelConfigPanelContent({
             <div>
               <p className="text-sm font-medium">{t('channel.advanced', '高级设置')}</p>
               <p className="text-xs text-muted-foreground">
-                {t('channel.advancedDesc', '按需展开回复策略、工具能力和权限边界。')}
+                {t('channel.advancedDesc', '按需展开回复策略、工具能力和权限边界�?)}
               </p>
             </div>
-            <Badge variant="outline">{t('channel.advancedHint', '可折叠')}</Badge>
+            <Badge variant="outline">{t('channel.advancedHint', '可折�?)}</Badge>
           </div>
           <Accordion type="multiple" defaultValue={['features']} className="w-full">
             <AccordionItem value="features" className="border-border/60">
@@ -590,7 +590,7 @@ function ChannelConfigPanelContent({
                 <div>
                   <div className="text-sm font-medium">{t('channel.features', 'Features')}</div>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {t('channel.featuresDesc', '自动回复、流式回复和自动启动策略。')}
+                    {t('channel.featuresDesc', '自动回复、流式回复和自动启动策略�?)}
                   </p>
                 </div>
               </AccordionTrigger>
@@ -654,7 +654,7 @@ function ChannelConfigPanelContent({
                   <div>
                     <div className="text-sm font-medium">{t('channel.tools', 'Tools')}</div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {t('channel.toolsPanelDesc', '控制频道可调用的专属工具集合。')}
+                      {t('channel.toolsPanelDesc', '控制频道可调用的专属工具集合�?)}
                     </p>
                   </div>
                 </AccordionTrigger>
@@ -697,7 +697,7 @@ function ChannelConfigPanelContent({
                       {t('channel.security', 'Security & Permissions')}
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {t('channel.securityDesc', '限制频道读写范围、命令执行和子代理能力。')}
+                      {t('channel.securityDesc', '限制频道读写范围、命令执行和子代理能力�?)}
                     </p>
                   </div>
                 </div>
@@ -844,13 +844,13 @@ function ChannelConfigPanelContent({
                   <div>
                     <p className="text-xs">
                       {localConfig.token
-                        ? t('channel.weixin.bound', '已绑定官方微信账号')
-                        : t('channel.weixin.unbound', '未绑定官方微信账号')}
+                        ? t('channel.weixin.bound', '已绑定官方微信账�?)
+                        : t('channel.weixin.unbound', '未绑定官方微信账�?)}
                     </p>
                     <p className="text-[10px] text-muted-foreground">
                       {t(
                         'channel.weixin.bindingDesc',
-                        '通过扫码获取 token，并启用长轮询收发消息。'
+                        '通过扫码获取 token，并启用长轮询收发消息�?
                       )}
                     </p>
                   </div>
@@ -863,7 +863,7 @@ function ChannelConfigPanelContent({
                         onClick={() => void handleWeixinBind()}
                         disabled={weixinLoginPending}
                       >
-                        {t('channel.weixin.refreshQr', '刷新二维码')}
+                        {t('channel.weixin.refreshQr', '刷新二维�?)}
                       </Button>
                     )}
                     <Button
@@ -874,7 +874,7 @@ function ChannelConfigPanelContent({
                       disabled={weixinLoginPending}
                     >
                       {weixinLoginPending
-                        ? t('channel.weixin.bindingInProgress', '绑定中...')
+                        ? t('channel.weixin.bindingInProgress', '绑定�?..')
                         : localConfig.token
                           ? t('channel.weixin.rebind', '重新绑定')
                           : t('channel.weixin.bind', '绑定微信')}
@@ -909,7 +909,7 @@ function ChannelConfigPanelContent({
 
       <div className="flex items-center justify-between gap-3 border-t border-border/60 px-6 py-4">
         <div className="text-xs text-muted-foreground">
-          {t('channel.autoSaveFooter', '当前频道配置会自动保存，并在项目内立即生效。')}
+          {t('channel.autoSaveFooter', '当前频道配置会自动保存，并在项目内立即生效�?)}
         </div>
         <div className="flex items-center gap-2">
           {!plugin.builtin && (
@@ -1117,7 +1117,7 @@ export function ChannelPanel({ projectId }: ChannelPanelProps = {}): React.JSX.E
                             <div className="mt-1 flex items-center gap-2 text-[11px] text-muted-foreground">
                               <span className="truncate">{descriptor?.description ?? p.type}</span>
                               {isBoundToProject && (
-                                <Badge variant="outline">{t('channel.bound', '已绑定')}</Badge>
+                                <Badge variant="outline">{t('channel.bound', '已绑�?)}</Badge>
                               )}
                             </div>
                           </div>
@@ -1206,7 +1206,7 @@ export function ChannelPanel({ projectId }: ChannelPanelProps = {}): React.JSX.E
                 <Puzzle className="mb-3 size-8 opacity-30" />
                 <p className="text-sm">
                   {projectId
-                    ? t('channel.noProjectChannels', '当前项目暂无可配置频道')
+                    ? t('channel.noProjectChannels', '当前项目暂无可配置频�?)
                     : t('channel.noChannels', 'No channels found')}
                 </p>
               </div>

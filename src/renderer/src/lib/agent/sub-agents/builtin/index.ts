@@ -66,7 +66,7 @@ function getProviderConfig(): ProviderConfig {
 }
 
 /**
- * Load all agent .md files from ~/.open-cowork/agents/ via IPC,
+ * Load all agent .md files from ~/.iwhale-copilot/agents/ via IPC,
  * register them in the SubAgent registry, then register one unified
  * "Task" tool in the tool registry.
  *
@@ -85,6 +85,6 @@ export async function registerSubAgents(): Promise<void> {
   }
 
   // Register one unified Task tool that dispatches by subagent_type
-  // (works even if no agents were loaded — will produce an empty enum)
+  // (works even if no agents were loaded �?will produce an empty enum)
   toolRegistry.register(createTaskTool(getProviderConfig))
 }

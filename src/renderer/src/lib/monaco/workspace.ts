@@ -88,7 +88,7 @@ export function createModelUri(options: CreateModelUriOptions): string {
 function createInMemoryUri(filePath: string, authority?: string): string {
   return monaco.Uri.from({
     scheme: 'inmemory',
-    authority: authority || 'opencowork',
+    authority: authority || 'iwhaleCopilot',
     path: `/model/${encodeURIComponent(filePath)}`
   }).toString()
 }

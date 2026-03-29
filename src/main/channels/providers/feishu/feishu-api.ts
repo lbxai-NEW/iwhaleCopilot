@@ -151,7 +151,7 @@ export class FeishuApi {
     return { messageId: data.data?.message_id ?? '' }
   }
 
-  /** Get chat info by chat_id — returns chat name, type, etc. */
+  /** Get chat info by chat_id �?returns chat name, type, etc. */
   async getChatInfo(chatId: string): Promise<{ name: string; chatType: string } | null> {
     try {
       const headers = await this.authHeaders()
@@ -242,7 +242,7 @@ export class FeishuApi {
     }
   }
 
-  // ── CardKit API — Streaming Card Support ──
+  // ── CardKit API �?Streaming Card Support ──
 
   /**
    * Create a card entity for streaming updates.

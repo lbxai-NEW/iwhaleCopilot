@@ -45,7 +45,7 @@ type ApiStreamDispatcherState = {
   requests: Map<string, StreamQueueSink>
 }
 
-const API_STREAM_DISPATCHER_KEY = '__openCoworkApiStreamDispatcher__'
+const API_STREAM_DISPATCHER_KEY = '__iwhaleCopilotApiStreamDispatcher__'
 
 function getApiStreamDispatcherState(): ApiStreamDispatcherState {
   const scope = globalThis as typeof globalThis & {

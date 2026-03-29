@@ -80,7 +80,7 @@ export const openrouterPreset: BuiltinProviderPreset = {
       cacheHitPrice: 0.3
     },
 
-    // ── OpenAI — GPT-5 family ──
+    // ── OpenAI �?GPT-5 family ──
     {
       id: 'openai/gpt-5.2',
       name: 'GPT-5.2',
@@ -219,7 +219,7 @@ export const openrouterPreset: BuiltinProviderPreset = {
         defaultReasoningEffort: 'high'
       }
     },
-    // ── OpenAI — O-series ──
+    // ── OpenAI �?O-series ──
     {
       id: 'openai/o3',
       name: 'o3',
@@ -280,7 +280,7 @@ export const openrouterPreset: BuiltinProviderPreset = {
         defaultReasoningEffort: 'medium'
       }
     },
-    // ── OpenAI — GPT-4.1 family ──
+    // ── OpenAI �?GPT-4.1 family ──
     {
       id: 'openai/gpt-4.1',
       name: 'GPT-4.1',
@@ -323,7 +323,7 @@ export const openrouterPreset: BuiltinProviderPreset = {
       cacheCreationPrice: 0.1,
       cacheHitPrice: 0.025
     },
-    // ── OpenAI — GPT-4o family ──
+    // ── OpenAI �?GPT-4o family ──
     {
       id: 'openai/gpt-4o',
       name: 'GPT-4o',

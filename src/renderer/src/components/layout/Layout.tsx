@@ -226,14 +226,14 @@ export function Layout({ updateInfo, onOpenUpdateDialog }: LayoutProps): React.J
 
   // Update window title (show pending approvals + streaming state + SubAgent)
   useEffect(() => {
-    const base = activeSessionTitle ? `${activeSessionTitle} â€” OpenCowork` : 'OpenCowork'
+    const base = activeSessionTitle ? `${activeSessionTitle} â€?iwhaleCopilot` : 'iwhaleCopilot'
     const prefix =
       pendingToolCallCount > 0
         ? `(${pendingToolCallCount} pending) `
         : runningSubAgentCount > 0
           ? `ðŸ§  ${runningSubAgentLabel} | `
           : streamingMessageId
-            ? 'â³ '
+            ? 'â?'
             : ''
     document.title = `${prefix}${base}`
   }, [
@@ -310,7 +310,7 @@ export function Layout({ updateInfo, onOpenUpdateDialog }: LayoutProps): React.J
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = async (e: KeyboardEvent): Promise<void> => {
-      // Ctrl+Shift+N: New session â€” navigate to home
+      // Ctrl+Shift+N: New session â€?navigate to home
       if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'N' || e.key === 'n')) {
         e.preventDefault()
         useUIStore.getState().navigateToHome()
@@ -322,7 +322,7 @@ export function Layout({ updateInfo, onOpenUpdateDialog }: LayoutProps): React.J
         const modeMap = { '1': 'clarify', '2': 'cowork', '3': 'code' } as const
         handleModeChange(modeMap[e.key as '1' | '2' | '3'])
       }
-      // Ctrl+N: New chat â€” navigate to home
+      // Ctrl+N: New chat â€?navigate to home
       if ((e.metaKey || e.ctrlKey) && e.key === 'n') {
         e.preventDefault()
         useUIStore.getState().navigateToHome()
@@ -529,7 +529,7 @@ export function Layout({ updateInfo, onOpenUpdateDialog }: LayoutProps): React.J
         const url = URL.createObjectURL(blob)
         const a = document.createElement('a')
         a.href = url
-        a.download = `opencowork-backup-${new Date().toISOString().slice(0, 10)}.json`
+        a.download = `iwhaleCopilot-backup-${new Date().toISOString().slice(0, 10)}.json`
         a.click()
         URL.revokeObjectURL(url)
         toast.success(t('layout.backedUpSessions', { count: latestSessions.length }))
@@ -741,7 +741,7 @@ export function Layout({ updateInfo, onOpenUpdateDialog }: LayoutProps): React.J
               </div>
             )}
 
-            {/* SSH page â€“ always mounted after first visit, hidden via CSS to preserve xterm buffers */}
+            {/* SSH page â€?always mounted after first visit, hidden via CSS to preserve xterm buffers */}
             {sshPageEverOpened.current && (
               <div
                 className="flex-1 min-w-0 bg-background overflow-hidden"

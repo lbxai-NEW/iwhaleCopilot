@@ -6,12 +6,12 @@
  * in the main process, replying via the plugin service.
  *
  * Supported commands:
- *   /help     — Show available commands and basic usage
- *   /new      — Clear current session history (fresh conversation)
- *   /init     — Analyze codebase and generate AGENTS.md via agent loop
- *   /status   — Show current plugin status, model, and session info
- *   /compress — Compress context by clearing stale tool results and thinking blocks
- *   /stats   — Show token usage statistics for the current session
+ *   /help     �?Show available commands and basic usage
+ *   /new      �?Clear current session history (fresh conversation)
+ *   /init     �?Analyze codebase and generate AGENTS.md via agent loop
+ *   /status   �?Show current plugin status, model, and session info
+ *   /compress �?Compress context by clearing stale tool results and thinking blocks
+ *   /stats   �?Show token usage statistics for the current session
  */
 
 import * as path from 'path'
@@ -22,7 +22,7 @@ import { getDb } from '../db/database'
 import type { ChannelManager } from './channel-manager'
 import type { ChannelIncomingMessageData, ChannelInstance } from './channel-types'
 
-const PLUGINS_FILE = path.join(os.homedir(), '.open-cowork', 'plugins.json')
+const PLUGINS_FILE = path.join(os.homedir(), '.iwhale-copilot', 'plugins.json')
 const WORKSPACE_MEMORY_TEMPLATE_FILES = ['AGENTS.md', 'SOUL.md', 'USER.md', 'MEMORY.md'] as const
 
 type WorkspaceMemoryTemplateFile = (typeof WORKSPACE_MEMORY_TEMPLATE_FILES)[number]
@@ -41,7 +41,7 @@ interface CommandResult {
   handled: boolean
   reply?: string
   /**
-   * When set, the command is NOT fully handled — instead the message content
+   * When set, the command is NOT fully handled �?instead the message content
    * is rewritten to this value and passed through to the agent loop.
    * This allows commands like /init to delegate work to the full agent.
    */
@@ -140,7 +140,7 @@ commands.set('stats', handleStats)
  */
 function stripAtMention(content: string): string {
   // Remove leading @mentions in various formats:
-  // - @word, @_user_1, @中文名
+  // - @word, @_user_1, @中文�?
   // - <@123456> (Discord style)
   // - Multiple consecutive mentions
   let stripped = content.replace(/^(?:<@[^>]+>\s*|@\S+\s*)+/, '').trim()
@@ -157,9 +157,9 @@ function stripAtMention(content: string): string {
 /**
  * Try to handle a slash command from the incoming message.
  * Returns:
- *   - `true`    — command was fully handled (skip agent loop)
- *   - `false`   — not a command, proceed normally
- *   - `string`  — command rewrote the message content; pass this string
+ *   - `true`    �?command was fully handled (skip agent loop)
+ *   - `false`   �?not a command, proceed normally
+ *   - `string`  �?command rewrote the message content; pass this string
  *                  to the agent loop instead of the original message
  */
 export function tryHandleCommand(ctx: CommandContext): boolean | string {
@@ -171,7 +171,7 @@ export function tryHandleCommand(ctx: CommandContext): boolean | string {
   if (!content.startsWith('/')) return false
 
   console.log(
-    `[PluginCommand] Detected command in raw="${raw.slice(0, 80)}" → parsed="${content.slice(0, 80)}"`
+    `[PluginCommand] Detected command in raw="${raw.slice(0, 80)}" �?parsed="${content.slice(0, 80)}"`
   )
 
   // Parse: "/command args..."
@@ -235,15 +235,15 @@ function handleHelp(ctx: CommandContext, args: string): CommandResult {
   const helpText = [
     '📋 可用指令 / Available Commands',
     '',
-    '/help      — 显示此帮助信息',
-    '/new       — 清空当前会话，开始新对话',
-    '/init [args...] — 初始化 AGENTS/SOUL/USER/MEMORY 并分析项目更新 AGENTS.md',
-    '/status    — 查看当前状态信息',
-    '/stats     — 查看 Token 用量统计',
-    '/compress  — 压缩上下文（清理旧工具结果和思考过程）',
+    '/help      �?显示此帮助信�?,
+    '/new       �?清空当前会话，开始新对话',
+    '/init [args...] �?初始�?AGENTS/SOUL/USER/MEMORY 并分析项目更�?AGENTS.md',
+    '/status    �?查看当前状态信�?,
+    '/stats     �?查看 Token 用量统计',
+    '/compress  �?压缩上下文（清理旧工具结果和思考过程）',
     '',
-    '💡 群聊中可使用 @机器人 + 指令，如 "@Bot /help"',
-    '直接发送消息即可与 AI 助手对话。'
+    '💡 群聊中可使用 @机器�?+ 指令，如 "@Bot /help"',
+    '直接发送消息即可与 AI 助手对话�?
   ].join('\n')
 
   return { handled: true, reply: helpText }
@@ -270,13 +270,13 @@ function handleNew(ctx: CommandContext, args: string): CommandResult {
     console.log(`[PluginCommand] Cleared session ${ctx.sessionId}`)
     return {
       handled: true,
-      reply: '✅ 会话已清空，开始新对话。\nSession cleared. Starting fresh.'
+      reply: '�?会话已清空，开始新对话。\nSession cleared. Starting fresh.'
     }
   } catch (err) {
     console.error('[PluginCommand] Failed to clear session:', err)
     return {
       handled: true,
-      reply: '❌ 清空会话失败，请稍后重试。\nFailed to clear session. Please try again.'
+      reply: '�?清空会话失败，请稍后重试。\nFailed to clear session. Please try again.'
     }
   }
 }
@@ -305,10 +305,10 @@ function handleInit(ctx: CommandContext, args: string): CommandResult {
   const statusLine = [
     initialization.created.length > 0
       ? `🧩 已初始化模板文件: ${initialization.created.join(', ')}`
-      : '🧩 模板文件已存在，跳过初始化。',
+      : '🧩 模板文件已存在，跳过初始化�?,
     hasExistingAgents
-      ? '🔄 正在分析项目并更新 AGENTS.md...'
-      : '🔍 正在分析项目结构，生成 AGENTS.md...'
+      ? '🔄 正在分析项目并更�?AGENTS.md...'
+      : '🔍 正在分析项目结构，生�?AGENTS.md...'
   ].join('\n')
 
   return {
@@ -320,7 +320,7 @@ function handleInit(ctx: CommandContext, args: string): CommandResult {
 
 function handleStatus(ctx: CommandContext, args: string): CommandResult {
   void args
-  const lines: string[] = ['📊 当前状态 / Status']
+  const lines: string[] = ['📊 当前状�?/ Status']
 
   // Plugin info
   let pluginInstance: ChannelInstance | undefined
@@ -343,13 +343,13 @@ function handleStatus(ctx: CommandContext, args: string): CommandResult {
   const service = ctx.pluginManager.getService(ctx.pluginId)
   const status = ctx.pluginManager.getStatus(ctx.pluginId)
   lines.push(
-    `⚡ 运行状态: ${status === 'running' ? '运行中 ✅' : status === 'error' ? '异常 ❌' : '已停止 ⏹'}`
+    `�?运行状�? ${status === 'running' ? '运行�?�? : status === 'error' ? '异常 �? : '已停�?�?}`
   )
 
   // ── Model & Provider ──
   lines.push('')
   if (pluginInstance?.providerId) {
-    lines.push(`🏢 服务商: ${pluginInstance.providerId}`)
+    lines.push(`🏢 服务�? ${pluginInstance.providerId}`)
   }
   if (pluginInstance?.model) {
     lines.push(`🤖 模型: ${pluginInstance.model}`)
@@ -364,22 +364,22 @@ function handleStatus(ctx: CommandContext, args: string): CommandResult {
     autoStart: true
   }
   lines.push('')
-  lines.push(`📋 功能开关:`)
-  lines.push(`  自动回复: ${features.autoReply ? '✅ 开启' : '❌ 关闭'}`)
+  lines.push(`📋 功能开�?`)
+  lines.push(`  自动回复: ${features.autoReply ? '�?开�? : '�?关闭'}`)
   lines.push(
-    `  流式回复: ${features.streamingReply && service?.supportsStreaming ? '✅ 开启' : '❌ 关闭'}`
+    `  流式回复: ${features.streamingReply && service?.supportsStreaming ? '�?开�? : '�?关闭'}`
   )
-  lines.push(`  自动启动: ${features.autoStart ? '✅ 开启' : '❌ 关闭'}`)
+  lines.push(`  自动启动: ${features.autoStart ? '�?开�? : '�?关闭'}`)
 
   // ── Permissions ──
   const perms = pluginInstance?.permissions
   if (perms) {
     lines.push('')
     lines.push(`🔒 权限:`)
-    lines.push(`  Shell 执行: ${perms.allowShell ? '✅ 允许' : '❌ 禁止'}`)
-    lines.push(`  读取主目录: ${perms.allowReadHome ? '✅ 允许' : '❌ 禁止'}`)
-    lines.push(`  外部写入: ${perms.allowWriteOutside ? '✅ 允许' : '❌ 禁止'}`)
-    lines.push(`  子代理: ${perms.allowSubAgents ? '✅ 允许' : '❌ 禁止'}`)
+    lines.push(`  Shell 执行: ${perms.allowShell ? '�?允许' : '�?禁止'}`)
+    lines.push(`  读取主目�? ${perms.allowReadHome ? '�?允许' : '�?禁止'}`)
+    lines.push(`  外部写入: ${perms.allowWriteOutside ? '�?允许' : '�?禁止'}`)
+    lines.push(`  子代�? ${perms.allowSubAgents ? '�?允许' : '�?禁止'}`)
   }
 
   // ── Session Info ──
@@ -394,13 +394,13 @@ function handleStatus(ctx: CommandContext, args: string): CommandResult {
         .prepare('SELECT COUNT(*) as count FROM messages WHERE session_id = ?')
         .get(ctx.sessionId) as { count: number } | undefined
 
-      lines.push(`💬 会话: ${sessionRow?.title ?? '未命名'}`)
-      lines.push(`  消息数: ${msgCount?.count ?? 0}`)
+      lines.push(`💬 会话: ${sessionRow?.title ?? '未命�?}`)
+      lines.push(`  消息�? ${msgCount?.count ?? 0}`)
       if (sessionRow?.created_at) {
         lines.push(`  创建时间: ${new Date(sessionRow.created_at).toLocaleString('zh-CN')}`)
       }
       if (sessionRow?.updated_at) {
-        lines.push(`  最后活跃: ${new Date(sessionRow.updated_at).toLocaleString('zh-CN')}`)
+        lines.push(`  最后活�? ${new Date(sessionRow.updated_at).toLocaleString('zh-CN')}`)
       }
     } catch {
       /* ignore */
@@ -414,15 +414,15 @@ function handleStatus(ctx: CommandContext, args: string): CommandResult {
   for (const filename of WORKSPACE_MEMORY_TEMPLATE_FILES) {
     const filePath = path.join(ctx.pluginWorkDir, filename)
     lines.push(
-      `📝 ${filename}: ${fs.existsSync(filePath) ? '已配置 ✅' : '未初始化（使用 /init 创建）'}`
+      `📝 ${filename}: ${fs.existsSync(filePath) ? '已配�?�? : '未初始化（使�?/init 创建�?}`
     )
   }
   lines.push(`📁 工作目录: ${ctx.pluginWorkDir}`)
 
   // ── System Info ──
   lines.push('')
-  lines.push(`🖥️ 系统: ${os.platform()} ${os.release()}`)
-  lines.push(`⏰ 当前时间: ${new Date().toLocaleString('zh-CN')}`)
+  lines.push(`🖥�?系统: ${os.platform()} ${os.release()}`)
+  lines.push(`�?当前时间: ${new Date().toLocaleString('zh-CN')}`)
 
   return { handled: true, reply: lines.join('\n') }
 }
@@ -470,7 +470,7 @@ function handleCompress(ctx: CommandContext, args: string): CommandResult {
             typeof block.content === 'string' ? block.content : JSON.stringify(block.content)
           if (text.length > 200) {
             changed = true
-            return { ...block, content: '[Context compressed — stale tool result cleared]' }
+            return { ...block, content: '[Context compressed �?stale tool result cleared]' }
           }
         }
         // Clear old thinking blocks
@@ -499,13 +499,13 @@ function handleCompress(ctx: CommandContext, args: string): CommandResult {
     )
     return {
       handled: true,
-      reply: `✅ 上下文已压缩，清理了 ${compressedCount} 条消息中的旧工具结果和思考过程。\nCompressed ${compressedCount} messages (stale tool results and thinking blocks cleared).`
+      reply: `�?上下文已压缩，清理了 ${compressedCount} 条消息中的旧工具结果和思考过程。\nCompressed ${compressedCount} messages (stale tool results and thinking blocks cleared).`
     }
   } catch (err) {
     console.error('[PluginCommand] Failed to compress context:', err)
     return {
       handled: true,
-      reply: '❌ 压缩失败，请稍后重试。\nCompression failed. Please try again.'
+      reply: '�?压缩失败，请稍后重试。\nCompression failed. Please try again.'
     }
   }
 }
@@ -637,7 +637,7 @@ function handleStats(ctx: CommandContext, args: string): CommandResult {
 
     lines.push('')
     lines.push(`🔄 API 调用次数: ${requestCount}`)
-    lines.push(`💬 助手回复数: ${rows.length}`)
+    lines.push(`💬 助手回复�? ${rows.length}`)
 
     if (totalDurationMs > 0) {
       const totalSec = totalDurationMs / 1000
@@ -653,7 +653,7 @@ function handleStats(ctx: CommandContext, args: string): CommandResult {
       lines.push('')
       lines.push(`📅 统计范围:`)
       lines.push(`  首次: ${new Date(firstMsg.created_at).toLocaleString('zh-CN')}`)
-      lines.push(`  最近: ${new Date(lastMsg.created_at).toLocaleString('zh-CN')}`)
+      lines.push(`  最�? ${new Date(lastMsg.created_at).toLocaleString('zh-CN')}`)
     }
 
     return { handled: true, reply: lines.join('\n') }
@@ -661,7 +661,7 @@ function handleStats(ctx: CommandContext, args: string): CommandResult {
     console.error('[PluginCommand] Failed to get stats:', err)
     return {
       handled: true,
-      reply: '❌ 获取统计信息失败。\nFailed to get usage stats.'
+      reply: '�?获取统计信息失败。\nFailed to get usage stats.'
     }
   }
 }
@@ -687,7 +687,7 @@ function buildInitAgentPrompt(options: {
     parsedArgs
   } = options
   const existingNote = hasExistingAgents
-    ? `There is already an AGENTS.md at \`${agentsPath}\`. Read it first and suggest improvements — preserve any user-customized sections while enhancing the auto-generated parts.`
+    ? `There is already an AGENTS.md at \`${agentsPath}\`. Read it first and suggest improvements �?preserve any user-customized sections while enhancing the auto-generated parts.`
     : `No AGENTS.md exists yet. Create a new one at \`${agentsPath}\`.`
   const initializedNote =
     createdFiles.length > 0
@@ -724,7 +724,7 @@ This file provides guidance to the AI assistant when working with code in this r
 [Common commands: build, lint, test, dev, etc. Include how to run a single test if applicable.]
 
 ## Architecture
-[High-level code architecture and structure — the "big picture" that requires reading multiple files to understand. Focus on entry points, data flow, key patterns, and module responsibilities.]
+[High-level code architecture and structure �?the "big picture" that requires reading multiple files to understand. Focus on entry points, data flow, key patterns, and module responsibilities.]
 
 ## Conventions
 [Project-specific conventions: naming, file organization, import patterns, error handling, etc. Only include things that are NOT obvious from the code.]
@@ -736,11 +736,11 @@ This file provides guidance to the AI assistant when working with code in this r
 **Rules:**
 - Do NOT repeat information that can be easily discovered by reading a single file.
 - Do NOT include generic development practices or obvious instructions.
-- Do NOT list every component or file — focus on architecture and relationships.
-- Do NOT make up information — only include what you can verify from the codebase.
+- Do NOT list every component or file �?focus on architecture and relationships.
+- Do NOT make up information �?only include what you can verify from the codebase.
 - If there's a README.md, incorporate its important parts (don't duplicate verbatim).
 - If there are existing rule files (.cursorrules, .cursor/rules/, .github/copilot-instructions.md, CLAUDE.md), incorporate their important parts.
-- Keep it concise and actionable — this file should help an AI assistant be productive quickly.
+- Keep it concise and actionable �?this file should help an AI assistant be productive quickly.
 - Prefix the file with:
 
 \`\`\`

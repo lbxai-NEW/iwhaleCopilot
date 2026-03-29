@@ -159,7 +159,7 @@
   }
 }
 
-/* Custom scrollbars â€” thin, auto-hide style */
+/* Custom scrollbars â€?thin, auto-hide style */
 * {
   scrollbar-width: thin;
   scrollbar-color: oklch(0.7 0 0 / 0.2) transparent;

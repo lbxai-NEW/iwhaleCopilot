@@ -193,7 +193,7 @@ export const siliconflowPreset: BuiltinProviderPreset = {
       inputPrice: 0.55,
       outputPrice: 2.2
     },
-    // ── OpenAI (开源) ──
+    // ── OpenAI (开�? ──
     {
       id: 'openai/gpt-oss-120b',
       name: 'GPT-OSS 120B',

@@ -34,7 +34,7 @@ function formatElapsed(ms: number): string {
 }
 
 function formatDateTime(ts: number | null | undefined): string {
-  if (!ts) return '—'
+  if (!ts) return '�?
   return new Date(ts).toLocaleString()
 }
 
@@ -87,7 +87,7 @@ function getPreviewText(text: string, isRunning: boolean): string {
   if (!trimmed) return ''
   const limit = isRunning ? 260 : 320
   if (trimmed.length <= limit) return trimmed
-  return isRunning ? `…${trimmed.slice(-limit)}` : `${trimmed.slice(0, limit)}…`
+  return isRunning ? `�?{trimmed.slice(-limit)}` : `${trimmed.slice(0, limit)}…`
 }
 
 function matchesFilter(agent: SubAgentState, filter: PanelFilter): boolean {
@@ -233,8 +233,8 @@ export function SubAgentsPanel(): React.JSX.Element {
           {(
             [
               ['all', t('subAgentsPanel.filterAll', { defaultValue: '全部' })],
-              ['running', t('subAgentsPanel.filterRunning', { defaultValue: '运行中' })],
-              ['completed', t('subAgentsPanel.filterCompleted', { defaultValue: '已完成' })],
+              ['running', t('subAgentsPanel.filterRunning', { defaultValue: '运行�? })],
+              ['completed', t('subAgentsPanel.filterCompleted', { defaultValue: '已完�? })],
               ['today', t('subAgentsPanel.filterToday', { defaultValue: '今天' })]
             ] as Array<[PanelFilter, string]>
           ).map(([value, label]) => {
@@ -263,7 +263,7 @@ export function SubAgentsPanel(): React.JSX.Element {
           <section className="mb-4">
             <div className="mb-2 flex items-center gap-2 px-1 text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground/60">
               <Loader2 className="size-3 animate-spin" />
-              <span>{t('subAgentsPanel.running', { defaultValue: '运行中' })}</span>
+              <span>{t('subAgentsPanel.running', { defaultValue: '运行�? })}</span>
             </div>
             <div className="space-y-3">
               {runningAgents.map((agent) => (
@@ -385,10 +385,10 @@ function SubAgentRunCard({
                 )}
               >
                 {agent.isRunning
-                  ? t('subAgentsPanel.running', { defaultValue: '运行中' })
+                  ? t('subAgentsPanel.running', { defaultValue: '运行�? })
                   : isFailed
                     ? t('detailPanel.error', { defaultValue: '失败' })
-                    : t('subAgentsPanel.completed', { defaultValue: '已完成' })}
+                    : t('subAgentsPanel.completed', { defaultValue: '已完�? })}
               </Badge>
             </div>
 
@@ -404,7 +404,7 @@ function SubAgentRunCard({
                   <Sparkles className="size-3" />
                   <span>
                     {agent.isRunning
-                      ? t('subAgentsPanel.recentProgress', { defaultValue: '最近进度' })
+                      ? t('subAgentsPanel.recentProgress', { defaultValue: '最近进�? })
                       : t('subAgentsPanel.summary', { defaultValue: '结果摘要' })}
                   </span>
                 </div>
@@ -416,9 +416,9 @@ function SubAgentRunCard({
               <div className="mt-3 rounded-2xl border border-dashed border-border/60 bg-muted/15 px-3 py-3 text-sm text-muted-foreground/65">
                 {agent.isRunning
                   ? t('subAgentsPanel.summaryStreaming', {
-                      defaultValue: '正在生成进度摘要…'
+                      defaultValue: '正在生成进度摘要�?
                     })
-                  : t('subAgentsPanel.summaryEmpty', { defaultValue: '暂无可展示摘要' })}
+                  : t('subAgentsPanel.summaryEmpty', { defaultValue: '暂无可展示摘�? })}
               </div>
             )}
 
@@ -430,13 +430,13 @@ function SubAgentRunCard({
               <span className="rounded-full border border-border/60 bg-background/70 px-2.5 py-1">
                 {t('detailPanel.iterations', {
                   count: agent.iteration,
-                  defaultValue: `迭代：${agent.iteration}`
+                  defaultValue: `迭代�?{agent.iteration}`
                 })}
               </span>
               <span className="rounded-full border border-border/60 bg-background/70 px-2.5 py-1">
                 {t('detailPanel.toolCalls', {
                   count: agent.toolCalls.length,
-                  defaultValue: `工具调用：${agent.toolCalls.length}`
+                  defaultValue: `工具调用�?{agent.toolCalls.length}`
                 })}
               </span>
               <span className="rounded-full border border-border/60 bg-background/70 px-2.5 py-1">
@@ -465,11 +465,11 @@ function SubAgentRunCard({
                 ) : (
                   <div className="text-sm text-muted-foreground/70">
                     {agent.reportStatus === 'retrying'
-                      ? t('subAgentsPanel.reportStatusRetrying', { defaultValue: '补救中' })
+                      ? t('subAgentsPanel.reportStatusRetrying', { defaultValue: '补救�? })
                       : agent.reportStatus === 'missing'
-                        ? t('subAgentsPanel.reportMissing', { defaultValue: '未捕获到总结报告。' })
+                        ? t('subAgentsPanel.reportMissing', { defaultValue: '未捕获到总结报告�? })
                         : t('subAgentsPanel.reportPending', {
-                            defaultValue: '当前执行尚未生成总结报告。'
+                            defaultValue: '当前执行尚未生成总结报告�?
                           })}
                   </div>
                 )}
@@ -482,7 +482,7 @@ function SubAgentRunCard({
                   描述
                 </div>
                 <div className="whitespace-pre-wrap break-words text-sm leading-6 text-foreground/88">
-                  {agent.description || '—'}
+                  {agent.description || '�?}
                 </div>
               </section>
               <section>
@@ -490,7 +490,7 @@ function SubAgentRunCard({
                   Prompt
                 </div>
                 <div className="whitespace-pre-wrap break-words text-sm leading-6 text-foreground/88">
-                  {agent.prompt || '—'}
+                  {agent.prompt || '�?}
                 </div>
               </section>
               <Button className="w-full gap-2" onClick={onOpenDetail}>

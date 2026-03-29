@@ -8,7 +8,7 @@ import { ipcStorage } from '../lib/ipc/ipc-storage'
 import { ipcClient } from '../lib/ipc/ipc-client'
 import { IPC } from '../lib/ipc/channels'
 
-// Approval resolvers live outside the store â€” they hold non-serializable
+// Approval resolvers live outside the store â€?they hold non-serializable
 // callbacks and don't need to trigger React re-renders.
 const approvalResolvers = new Map<string, (approved: boolean) => void>()
 
@@ -526,21 +526,21 @@ interface AgentStore {
   /** Per-session agent running state for sidebar indicators */
   runningSessions: Record<string, 'running' | 'completed'>
 
-  /** Per-session tool-call cache â€” stores tool calls when switching away from a session */
+  /** Per-session tool-call cache â€?stores tool calls when switching away from a session */
   sessionToolCallsCache: Record<string, { pending: ToolCallState[]; executed: ToolCallState[] }>
 
   // SubAgent state keyed by toolUseId (supports multiple same-name SubAgent calls)
   activeSubAgents: Record<string, SubAgentState>
-  /** Completed SubAgent results keyed by toolUseId â€” survives until clearToolCalls */
+  /** Completed SubAgent results keyed by toolUseId â€?survives until clearToolCalls */
   completedSubAgents: Record<string, SubAgentState>
-  /** Historical SubAgent records â€” persisted across agent runs */
+  /** Historical SubAgent records â€?persisted across agent runs */
   subAgentHistory: SubAgentState[]
   /** Derived signature of currently running SubAgent names */
   runningSubAgentNamesSig: string
   /** Derived signature of session IDs that currently have running SubAgents */
   runningSubAgentSessionIdsSig: string
 
-  /** Tool names approved by user during this session â€” auto-approve on repeat */
+  /** Tool names approved by user during this session â€?auto-approve on repeat */
   approvedToolNames: string[]
   addApprovedTool: (name: string) => void
 
@@ -1324,7 +1324,7 @@ export const useAgentStore = create<AgentStore>()(
       }
     })),
     {
-      name: 'opencowork-agent',
+      name: 'iwhaleCopilot-agent',
       storage: createJSONStorage(() => ipcStorage),
       partialize: (state) => ({
         approvedToolNames: state.approvedToolNames,

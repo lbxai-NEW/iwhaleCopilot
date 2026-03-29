@@ -16,7 +16,7 @@ export interface ActiveTeam {
 
 interface TeamStore {
   activeTeam: ActiveTeam | null
-  /** Historical teams â€” persisted after team_end */
+  /** Historical teams â€?persisted after team_end */
   teamHistory: ActiveTeam[]
 
   // Actions
@@ -32,7 +32,7 @@ interface TeamStore {
 
   addMessage: (msg: TeamMessage) => void
 
-  /** Unified event handler â€” called from use-chat-actions subscription */
+  /** Unified event handler â€?called from use-chat-actions subscription */
   handleTeamEvent: (event: TeamEvent, sessionId?: string) => void
 
   /** Remove all team data that belongs to the given session */
@@ -192,7 +192,7 @@ export const useTeamStore = create<TeamStore>()(
       }
     })),
     {
-      name: 'opencowork-team',
+      name: 'iwhaleCopilot-team',
       storage: createJSONStorage(() => ipcStorage),
       partialize: (state) => ({
         activeTeam: state.activeTeam,

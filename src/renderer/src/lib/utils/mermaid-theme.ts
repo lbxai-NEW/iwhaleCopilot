@@ -310,7 +310,7 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
 }
 
 async function svgToPngBlob(svgString: string, width: number, height: number): Promise<Blob> {
-  // Use Blob URL â€” more reliable than data URL for large SVGs and avoids btoa encoding issues
+  // Use Blob URL â€?more reliable than data URL for large SVGs and avoids btoa encoding issues
   const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' })
   const url = URL.createObjectURL(svgBlob)
 

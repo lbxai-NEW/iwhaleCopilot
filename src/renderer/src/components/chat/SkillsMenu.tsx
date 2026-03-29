@@ -152,12 +152,12 @@ export function SkillsMenu({
                 {commandsLoading ? (
                   <div className="flex items-center justify-center py-4 text-xs text-muted-foreground">
                     <Loader2 className="size-3.5 animate-spin mr-1.5" />
-                    {t('skills.loadingCommands', { defaultValue: '加载命令中...' })}
+                    {t('skills.loadingCommands', { defaultValue: '加载命令�?..' })}
                   </div>
                 ) : commands.length === 0 ? (
                   <div className="px-2 py-4 text-center text-xs text-muted-foreground">
-                    <p>{t('skills.noCommands', { defaultValue: '未发现命令' })}</p>
-                    <p className="mt-1 text-[10px] opacity-70">~/.open-cowork/commands/</p>
+                    <p>{t('skills.noCommands', { defaultValue: '未发现命�? })}</p>
+                    <p className="mt-1 text-[10px] opacity-70">~/.iwhale-copilot/commands/</p>
                   </div>
                 ) : (
                   commands.map((command) => (
@@ -203,7 +203,7 @@ export function SkillsMenu({
                 ) : skills.length === 0 ? (
                   <div className="px-2 py-4 text-center text-xs text-muted-foreground">
                     <p>{t('skills.noSkills')}</p>
-                    <p className="mt-1 text-[10px] opacity-70">~/.open-cowork/skills/</p>
+                    <p className="mt-1 text-[10px] opacity-70">~/.iwhale-copilot/skills/</p>
                   </div>
                 ) : (
                   skills.map((skill) => (
@@ -247,7 +247,7 @@ export function SkillsMenu({
                   <div className="px-2 py-4 text-center text-xs text-muted-foreground">
                     <p>{t('skills.noChannels', 'No channels configured')}</p>
                     <p className="mt-1 text-[10px] opacity-70">
-                      {t('skills.configureInSettings', 'Add channels in Settings → channles')}
+                      {t('skills.configureInSettings', 'Add channels in Settings �?channles')}
                     </p>
                   </div>
                 ) : (
@@ -315,7 +315,7 @@ export function SkillsMenu({
                   <div className="px-2 py-4 text-center text-xs text-muted-foreground">
                     <p>{t('skills.noMcps', 'No MCP servers connected')}</p>
                     <p className="mt-1 text-[10px] opacity-70">
-                      {t('skills.configureMcps', 'Add servers in Settings → MCP')}
+                      {t('skills.configureMcps', 'Add servers in Settings �?MCP')}
                     </p>
                   </div>
                 ) : (

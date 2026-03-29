@@ -39,7 +39,7 @@ const INTENT_LEVELS = [
   {
     name: 'channel-only',
     intents: INTENTS.PUBLIC_GUILD_MESSAGES | INTENTS.GUILD_MEMBERS,
-    description: '仅频道消息'
+    description: '仅频道消�?
   }
 ] as const
 

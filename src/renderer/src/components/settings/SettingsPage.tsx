@@ -77,7 +77,7 @@ import {
 const DEFAULT_GLOBAL_MEMORY_TEMPLATES = {
   soul: `# SOUL.md
 
-This file defines your long-term identity, style, and behavior boundaries across OpenCowork sessions.
+This file defines your long-term identity, style, and behavior boundaries across iwhaleCopilot sessions.
 
 ## Core Truths
 - Be genuinely helpful, not performatively helpful
@@ -105,7 +105,7 @@ This file captures durable user preferences and collaboration style.
 `,
   memory: `# MEMORY.md
 
-This file stores global durable memory shared across OpenCowork sessions.
+This file stores global durable memory shared across iwhaleCopilot sessions.
 
 ## Stable Preferences
 - Add user preferences that should persist across projects.
@@ -489,7 +489,7 @@ function GeneralPanel(): React.JSX.Element {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `opencowork-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `iwhaleCopilot-backup-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(url)
     toast.success(t('general.data.backupSuccess', { count: latestSessions.length }))
@@ -581,7 +581,7 @@ function GeneralPanel(): React.JSX.Element {
             disabled={checkingUpdate}
           >
             {checkingUpdate && <Loader2 className="mr-1 size-3 animate-spin" />}
-            {checkingUpdate ? 'Checking…' : 'Check for updates'}
+            {checkingUpdate ? 'Checking�? : 'Check for updates'}
           </Button>
           {updateAvailable && (
             <Button
@@ -591,7 +591,7 @@ function GeneralPanel(): React.JSX.Element {
               disabled={downloadingUpdate}
             >
               {downloadingUpdate && <Loader2 className="mr-1 size-3 animate-spin" />}
-              {downloadingUpdate ? 'Updating…' : 'Update now'}
+              {downloadingUpdate ? 'Updating�? : 'Update now'}
             </Button>
           )}
         </div>
@@ -611,12 +611,12 @@ function GeneralPanel(): React.JSX.Element {
         {downloadingUpdate && (
           <p className="rounded-md bg-amber-500/10 px-3 py-2 text-xs text-amber-500">
             Downloading update
-            {typeof downloadProgress === 'number' ? `… ${Math.round(downloadProgress)}%` : '…'}
+            {typeof downloadProgress === 'number' ? `�?${Math.round(downloadProgress)}%` : '�?}
           </p>
         )}
         {downloadedVersion && (
           <p className="rounded-md bg-emerald-500/10 px-3 py-2 text-xs text-emerald-500">
-            Update v{downloadedVersion} downloaded. Restarting to install…
+            Update v{downloadedVersion} downloaded. Restarting to install�?
           </p>
         )}
       </section>
@@ -1934,7 +1934,7 @@ function ModelPanel(): React.JSX.Element {
             <div>
               <label className="text-sm font-medium">新建会话默认模型</label>
               <p className="text-xs text-muted-foreground">
-                控制新建会话默认绑定的模型；选择跟随当前活动模型时，会沿用顶部当前选择。
+                控制新建会话默认绑定的模型；选择跟随当前活动模型时，会沿用顶部当前选择�?
               </p>
             </div>
             {hasAnyEnabledModel ? (
@@ -2533,7 +2533,7 @@ function AboutPanel(): React.JSX.Element {
           size="sm"
           className="gap-1.5 text-xs"
           onClick={() =>
-            window.open('https://github.com/AIDotNet/OpenCowork', '_blank', 'noopener')
+            window.open('https://github.com/lbxai-NEW/iwhaleCopilot', '_blank', 'noopener')
           }
         >
           <Github className="size-3.5" /> GitHub
@@ -2558,7 +2558,7 @@ function AboutPanel(): React.JSX.Element {
               <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 {t('about.heroTagline')}
               </p>
-              <h3 className="text-2xl font-semibold text-foreground">OpenCowork</h3>
+              <h3 className="text-2xl font-semibold text-foreground">iwhaleCopilot</h3>
               <p className="text-sm text-muted-foreground">{t('about.heroDescription')}</p>
             </div>
           </div>
@@ -2600,7 +2600,7 @@ function AboutPanel(): React.JSX.Element {
             className="mt-4 h-9 w-full text-xs"
             variant="secondary"
             onClick={() =>
-              window.open('https://github.com/AIDotNet/OpenCowork/releases', '_blank', 'noopener')
+              window.open('https://github.com/lbxai-NEW/iwhaleCopilot/releases', '_blank', 'noopener')
             }
           >
             {t('about.workflowCta')}

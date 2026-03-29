@@ -109,7 +109,7 @@ function OutputBlock({ output }: { output: string }): React.JSX.Element {
   const { t } = useTranslation('chat')
   const [expanded, setExpanded] = React.useState(false)
   const isLong = output.length > 500
-  const displayed = isLong && !expanded ? output.slice(0, 500) + '…' : output
+  const displayed = isLong && !expanded ? output.slice(0, 500) + '�? : output
   return (
     <div>
       <div className="mb-1 flex items-center">
@@ -1170,7 +1170,7 @@ function StructuredInput({
               style={{ fontFamily: MONO_FONT }}
             >
               {visiblePreview}
-              {input.content_truncated ? '\n…' : ''}
+              {input.content_truncated ? '\n�? : ''}
             </pre>
           )}
           {!filePath && (lineTotal !== null || charTotal !== null) && (
@@ -1297,7 +1297,7 @@ function StructuredInput({
             label="prompt"
             value={
               String(input.prompt).length > 200
-                ? String(input.prompt).slice(0, 200) + '…'
+                ? String(input.prompt).slice(0, 200) + '�?
                 : String(input.prompt)
             }
           />
@@ -1315,7 +1315,7 @@ function StructuredInput({
     const prompt = input.prompt ? String(input.prompt) : null
     const deleteAfterRun = Boolean(input.deleteAfterRun)
     const agentId = input.agentId ? String(input.agentId) : null
-    const kindLabels: Record<string, string> = { at: '一次性', every: '间隔', cron: 'Cron' }
+    const kindLabels: Record<string, string> = { at: '一次�?, every: '间隔', cron: 'Cron' }
     const kindColors: Record<string, string> = {
       at: 'bg-amber-500/10 text-amber-400',
       every: 'bg-cyan-500/10 text-cyan-400',
@@ -1441,7 +1441,7 @@ function StructuredInput({
           <InputField
             key={key}
             label={key}
-            value={isLong ? str.slice(0, 300) + '…' : str}
+            value={isLong ? str.slice(0, 300) + '�? : str}
             mono={typeof value !== 'string'}
           />
         )
@@ -1537,7 +1537,7 @@ export function ToolCallCard({
 
   return (
     <div className="my-5 min-w-0 overflow-hidden">
-      {/* Header — click to toggle */}
+      {/* Header �?click to toggle */}
       <button
         onClick={() => setOpen((v) => !v)}
         className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
@@ -1627,13 +1627,13 @@ export function ToolCallCard({
           )}
           {/* TaskCreate: checklist-style input */}
           {name === 'TaskCreate' && !!input.subject && <TaskCreateInputBlock input={input} />}
-          {/* Structured Input — tool-specific rendering */}
+          {/* Structured Input �?tool-specific rendering */}
           {!(
             showSettledEditDiff ||
             showSettledWriteContent ||
             (name === 'TaskCreate' && !!input.subject)
           ) && <StructuredInput name={name} input={input} />}
-          {/* Output — tool-specific rendering */}
+          {/* Output �?tool-specific rendering */}
           {output && name === 'Read' && hasImageBlocks(output) && (
             <ImageOutputBlock output={output} />
           )}

@@ -1,5 +1,5 @@
 provider: github
-owner: AIDotNet
-repo: OpenCowork
+owner: lbxai-NEW
+repo: iwhaleCopilot
 releaseType: release
-updaterCacheDirName: open-cowork-updater
+updaterCacheDirName: iwhale-copilot-updater

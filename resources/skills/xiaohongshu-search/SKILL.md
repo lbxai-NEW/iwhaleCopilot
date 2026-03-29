@@ -11,9 +11,9 @@ Extract searchable content from Xiaohongshu using one local script.
 ## When to use this skill
 
 - 用户要按关键词搜索小红书内容
-- 用户要批量提取搜索结果中的图片链接
-- 用户要导出搜索结果标题做后续选题或分析
-- 用户需要一个可重复执行的本地抓取流程
+- 用户要批量提取搜索结果中的图片链�?
+- 用户要导出搜索结果标题做后续选题或分�?
+- 用户需要一个可重复执行的本地抓取流�?
 
 ## Scripts overview
 
@@ -60,7 +60,7 @@ python scripts/search.py "AI" --count 30 --save ./output
 
 ## Parameters
 
-- `keyword` (required): 搜索关键词
+- `keyword` (required): 搜索关键�?
 - `--count` (optional): 最多提取条数，默认 `20`
 - `--save` (optional): 本地输出目录
 
@@ -88,14 +88,14 @@ Script prints JSON at the end:
 
 - 脚本会打开浏览器并访问小红书搜索页
 - 如果未登录，会提示手动登录并等待
-- 会自动滚动页面加载更多结果后再提取
-- 仅做搜索结果层面的链接/标题采集，不抓取详情页评论线程
+- 会自动滚动页面加载更多结果后再提�?
+- 仅做搜索结果层面的链�?标题采集，不抓取详情页评论线�?
 
 ## Limits and edge cases
 
-- 小红书页面结构变更可能导致选择器失效，需要更新 `scripts/search.py`
+- 小红书页面结构变更可能导致选择器失效，需要更�?`scripts/search.py`
 - 登录、验证码、风控策略可能影响抓取成功率
-- 不同关键词返回结构不一致，标题可能为空或数量少于图片
+- 不同关键词返回结构不一致，标题可能为空或数量少于图�?
 - 脚本使用可视化浏览器流程，不是纯无头 API 调用
 
 ## Out of scope
@@ -103,9 +103,9 @@ Script prints JSON at the end:
 This skill does **not** provide the following capabilities in current repository state:
 
 - 发布图文/视频
-- 点赞、评论、回复、收藏
+- 点赞、评论、回复、收�?
 - MCP server tool calls
-- 登录脚本、封面生成器、智能发布脚本
+- 登录脚本、封面生成器、智能发布脚�?
 
 ## Script reference
 

@@ -2493,19 +2493,19 @@ function ProviderConfigPanel({ provider }: { provider: AIProvider }): React.JSX.
                           )}
                           {(model.inputPrice != null || model.outputPrice != null) && (
                             <span>
-                              ${model.inputPrice ?? '?'} â†’ ${model.outputPrice ?? '?'}
+                              ${model.inputPrice ?? '?'} â†?${model.outputPrice ?? '?'}
                             </span>
                           )}
                           {(model.cacheCreationPrice != null || model.cacheHitPrice != null) && (
                             <span className="text-emerald-500/60">
                               cache:{' '}
                               {model.cacheCreationPrice != null
-                                ? `å†™ $${model.cacheCreationPrice}`
+                                ? `å†?$${model.cacheCreationPrice}`
                                 : ''}
                               {model.cacheCreationPrice != null && model.cacheHitPrice != null
                                 ? ' / '
                                 : ''}
-                              {model.cacheHitPrice != null ? `è¯» $${model.cacheHitPrice}` : ''}
+                              {model.cacheHitPrice != null ? `è¯?$${model.cacheHitPrice}` : ''}
                             </span>
                           )}
                           {(model.premiumRequestMultiplier != null ||

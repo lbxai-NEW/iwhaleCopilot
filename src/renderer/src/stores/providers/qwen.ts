@@ -141,7 +141,7 @@ export const qwenPreset: BuiltinProviderPreset = {
   homepage: 'https://dashscope.aliyun.com',
   apiKeyUrl: 'https://dashscope.console.aliyun.com/apiKey',
   defaultModels: [
-    // Qwen3 series (tiered pricing, base tier â‰¤32K/â‰¤256K shown)
+    // Qwen3 series (tiered pricing, base tier â‰?2K/â‰?56K shown)
     {
       id: 'qwen3-max',
       name: 'Qwen3 Max',

@@ -4,7 +4,7 @@ import { Sparkles, Loader2 } from 'lucide-react'
 export function ImageGeneratingLoader(): React.JSX.Element {
   return (
     <div className="group relative overflow-hidden rounded-xl border border-primary/10 bg-gradient-to-br from-muted/50 to-background px-5 py-4 shadow-sm">
-      {/* 动态光效背景 (Shimmer Effect) */}
+      {/* 动态光效背�?(Shimmer Effect) */}
       <motion.div
         className="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-primary/5 to-transparent"
         animate={{

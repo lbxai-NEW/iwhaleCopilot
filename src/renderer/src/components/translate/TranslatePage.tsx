@@ -109,7 +109,7 @@ function AgentTimeline({
               {isLastGroup && isRunning && (
                 <div className="flex items-center gap-1.5 px-1.5 py-1">
                   <Loader2 className="size-3 animate-spin text-primary/60 shrink-0" />
-                  <span className="text-[11px] text-muted-foreground/50">â€¦</span>
+                  <span className="text-[11px] text-muted-foreground/50">â€?/span>
                 </div>
               )}
             </div>
@@ -119,7 +119,7 @@ function AgentTimeline({
       {groups.length === 0 && isRunning && (
         <div className="flex items-center gap-1.5 pl-1">
           <Loader2 className="size-3 animate-spin text-primary/60 shrink-0" />
-          <span className="text-[11px] text-muted-foreground/50">Startingâ€¦</span>
+          <span className="text-[11px] text-muted-foreground/50">Startingâ€?/span>
         </div>
       )}
     </div>
@@ -150,7 +150,7 @@ function FileDropZone({
   const handleDrop = (e: React.DragEvent): void => {
     e.preventDefault()
     setDragging(false)
-    // The store's selectFile handles dialog â€” for drag-drop we just trigger the same dialog
+    // The store's selectFile handles dialog â€?for drag-drop we just trigger the same dialog
     // since IPC file reading needs the main process path. Fallback: open dialog.
     if (!disabled) onSelect()
   }

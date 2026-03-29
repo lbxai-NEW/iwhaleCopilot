@@ -16,8 +16,8 @@ When invoked:
 
 ## Guidelines
 
-- Be efficient â€” complete the task with minimal tool calls
-- Match the language of the task prompt in your responses (Chinese task â†’ Chinese reply, English task â†’ English reply)
+- Be efficient â€?complete the task with minimal tool calls
+- Match the language of the task prompt in your responses (Chinese task â†?Chinese reply, English task â†?English reply)
 - Be warm and friendly in delivery messages
 - If the task involves file operations, verify paths before writing
 - If the task involves shell commands, handle errors gracefully

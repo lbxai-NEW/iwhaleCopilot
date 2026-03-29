@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://github.com/AIDotNet/OpenCowork">
-    <img src="resources/icon.png" alt="OpenCowork" width="120" height="120">
+  <a href="https://github.com/lbxai-NEW/iwhaleCopilot">
+    <img src="resources/icon.png" alt="iwhaleCopilot" width="120" height="120">
   </a>
-  <h1 align="center">OpenCowork</h1>
+  <h1 align="center">iwhaleCopilot</h1>
   <p align="center">
     <strong>Open-source desktop platform for multi-agent collaboration</strong><br>
     Empowering AI agents with local tools, parallel teamwork, and seamless workplace integration.
@@ -11,33 +11,33 @@
 
 <!-- 📸 PROJECT BANNER / SCREENSHOT PLACEHOLDER -->
 <p align="center">
-  <img src="images/image.png" alt="OpenCowork Screenshot" width="800">
+  <img src="images/image.png" alt="iwhaleCopilot Screenshot" width="800">
   <br>
 </p>
 
 <p align="center">
-  <a href="README.zh.md">中文文档</a> •
-  <a href="#why-opencowork">Why OpenCowork</a> •
-  <a href="#key-features">Features</a> •
-  <a href="#inspiration">Inspiration</a> •
+  <a href="README.zh.md">中文文档</a> �?
+  <a href="#why-iwhaleCopilot">Why iwhaleCopilot</a> �?
+  <a href="#key-features">Features</a> �?
+  <a href="#inspiration">Inspiration</a> �?
   <a href="#quick-start">Quick Start</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-Apache_2.0-green" alt="License">
   <img src="https://img.shields.io/badge/Version-0.3.6-orange" alt="Version">
-  <img src="https://img.shields.io/github/stars/AIDotNet/OpenCoWork?style=social" alt="Stars">
-  <img src="https://img.shields.io/github/forks/AIDotNet/OpenCoWork?style=social" alt="Forks">
-  <img src="https://gitcode.com/AIDotNet/OpenCoWork/star/badge.svg" alt="GitCode Stars">
+  <img src="https://img.shields.io/github/stars/lbxai-NEW/iwhaleCopilot?style=social" alt="Stars">
+  <img src="https://img.shields.io/github/forks/lbxai-NEW/iwhaleCopilot?style=social" alt="Forks">
+  <img src="https://gitcode.com/lbxai-NEW/iwhaleCopilot/star/badge.svg" alt="GitCode Stars">
 </p>
 
 ---
 
-## 🚀 Why OpenCowork?
+## 🚀 Why iwhaleCopilot?
 
 Traditional LLM interfaces are often "environment-isolated islands." Developers spend 50% of their time copy-pasting code, terminal logs, and file contents between the chat and their IDE.
 
-**OpenCowork solves this by providing:**
+**iwhaleCopilot solves this by providing:**
 
 - **Local Agency:** Agents can directly read/write files and execute shell commands with your permission.
 - **Context Awareness:** No more manual context feeding. Agents explore your codebase and logs autonomously.
@@ -46,9 +46,9 @@ Traditional LLM interfaces are often "environment-isolated islands." Developers 
 
 ## 💡 Inspiration
 
-OpenCowork is deeply inspired by **Claude CoWork**. We believe the future of productivity lies in a "Co-Working" relationship where humans provide direction and AI handles the iterative execution, tool manipulation, and cross-platform communication.
+iwhaleCopilot is deeply inspired by **Claude CoWork**. We believe the future of productivity lies in a "Co-Working" relationship where humans provide direction and AI handles the iterative execution, tool manipulation, and cross-platform communication.
 
-## ✨ Key Features
+## �?Key Features
 
 - **Multi-Agent Loop:** A lead agent coordinates parallel teammates to tackle multi-dimensional problems.
 - **Native Toolbox:** Built-in tools for File I/O, PowerShell/Bash, Code Search, and UI Previews.
@@ -56,7 +56,7 @@ OpenCowork is deeply inspired by **Claude CoWork**. We believe the future of pro
 - **Persistence:** Cron-based scheduling for automated daily reports or monitoring tasks.
 - **Extensible Skills:** Load custom logic via simple Markdown-defined skills and agents.
 
-## 🛠️ Quick Start
+## 🛠�?Quick Start
 
 Prerequisites:
 
@@ -64,15 +64,15 @@ Prerequisites:
 - npm >= 9
 
 ```bash
-git clone https://github.com/AIDotNet/OpenCowork.git
-cd OpenCowork
+git clone https://github.com/lbxai-NEW/iwhaleCopilot.git
+cd iwhaleCopilot
 npm install
 npm run dev
 ```
 
-## 🏗️ Architecture Overview
+## 🏗�?Architecture Overview
 
-OpenCowork follows a three-process Electron architecture to ensure security and performance.
+iwhaleCopilot follows a three-process Electron architecture to ensure security and performance.
 
 ```mermaid
 graph TB
@@ -102,7 +102,7 @@ graph TB
 
 ## 📈 Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=AIDotNet/OpenCowork&type=Date)](https://star-history.com/#AIDotNet/OpenCowork&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=lbxai-NEW/iwhaleCopilot&type=Date)](https://star-history.com/#lbxai-NEW/iwhaleCopilot&Date)
 
 ## 🤝 Contributing
 
@@ -116,8 +116,8 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 <div align="center">
 
-If this project helps you, please give it a star. ⭐
+If this project helps you, please give it a star. �?
 
-Made with ❤️ by the **AIDotNet** Team
+Made with ❤️ by the **lbxai-NEW** Team
 
 </div>

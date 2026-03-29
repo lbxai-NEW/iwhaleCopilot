@@ -285,7 +285,7 @@ export class DingTalkService extends BasePluginService {
   ): Promise<ChannelStreamingHandle> {
     const cardTemplateId = this._instance.config.cardTemplateId
     if (!cardTemplateId) {
-      throw new Error('cardTemplateId not configured ‚Äî streaming not available')
+      throw new Error('cardTemplateId not configured ‚Ä?streaming not available')
     }
 
     const meta = this.chatMetaCache.get(chatId)
@@ -300,7 +300,7 @@ export class DingTalkService extends BasePluginService {
       outTrackId,
       openSpaceId,
       spaceType,
-      initialContent: initialContent || '‚è≥ Thinking...',
+      initialContent: initialContent || '‚è?Thinking...',
       key: streamKey
     })
 

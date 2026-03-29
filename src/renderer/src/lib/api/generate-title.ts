@@ -15,13 +15,13 @@ const FRIENDLY_MESSAGES: Record<FriendlyStatus, { zh: string[]; en: string[] }> 
   idle: {
     zh: [
       '随时准备为你效劳',
-      '有什么想法，尽管说',
-      '今天也是元气满满的一天',
-      '准备就绪，等你发令',
-      '万事俱备，只欠你开口',
+      '有什么想法，尽管�?,
+      '今天也是元气满满的一�?,
+      '准备就绪，等你发�?,
+      '万事俱备，只欠你开�?,
       '灵感来了就别犹豫',
-      '你的专属助手已上线',
-      '静候佳音'
+      '你的专属助手已上�?,
+      '静候佳�?
     ],
     en: [
       'Ready when you are',
@@ -35,7 +35,7 @@ const FRIENDLY_MESSAGES: Record<FriendlyStatus, { zh: string[]; en: string[] }> 
     ]
   },
   streaming: {
-    zh: ['思考中，请稍候', '正在组织回答', '全力运转中', '马上就好', '正在为你解答', '灵感涌来中'],
+    zh: ['思考中，请稍�?, '正在组织回答', '全力运转�?, '马上就好', '正在为你解答', '灵感涌来�?],
     en: [
       'Thinking...',
       'Working on it',
@@ -46,7 +46,7 @@ const FRIENDLY_MESSAGES: Record<FriendlyStatus, { zh: string[]; en: string[] }> 
     ]
   },
   pending: {
-    zh: ['等待你的确认', '需要你看一下', '请审批操作', '操作待确认'],
+    zh: ['等待你的确认', '需要你看一�?, '请审批操�?, '操作待确�?],
     en: [
       'Waiting for your approval',
       'Action needs confirmation',
@@ -55,15 +55,15 @@ const FRIENDLY_MESSAGES: Record<FriendlyStatus, { zh: string[]; en: string[] }> 
     ]
   },
   error: {
-    zh: ['遇到了一点问题', '出了点小状况', '别担心，我们来看看', '需要你关注一下'],
+    zh: ['遇到了一点问�?, '出了点小状况', '别担心，我们来看�?, '需要你关注一�?],
     en: ['Something went wrong', 'Hit a snag', "Let's take a look", 'Needs your attention']
   },
   agents: {
-    zh: ['子任务进行中', '团队协作中', '多个助手协同工作中', '正在并行处理'],
+    zh: ['子任务进行中', '团队协作�?, '多个助手协同工作�?, '正在并行处理'],
     en: ['Sub-agents at work', 'Team is collaborating', 'Working in parallel', 'Agents are on it']
   },
   background: {
-    zh: ['后台任务运行中', '命令执行中', '后台进程工作中'],
+    zh: ['后台任务运行�?, '命令执行�?, '后台进程工作�?],
     en: ['Background tasks running', 'Commands in progress', 'Working in the background']
   }
 }
@@ -97,7 +97,7 @@ const stripMarkdown = (value: string): string =>
 
 const looksLikeReasoning = (value: string): boolean => {
   const markers = [
-    /思考过程/,
+    /思考过�?,
     /分析.*指令/,
     /\*\*目标\*\*/,
     /步骤\s*\d/,
@@ -117,7 +117,7 @@ Reply with ONLY a JSON object in this exact format (no markdown, no explanation)
 
 /**
  * Use the fast model to generate a short session title from the user's first message.
- * Runs in the background — does not block the main chat flow.
+ * Runs in the background �?does not block the main chat flow.
  * Returns { title, icon } or null on failure.
  */
 export async function generateSessionTitle(

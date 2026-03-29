@@ -9,7 +9,7 @@ import type { ChannelEvent, ChannelInstance, ChannelIncomingMessageData } from '
 import type { ChannelManager } from './channel-manager'
 import { tryHandleCommand } from './plugin-commands'
 
-const PLUGINS_FILE = path.join(os.homedir(), '.open-cowork', 'plugins.json')
+const PLUGINS_FILE = path.join(os.homedir(), '.iwhale-copilot', 'plugins.json')
 
 function encodeSessionKeyPart(value: string): string {
   return encodeURIComponent(value)
@@ -159,7 +159,7 @@ export function handleChannelAutoReply(event: ChannelEvent): void {
     }
 
     // ── Command interception: handle /help, /new, /init, /status etc. before agent loop ──
-    // Always attempt command parsing — tryHandleCommand handles @mention stripping internally
+    // Always attempt command parsing �?tryHandleCommand handles @mention stripping internally
     if (_pluginManager && data.content?.trim()) {
       const commandResult = tryHandleCommand({
         pluginId,
@@ -179,7 +179,7 @@ export function handleChannelAutoReply(event: ChannelEvent): void {
       // false = not a command, proceed with original content
     }
 
-    // NOTE: We do NOT insert the user message here — the renderer's sendMessage
+    // NOTE: We do NOT insert the user message here �?the renderer's sendMessage
     // will handle it (via triggerSendMessage) to avoid duplicate messages and
     // ensure proper multi-modal content handling.
 

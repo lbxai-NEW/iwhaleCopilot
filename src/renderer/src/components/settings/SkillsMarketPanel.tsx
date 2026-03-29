@@ -8,9 +8,9 @@ import { Separator } from '@renderer/components/ui/separator'
 import { toast } from 'sonner'
 import { ipcClient } from '@renderer/lib/ipc/ipc-client'
 
-const SKILLS_MARKET_DOCS_URL = 'https://skills.open-cowork.shop/docs'
-const SKILLS_MARKET_DASHBOARD_URL = 'https://skills.open-cowork.shop/dashboard'
-const SKILLS_MARKET_BASE_URL = 'https://skills.open-cowork.shop'
+const SKILLS_MARKET_DOCS_URL = 'https://skills.iwhale-copilot.shop/docs'
+const SKILLS_MARKET_DASHBOARD_URL = 'https://skills.iwhale-copilot.shop/dashboard'
+const SKILLS_MARKET_BASE_URL = 'https://skills.iwhale-copilot.shop'
 
 export function SkillsMarketPanel(): React.JSX.Element {
   const { t } = useTranslation('settings')
@@ -89,7 +89,7 @@ export function SkillsMarketPanel(): React.JSX.Element {
         <div className="rounded-lg border border-border/60 bg-muted/30 p-4 space-y-2">
           <div className="flex items-center gap-2 text-sm font-medium">
             <Wand2 className="size-4 text-primary" />
-            OpenCoWork Skills
+            iwhaleCopilot Skills
           </div>
           <p className="text-xs text-muted-foreground">{t('skillsmarket.skillsmpInfo')}</p>
           <Button
@@ -98,7 +98,7 @@ export function SkillsMarketPanel(): React.JSX.Element {
             className="h-auto p-0 text-xs text-primary"
             onClick={() => window.open(SKILLS_MARKET_BASE_URL, '_blank', 'noopener')}
           >
-            skills.open-cowork.shop <ExternalLink className="ml-1 size-2.5" />
+            skills.iwhale-copilot.shop <ExternalLink className="ml-1 size-2.5" />
           </Button>
         </div>
       </section>
@@ -127,7 +127,7 @@ export function SkillsMarketPanel(): React.JSX.Element {
         <h3 className="text-sm font-medium">{t('skillsmarket.configSummary')}</h3>
         <div className="text-xs space-y-1 text-muted-foreground">
           <p>
-            <strong>{t('skillsmarket.provider')}:</strong> OpenCoWork Skills
+            <strong>{t('skillsmarket.provider')}:</strong> iwhaleCopilot Skills
           </p>
           <p>
             <strong>{t('skillsmarket.apiKey')}:</strong>{' '}

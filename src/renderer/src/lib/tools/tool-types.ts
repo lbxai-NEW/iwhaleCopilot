@@ -15,7 +15,7 @@ export interface ToolContext {
   currentToolUseId?: string
   /** Current top-level agent run id, reused for post-run change review and rollback. */
   agentRunId?: string
-  /** Identifies the calling agent (e.g. 'CronAgent') â€” used to restrict certain tool behaviors */
+  /** Identifies the calling agent (e.g. 'CronAgent') â€?used to restrict certain tool behaviors */
   callerAgent?: string
   /** Plugin ID when running inside a plugin auto-reply session */
   pluginId?: string
@@ -26,7 +26,7 @@ export interface ToolContext {
   /** Plugin message sender identifiers (when available) */
   pluginSenderId?: string
   pluginSenderName?: string
-  /** Mutable shared state bag â€” survives { ...toolCtx } spread copies in agent-loop.
+  /** Mutable shared state bag â€?survives { ...toolCtx } spread copies in agent-loop.
    *  Used for per-run flags like deliveryUsed that must persist across tool calls. */
   sharedState?: { deliveryUsed?: boolean }
   /** Channel security permissions for tool approval checks. */

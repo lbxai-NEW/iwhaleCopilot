@@ -3,7 +3,7 @@ import * as fs from 'fs'
 import * as path from 'path'
 import * as os from 'os'
 
-const PROMPTS_DIR = path.join(os.homedir(), '.open-cowork', 'prompts')
+const PROMPTS_DIR = path.join(os.homedir(), '.iwhale-copilot', 'prompts')
 
 /**
  * Resolve the path to the bundled resources/prompts/ directory.
@@ -25,7 +25,7 @@ function getBundledPromptsDir(): string {
 }
 
 /**
- * Copy built-in prompts from resources/prompts/ to ~/.open-cowork/prompts/.
+ * Copy built-in prompts from resources/prompts/ to ~/.iwhale-copilot/prompts/.
  * Only copies a prompt if it does not already exist in the target,
  * so user modifications are preserved.
  */
