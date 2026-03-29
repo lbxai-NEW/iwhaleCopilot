@@ -3,7 +3,7 @@
   "version": "0.7.3",
   "description": "Open-source desktop platform for multi-agent AI collaboration with local tools and workplace integration",
   "main": "./out/main/index.js",
-  "author": "example.com",
+  "author": "lbxai-NEW",
   "homepage": "https://electron-vite.org",
   "scripts": {
     "format": "prettier --write .",
